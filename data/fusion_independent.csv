@@ -1,0 +1,12 @@
+name,Hfus_alt,source,value_note,transition_T,transition_source,transition_note
+Neon,331.8,Clusius1960,natural neon interpolated between the isotopes,,,no solid-solid transition
+Argon,1190.3,Flubacher1961,adiabatic calorimetry; stated uncertainty 1.7 J/mol,,,no solid-solid transition at low pressure
+Krypton,1640,Beaumont1961,stated uncertainty 10 J/mol,,,no solid-solid transition at low pressure
+Xenon,2297,Rossini1952,,,,no solid-solid transition at low pressure
+Nitrogen,720.7,Clusius1959,,35.62,Rossini1952,alpha to beta
+CarbonMonoxide,836.8,Rossini1952,,61.53,Rossini1952,alpha to beta
+Oxygen,444.8,Roder1972,stated uncertainty 1.3 J/mol,43.80,Roder1978,beta to gamma
+Fluorine,,,,45.6,Ivlev2019,alpha to beta
+CarbonDioxide,8802,Lemmon2026,value adopted in the 2026 NIST evaluation,,,no solid-solid transition
+Hydrogen,117.2,Rossini1952,,,,
+Water,6009.5,Rossini1952,,,,

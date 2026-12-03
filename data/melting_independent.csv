@@ -1,0 +1,23 @@
+name,slope,source,note
+Neon,6.49,CrawfordDaniels1971,derivative at the triple point of their modified Simon equation
+Neon,6.74,Babb1963,Simon constants fitted to the data of Mills and Grilly
+Argon,3.97,CrawfordDaniels1971,modified Simon equation of Hardy et al. as quoted there
+Argon,4.02,Babb1963,Simon constants fitted to the data of Michels and Prins
+Krypton,3.30,CrawfordDaniels1971,derivative at the triple point of their modified Simon equation
+Krypton,3.44,FerreiraLobo2008,Simon equation fitted to all published data
+Nitrogen,4.56,GrillyMills1957,melting-pressure equation of Mills and Grilly quoted there
+CarbonMonoxide,4.44,Goodwin1985,Simon equation fitted to 16 points at 1-25 MPa
+Fluorine,10.21,PrydzStraty1970,Simon equation fitted to 14 points at 1.3-13.7 MPa
+Methane,3.90,PrydzGoodwin1972,Simon constants as quoted in NBS reports
+Methane,3.91,Setzmann1991,melting-pressure equation (3.7) of that paper
+CarbonDioxide,4.65,Clusius1960b,initial slope 45.9 atm/K stated in the abstract
+CycloHexane,1.85,Babb1963,Simon constants fitted to the data of Deffet up to 100 MPa
+CycloHexane,1.81,Siahvashi2017,three melting points at 1.3-5.3 MPa
+Ethylene,7.11,Jahangiri1986,Simon equation of Straty fitted to 16 points at 1.6-36.6 MPa
+Ethylene,7.0,Babb1963,linear fit to the data of Clusius and Weigand
+Ethane,6.17,Goodwin1976,Simon constants of Straty and Tsumura
+Ethane,6.14,Babb1963,linear fit to the data of Clusius and Weigand
+n-Propane,10.22,Fortes2026,re-digitisation of the figure of Reeves et al.
+Propylene,14.27,Overhoff2006,refit of the points of Reeves et al.
+Propylene,15.7,Fortes2026,re-digitisation of the figure of Reeves et al.
+Isopentane,7.40,Sadaghiani2022,least-squares line through five melting points at 0.27-13 MPa (temperature uncertainty 0.3 K)

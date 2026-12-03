@@ -1,0 +1,23 @@
+name,class,form_text,basis,basis_sources
+Neon,A,"two-term polynomial in $T/T_t-1$ (unpublished, CoolProp)","leading term fixed by the Clausius–Clapeyron equation from a heat of fusion of 335 J/mol and a solid density of 1.444 g/cm³; independent Simon fits to melting pressures agree within 6 %",CrawfordDaniels1971;Babb1963
+Argon,A,"two-term polynomial in $T/T_t$","melting pressures of Hardy et al., 98–273 K (58–1141 MPa), and the triple point; low-pressure sets agree within 2 %",Tegeler1999;Hardy1971
+Krypton,A,Simon,"15 melting pressures, 116–157 K (0.6–152 MPa)",FerreiraLobo2008;CrawfordDaniels1971
+Nitrogen,A,"one term in $T/T_t$","melting pressures from 63 K upward (Grilly and Mills; Mills; Cheng et al.), consistent within 0.3 %",Span2000;GrillyMills1957
+CarbonMonoxide,A,Simon,"dedicated melting-curve study; an independent Simon fit to 16 points at 1–25 MPa agrees within 0.4 %",Goodwin1985
+Oxygen,A,Simon,"21 melting pressures at 1.2–16 MPa (54.5–56.2 K) and data at 36–350 MPa",Weber1970;Roder1978
+Fluorine,A,"one term in $T/T_t$","14 melting pressures at 1.3–13.7 MPa (53.6–54.8 K)",PrydzStraty1970
+Methane,A,Simon,"fit to diamond-anvil data at 290–700 K; two independent equations based on data at 91–96 K give the same slope within 0.5 %",Setzmann1991;PrydzGoodwin1972
+CarbonDioxide,A,"two-term polynomial in $T/T_t-1$","melting pressures at 0.5–24 MPa (217–222 K) and 0.9–284 MPa (217–266 K); stated uncertainty 1.5 % below 225 K",Span1996;Clusius1960b
+CycloHexane,A,Simon,"basis of the correlation not established; two independent low-pressure determinations (to 100 MPa and at 1.3–5.3 MPa) are 5–7 % lower",Babb1963;Siahvashi2017
+Ethylene,A,"one term in $T/T_t$, two segments","melting pressures at 1.6–36.6 MPa (104–109 K) and at 0–9.6 MPa",Jahangiri1986
+Ethane,A,"two-term polynomial in $T/T_t$","14 melting pressures from near the triple point to 95.5 K (32 MPa)",StratyTsumura1976;Goodwin1976
+n-Propane,B,Simon,"Simon constants of Reeves et al. from measurements at about 200–1000 MPa; temperature uncertainty at least 1 K",Goodwin1982;Reeves1964
+Propylene,B,"Simon, two disjoint segments","Simon constants of Reeves et al. (measured to 1000 MPa; two solid forms); re-analyses of the same points give 14–16 MPa/K",Reeves1964;Overhoff2006;Fortes2026
+n-Butane,B,"one term in $T/T_t$ (Simon form)","Simon constants of Reeves et al. from measurements at about 200–1000 MPa",Haynes1982;Reeves1964
+IsoButane,B,"one term in $T/T_t$, exponent 6.12","graphical two-constant estimate through three points at 114, 305 and 372 MPa communicated privately; Reeves et al. report a second solid form",Goodwin1979;Reeves1964
+Isopentane,B,Simon,"Simon constants of Reeves et al. (measured to 1000 MPa); direct measurements at 0.3–13 MPa give a slope 10 % lower",Reeves1964;Sadaghiani2022
+n-Pentane,B,Simon,"Simon constants of Reeves et al.; lowest measured point near 400 MPa",Reeves1964;Gelles1968
+Methanol,U,"three-term polynomial in $T/T_t-1$","basis not established by us; the slope of this form changes by 6 % within 0.4 K of the triple point",
+Ethanol,A,Simon,"ultrasonic melting measurements up to 200 MPa (0.1 K, 0.8 MPa)",Sun1988
+Hydrogen,,Simon,not examined (substance outside the domain of the theory),
+Water,,polynomial segments,not examined (substance outside the domain of the theory),

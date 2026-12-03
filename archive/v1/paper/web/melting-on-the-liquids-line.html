@@ -1,0 +1,1266 @@
+<title>Melting on the Liquid's Line</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: one reading column (about 68 characters) on a quiet paper-white page; figures and tables may run wider.
+   Ink text, one blue accent taken from the figures, serif body with a technical sans for headings, captions and tables. */
+:root{
+  --bg:#fcfcfb; --surface:#f2f2ee; --fg:#15171a; --muted:#5a5c5f; --rule:#dcdbd5; --accent:#1c5fb5;
+  --show-light:block; --show-dark:none;
+  --font-body:"Source Serif 4","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --font-head:"IBM Plex Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#1a1a19; --surface:#252523; --fg:#eceae6; --muted:#aaa9a1; --rule:#3b3b37; --accent:#86b5f3;
+    --show-light:none; --show-dark:block; color-scheme:dark }
+}
+:root[data-theme="dark"]{ --bg:#1a1a19; --surface:#252523; --fg:#eceae6; --muted:#aaa9a1; --rule:#3b3b37; --accent:#86b5f3;
+  --show-light:none; --show-dark:block; color-scheme:dark }
+
+body{ background:var(--bg); color:var(--fg); font-family:var(--font-body); font-size:1.09rem; line-height:1.62;
+  padding-block:2.5rem 5rem; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
+  -webkit-text-size-adjust:100%; }
+.paper{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,68ch) minmax(0,1fr); row-gap:0; }
+.paper > *{ grid-column:2; min-width:0; }
+.paper > figure, .paper > .table-wrap{ grid-column:1 / -1; justify-self:center; width:100%; max-width:62rem; }
+
+header.masthead{ border-bottom:1px solid var(--rule); padding-bottom:1.6rem; margin-bottom:1.8rem; }
+.kicker{ font-family:var(--font-head); font-size:.78rem; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:0 0 .9rem; }
+h1{ font-family:var(--font-head); font-weight:600; font-size:clamp(2rem, 5.2vw, 2.9rem); line-height:1.08; letter-spacing:-.015em; margin:0 0 .8rem; text-wrap:balance; }
+.subtitle{ font-size:1.22rem; line-height:1.4; margin:0 0 1rem; text-wrap:balance; }
+.byline{ font-family:var(--font-head); font-size:.86rem; color:var(--muted); margin:0; }
+.keys{ display:grid; grid-template-columns:repeat(auto-fit, minmax(11rem, 1fr)); gap:1.1rem 2rem; margin:1.7rem 0 0; padding:0; }
+.keys div{ margin:0; }
+.keys dt{ font-family:var(--font-head); font-weight:600; font-size:1.75rem; line-height:1.1; font-variant-numeric:tabular-nums; }
+.keys dd{ font-family:var(--font-head); font-size:.84rem; line-height:1.4; color:var(--muted); margin:.3rem 0 0; }
+
+h2{ font-family:var(--font-head); font-weight:600; font-size:1.42rem; line-height:1.25; margin:2.6rem 0 .7rem; text-wrap:balance; }
+h3{ font-family:var(--font-head); font-weight:600; font-size:1.08rem; line-height:1.3; margin:1.9rem 0 .5rem; text-wrap:balance; }
+p{ margin:0 0 1rem; }
+a{ color:var(--accent); text-underline-offset:.15em; }
+a:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+code{ font-family:var(--font-mono); font-size:.86em; background:var(--surface); padding:.08em .32em; border-radius:3px; overflow-wrap:anywhere; }
+strong{ font-weight:600; }
+ol, ul{ padding-left:1.4rem; margin:0 0 1rem; }
+li{ margin-bottom:.35rem; }
+
+#abstract + p{ background:var(--surface); padding:1.15rem 1.3rem; border-radius:4px; font-size:1.02rem; line-height:1.58; }
+
+math{ font-size:1.04em; }
+.eq{ display:block; overflow-x:auto; overflow-y:hidden; padding:.35rem 0; max-width:100%; }
+
+figure{ margin:1.8rem 0 2rem; }
+figure img{ max-width:100%; height:auto; margin:0 auto; }
+.fig-light{ display:var(--show-light); }
+.fig-dark{ display:var(--show-dark); }
+figcaption{ font-family:var(--font-head); font-size:.86rem; line-height:1.5; color:var(--muted); max-width:68ch; margin:.8rem auto 0; }
+figcaption strong{ color:var(--fg); }
+
+.table-wrap{ overflow-x:auto; margin:.4rem 0 1.6rem; }
+table{ border-collapse:collapse; font-family:var(--font-head); font-size:.82rem; line-height:1.35; font-variant-numeric:tabular-nums; margin:0 auto; }
+th, td{ padding:.42rem .65rem; text-align:left; vertical-align:top; border-bottom:1px solid var(--rule); }
+th{ font-weight:600; border-bottom:1.5px solid var(--fg); vertical-align:bottom; }
+td:first-child, th:first-child{ white-space:nowrap; }
+tbody tr:last-child td{ border-bottom:1.5px solid var(--fg); }
+
+#references + ol{ font-size:.95rem; line-height:1.5; overflow-wrap:anywhere; }
+footer.colophon{ border-top:1px solid var(--rule); margin-top:3rem; padding-top:1.1rem; font-family:var(--font-head); font-size:.82rem; color:var(--muted); }
+@media (max-width: 30rem){ body{ font-size:1.02rem; } .keys dt{ font-size:1.5rem; } }
+</style>
+<main class="paper">
+<header class="masthead">
+<p class="kicker">Working draft · not peer reviewed · physical chemistry of phase change</p>
+<h1>Melting on the Liquid's Line</h1>
+<p class="subtitle">A parameter-free link between the heat, the volume and the pressure dependence of melting, tested on reference equations of state</p>
+<p class="byline">Draft manuscript, 2 December 2026 — prepared with Claude (Anthropic); author list to be completed</p>
+<dl class="keys">
+<div><dt>18</dt><dd>substances tested against measured melting lines, neon to ethanol, with no fitted parameter</dd></div>
+<div><dt>0.98</dt><dd>geometric-mean ratio of predicted to measured melting-line slope (13 of 18 within ±15&nbsp;%)</dd></div>
+<div><dt>7&nbsp;%</dt><dd>median error in the rise of the melting point up to 1&nbsp;GPa, against 25&nbsp;% for the liquid-only rule</dd></div>
+</dl>
+</header>
+<h2 id="abstract">Abstract</h2>
+<p>Predicting how a melting point moves under pressure normally requires either high-pressure experiments or knowledge of the crystal: the Clausius–Clapeyron equation needs the volume change on melting, and the Simon–Glatzel equation is a fit to melting data. Here we show that, for a broad class of molecular substances, neither is needed. Starting from the hidden-scale-invariance picture of simple liquids, we derive a closure, the statement that <em>the crystal lies on the liquid’s isochoric virial–energy line</em>, which converts one calorimetric number (the enthalpy of fusion) and the liquid’s equation of state into the crystal’s density, the volume change on melting, the initial slope of the melting line and the melting curve itself. The closure has no adjustable parameters. We test it against measured melting lines for every pure fluid for which a reference equation of state, a true triple point, a tabulated enthalpy of fusion and a melting-pressure correlation are jointly available. For 18 classical substances, from neon to ethanol, the predicted initial slope has a geometric-mean ratio to experiment of 0.98 and a root-mean-square logarithmic deviation of 0.14; 13 of 18 fall within ±15 %. Melting curves predicted up to 1 GPa reproduce the measured pressure-induced rise of the melting temperature with a median error of 7 %, against 25 % for the liquid-only rule that the melting line follows a configurational adiabat. Two blind tests on aromatics, benzene and toluene, against 1968 free-piston-gauge data give melting temperatures within 1–3.5 % at pressures up to 843 MPa. The closure fails, as the underlying theory says it must, for quantum hydrogen and for water, and it degrades systematically for flexible chain molecules. We state plainly what is and is not new, list 52 falsifiable predictions, and provide all code.</p>
+<h2 id="in-plain-language">In plain language</h2>
+<p>Squeeze a liquid and its freezing point shifts. How far it shifts depends on how much the material shrinks when it freezes, and that shrinkage is awkward to measure because it requires knowing the density of the solid right at its melting point. This paper shows that the liquid already carries the answer. A liquid’s pressure and its internal energy rise and fall together along a nearly straight line, and the solid sits on the continuation of that same line. Measure how much heat it takes to melt the solid, slide down the liquid’s line by that amount of energy, and you can read off the solid’s density. From there the shift of the melting point with pressure follows, all the way up to roughly ten thousand atmospheres. For 18 substances with trustworthy measurements the method gets the initial shift right to about 10–15 % and the solid’s density to about 1 %, with nothing adjusted to fit. It does not work for water or for liquid hydrogen, and it does not tell you the melting point itself.</p>
+<h2 id="the-problem">1. The problem</h2>
+<p>A pure substance melts where the Gibbs energies of crystal and liquid are equal. Thermodynamics tells us exactly how that point moves with pressure,</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>P</mi></mrow><mrow><mi>d</mi><mi>T</mi></mrow></mfrac><msub><mo minsize="240%" maxsize="240%" stretchy="true" form="prefix">|</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><msub><mi>S</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><mrow><mi mathvariant="normal">Δ</mi><msub><mi>V</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><mrow><mi>T</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">Δ</mi><msub><mi>V</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mtext mathvariant="normal">(1)</mtext></mrow><annotation encoding="application/x-tex">\frac{dP}{dT}\bigg|_{\mathrm{melt}}=\frac{\Delta S_{\mathrm{fus}}}{\Delta V_{\mathrm{fus}}}=\frac{\Delta H_{\mathrm{fus}}}{T\,\Delta V_{\mathrm{fus}}},\qquad\text{(1)}</annotation></semantics></math></span></p>
+<p>but only if both the heat and the volume change of fusion are known. The heat is easy: a differential scanning calorimeter delivers <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta H_{\mathrm{fus}}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>m</mi></msub><annotation encoding="application/x-tex">T_m</annotation></semantics></math> for a few milligrams of almost anything. The volume change is hard. It needs the density of the crystal at its melting point, which for most compounds has never been measured, and it changes along the melting line in a way Eq. (1) does not predict. In practice melting curves are therefore <em>fitted</em>, most often with the Simon–Glatzel form <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msub><mi>P</mi><mn>0</mn></msub><mo>+</mo><mi>a</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mi>/</mi><msub><mi>T</mi><mn>0</mn></msub><msup><mo stretchy="false" form="postfix">)</mo><mi>c</mi></msup><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">P=P_0+a[(T/T_0)^c-1]</annotation></semantics></math> [1, 2], whose two constants must be supplied by high-pressure measurements on each substance.</p>
+<p>There are older rules that try to do without the crystal. Lindemann’s criterion [3] and its descendants connect melting to vibration amplitudes; the “<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">R\ln 2</annotation></semantics></math>” rule of Stishov and Tallon [4, 5] relates the entropy and volume of fusion of simple substances through the liquid’s thermal-pressure coefficient. They work for argon-like matter and fail for molecules (Section 4.2).</p>
+<p>A more recent and much deeper line of work is the <em>isomorph theory</em> of Dyre and co-workers [6–10]. It observes that in many liquids the potential energy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math> and the virial <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> fluctuate in almost perfect proportion, traces this to an approximate “hidden scale invariance” of the potential-energy function, and concludes, among many other things, that the melting line should run approximately parallel to the lines of constant excess entropy of the liquid. Pedersen <em>et al.</em> turned this into a quantitative theory of freezing for the Lennard-Jones model, using simulations of both phases at one coexistence point [10], and Singh <em>et al.</em> did the same for noble elements with <em>ab initio</em> potentials [11]. On the experimental side, Fragiadakis and Roland compared the density-scaling exponent of the dynamics with the exponent of the melting line for 43 liquids and found that the two coincide only for a few near-spherical molecules [12].</p>
+<p>This paper asks a practical question that, to our knowledge, has not been answered in that literature: <em>can the same physics be turned into a closed recipe that uses only what is routinely measurable — a liquid equation of state and a heat of fusion — and does it survive contact with real molecular substances?</em> The answer is a qualified yes, and the qualification is quantified below.</p>
+<p><strong>What is new here, and what is not.</strong> The hidden-scale-invariance relation between virial and energy (Proposition 1) and the first-order statement that the melting line is parallel to a liquid adiabat (Corollary 1) are established results of isomorph theory and are not ours. What we add is (i) the <em>calorimetric closure</em>, Eq. (7), which determines the crystal’s density from the enthalpy of fusion using stable-liquid data only; (ii) its analytic consequence that the melting line is <em>steeper</em> than the liquid adiabat by an amount proportional to the entropy of fusion, Eq. (10), which explains the inequality found empirically in Ref. [12]; (iii) a crystal free energy built entirely from the liquid’s functions, Eq. (11), giving full melting curves; and (iv) a test of all of this, with no fitted parameters, on reference equations of state for real substances. We have searched for prior statements of (i)–(iv) and found none, but the search was not exhaustive; specialists in the isomorph community should be consulted before any priority claim is made.</p>
+<h2 id="theory">2. Theory</h2>
+<h3 id="residual-quantities">2.1 Residual quantities</h3>
+<p>All quantities are molar. For a state <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\rho,T)</annotation></semantics></math> we use the <em>residual</em> (excess over the ideal gas at the same density and temperature) internal energy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>≡</mo><msup><mi>u</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi></mrow></msup></mrow><annotation encoding="application/x-tex">U\equiv u^{\mathrm{res}}</annotation></semantics></math>, which is the mean intermolecular potential energy, and the <em>virial</em></p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>≡</mo><mfrac><mi>P</mi><mi>ρ</mi></mfrac><mo>−</mo><mi>R</mi><mi>T</mi><mi>.</mi><mspace width="2.0em"></mspace><mtext mathvariant="normal">(2)</mtext></mrow><annotation encoding="application/x-tex">W\equiv \frac{P}{\rho}-RT.\qquad\text{(2)}</annotation></semantics></math></span></p>
+<p>Both are exact thermodynamic functions, available from any Helmholtz-energy equation of state. Their ratio of temperature derivatives along an isochore defines the density-scaling exponent</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>≡</mo><msub><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>∂</mi><mi>W</mi></mrow><mrow><mi>∂</mi><mi>U</mi></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="-0.167em"></mspace><mi>ρ</mi></mrow></msub><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><mi>∂</mi><mi>P</mi><mi>/</mi><mi>∂</mi><mi>T</mi><msub><mo stretchy="false" form="postfix">)</mo><mi>ρ</mi></msub><mo>−</mo><mi>ρ</mi><mi>R</mi></mrow><mrow><mi>ρ</mi><mspace width="0.167em"></mspace><msubsup><mi>c</mi><mi>v</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi></mrow></msubsup></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mtext mathvariant="normal">(3)</mtext></mrow><annotation encoding="application/x-tex">\gamma(\rho,T)\equiv\left(\frac{\partial W}{\partial U}\right)_{\!\rho}=\frac{(\partial P/\partial T)_\rho-\rho R}{\rho\,c_v^{\mathrm{res}}},\qquad\text{(3)}</annotation></semantics></math></span></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>c</mi><mi>v</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi></mrow></msubsup><annotation encoding="application/x-tex">c_v^{\mathrm{res}}</annotation></semantics></math> is the residual isochoric heat capacity. The second form is a known identity [8]. Along a <em>configurational adiabat</em>, a line of constant residual entropy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>s</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi></mrow></msup><annotation encoding="application/x-tex">s^{\mathrm{res}}</annotation></semantics></math>, two further identities hold:</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>U</mi><mo>=</mo><mi>W</mi><mspace width="0.167em"></mspace><mi>d</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>ρ</mi><mo>,</mo><mspace width="2.0em"></mspace><mi>d</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>T</mi><mo>=</mo><mi>γ</mi><mspace width="0.167em"></mspace><mi>d</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>ρ</mi><mspace width="2.0em"></mspace><mo stretchy="false" form="prefix">(</mo><msup><mi>s</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi></mrow></msup><mo>=</mo><mtext mathvariant="normal">const</mtext><mo stretchy="false" form="postfix">)</mo><mi>.</mi><mspace width="2.0em"></mspace><mtext mathvariant="normal">(4)</mtext></mrow><annotation encoding="application/x-tex">dU=W\,d\ln\rho,\qquad d\ln T=\gamma\,d\ln\rho\qquad(s^{\mathrm{res}}=\text{const}).\qquad\text{(4)}</annotation></semantics></math></span></p>
+<p>The first is the first law with the ideal-gas part removed; the second follows from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msup><mi>s</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi></mrow></msup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">ds^{\mathrm{res}}=0</annotation></semantics></math> and Eq. (3).</p>
+<h3 id="one-line-for-every-configuration">2.2 One line for every configuration</h3>
+<p><strong>Proposition 1 (known; Refs. [8, 9]).</strong> Suppose the potential energy of a configuration <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="bold-italic">𝑹</mi><annotation encoding="application/x-tex">\mathbf R</annotation></semantics></math> of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> molecules at density <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math> can be written</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒰</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝑹</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mover><mi mathvariant="normal">Φ</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="prefix">(</mo><mover><mi mathvariant="bold-italic">𝑹</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>N</mi><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mtext mathvariant="normal">(5)</mtext></mrow><annotation encoding="application/x-tex">\mathcal U(\mathbf R)=h(\rho)\,\tilde\Phi(\tilde{\mathbf R})+N g(\rho),\qquad\text{(5)}</annotation></semantics></math></span></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi mathvariant="bold-italic">𝑹</mi><mo accent="true">̃</mo></mover><mo>=</mo><msup><mi>ρ</mi><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><mi mathvariant="bold-italic">𝑹</mi></mrow><annotation encoding="application/x-tex">\tilde{\mathbf R}=\rho^{1/3}\mathbf R</annotation></semantics></math> are reduced coordinates. Then every configuration at that density, whatever its structure, satisfies</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒲</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝑹</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>γ</mi><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">[</mo><mspace width="0.167em"></mspace><mi mathvariant="script">𝒰</mi><mo stretchy="false" form="prefix">(</mo><mi mathvariant="bold-italic">𝑹</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>N</mi><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="postfix">]</mo><mo>+</mo><mi>N</mi><mi>ρ</mi><msup><mi>g</mi><mo>′</mo></msup><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>γ</mi><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>d</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>h</mi></mrow><mrow><mi>d</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>ρ</mi></mrow></mfrac><mi>.</mi><mspace width="2.0em"></mspace><mtext mathvariant="normal">(6)</mtext></mrow><annotation encoding="application/x-tex">\mathcal W(\mathbf R)=\gamma(\rho)\,[\,\mathcal U(\mathbf R)-N g(\rho)\,]+N\rho g&#39;(\rho),\qquad \gamma(\rho)=\frac{d\ln h}{d\ln\rho}.\qquad\text{(6)}</annotation></semantics></math></span></p>
+<p><em>Proof.</em> The virial is the derivative of the potential energy with respect to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\ln\rho</annotation></semantics></math> at fixed reduced coordinates, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒲</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>∂</mi><mi mathvariant="script">𝒰</mi><mi>/</mi><mi>∂</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>ρ</mi><msub><mo stretchy="false" form="postfix">)</mo><mover><mi mathvariant="bold-italic">𝑹</mi><mo accent="true">̃</mo></mover></msub></mrow><annotation encoding="application/x-tex">\mathcal W=(\partial\mathcal U/\partial\ln\rho)_{\tilde{\mathbf R}}</annotation></semantics></math>. Differentiating Eq. (5) gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">𝒲</mi><mo>=</mo><mi>ρ</mi><msup><mi>h</mi><mo>′</mo></msup><mover><mi mathvariant="normal">Φ</mi><mo accent="true">̃</mo></mover><mo>+</mo><mi>N</mi><mi>ρ</mi><msup><mi>g</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">\mathcal W=\rho h&#39;\tilde\Phi+N\rho g&#39;</annotation></semantics></math>, and eliminating <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi mathvariant="normal">Φ</mi><mo accent="true">̃</mo></mover><annotation encoding="application/x-tex">\tilde\Phi</annotation></semantics></math> with Eq. (5) gives Eq. (6). <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p>Equation (6) is the configuration-space analogue of the Grüneisen equation of state [13, 20]. Its content is that at a given density there is <em>one straight line</em> in the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo>,</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(U,W)</annotation></semantics></math> plane, with slope <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\gamma(\rho)</annotation></semantics></math>, and that liquid, glass and crystal all sit on it. For the Lennard-Jones model, strong virial–energy correlation in both the liquid and the crystal was reported from simulation by Bailey <em>et al.</em> [6]. Equation (5) is exact for inverse-power-law potentials and a good approximation for systems dominated by van der Waals interactions; it is not expected to hold for hydrogen-bonded networks, for strongly directional bonding, or when quantum delocalisation matters [8, 9].</p>
+<p>For a real substance the line can be read off the liquid’s equation of state. Take the configurational adiabat through the triple-point liquid, and call its temperature, energy, virial and exponent at density <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T_{\mathrm{ad}}(\rho)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">U_{\mathrm{ad}}(\rho)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">W_{\mathrm{ad}}(\rho)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\gamma_{\mathrm{ad}}(\rho)</annotation></semantics></math>. By Eq. (4), <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>∝</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">T_{\mathrm{ad}}\propto h</annotation></semantics></math>, and one may choose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>≡</mo><msub><mi>U</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">g\equiv U_{\mathrm{ad}}</annotation></semantics></math> (the decomposition (5) is invariant under <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>→</mo><mi>g</mi><mo>+</mo><mi>a</mi><mspace width="0.167em"></mspace><mi>h</mi></mrow><annotation encoding="application/x-tex">g\to g+a\,h</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi mathvariant="normal">Φ</mi><mo accent="true">̃</mo></mover><mo>→</mo><mover><mi mathvariant="normal">Φ</mi><mo accent="true">̃</mo></mover><mo>−</mo><mi>a</mi><mi>N</mi></mrow><annotation encoding="application/x-tex">\tilde\Phi\to\tilde\Phi-aN</annotation></semantics></math>, so this is a choice of gauge, not an assumption). The line at density <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math> is then</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><msub><mi>W</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>γ</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">[</mo><mspace width="0.167em"></mspace><mi>U</mi><mo>−</mo><msub><mi>U</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mo stretchy="false" form="postfix">]</mo><mi>.</mi><mspace width="2.0em"></mspace><mtext mathvariant="normal">(6′)</mtext></mrow><annotation encoding="application/x-tex">W=W_{\mathrm{ad}}(\rho)+\gamma_{\mathrm{ad}}(\rho)\,[\,U-U_{\mathrm{ad}}(\rho)\,].\qquad\text{(6′)}</annotation></semantics></math></span></p>
+<p>Because the melting line turns out to be steeper than the adiabat (Section 2.4), these reference states lie in the stable liquid, above the melting temperature at their density. The only exceptions among the substances tested are methanol and ethane, where the two lines are nearly parallel at the triple point and the reference states are marginally inside the solid region there. No liquid state extrapolated downward in temperature is needed.</p>
+<h3 id="the-calorimetric-closure">2.3 The calorimetric closure</h3>
+<p>At a point <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>,</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(T,P)</annotation></semantics></math> on the melting line let the liquid have density <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ρ</mi><mi>l</mi></msub><annotation encoding="application/x-tex">\rho_l</annotation></semantics></math> and the crystal <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ρ</mi><mi>s</mi></msub><annotation encoding="application/x-tex">\rho_s</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>V</mi><mo>=</mo><mn>1</mn><mi>/</mi><msub><mi>ρ</mi><mi>l</mi></msub><mo>−</mo><mn>1</mn><mi>/</mi><msub><mi>ρ</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">\Delta V=1/\rho_l-1/\rho_s</annotation></semantics></math>. Calorimetry fixes where the crystal sits in the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>U</mi><mo>,</mo><mi>W</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(U,W)</annotation></semantics></math> plane. For rigid molecules the kinetic and intramolecular energies cancel between the phases, so</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>s</mi></msub><mo>=</mo><msub><mi>U</mi><mi>l</mi></msub><mo>−</mo><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>+</mo><mi>P</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">Δ</mi><mi>V</mi><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>W</mi><mi>s</mi></msub><mo>=</mo><mfrac><mi>P</mi><msub><mi>ρ</mi><mi>s</mi></msub></mfrac><mo>−</mo><mi>R</mi><mi>T</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">U_s=U_l-\Delta H_{\mathrm{fus}}+P\,\Delta V,\qquad W_s=\frac{P}{\rho_s}-RT .</annotation></semantics></math></span></p>
+<p><strong>Proposition 2 (closure).</strong> If the crystal lies on the liquid’s line (6′) at its own density, then <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ρ</mi><mi>s</mi></msub><annotation encoding="application/x-tex">\rho_s</annotation></semantics></math> is the solution of</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><menclose notation="box"><mrow><mspace width="0.278em"></mspace><msub><mi>U</mi><mi>l</mi></msub><mo>−</mo><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>+</mo><mi>P</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">Δ</mi><mi>V</mi><mspace width="0.278em"></mspace><mo>=</mo><mspace width="0.278em"></mspace><msub><mi>U</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>ρ</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mfrac><mrow><mi>P</mi><mi>/</mi><msub><mi>ρ</mi><mi>s</mi></msub><mo>−</mo><mi>R</mi><mi>T</mi><mo>−</mo><msub><mi>W</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>ρ</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><mrow><msub><mi>γ</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>ρ</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mspace width="0.278em"></mspace></mrow></menclose><mspace width="2.0em"></mspace><mtext mathvariant="normal">(7)</mtext></mrow><annotation encoding="application/x-tex">\boxed{\;U_l-\Delta H_{\mathrm{fus}}+P\,\Delta V\;=\;U_{\mathrm{ad}}(\rho_s)+\frac{P/\rho_s-RT-W_{\mathrm{ad}}(\rho_s)}{\gamma_{\mathrm{ad}}(\rho_s)}\;}\qquad\text{(7)}</annotation></semantics></math></span></p>
+<p>Every term on the right is a property of the stable liquid; the only crystal information on the left is the enthalpy of fusion. Using Eq. (4) to write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>ρ</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>U</mi><mi>l</mi></msub><mo>+</mo><msubsup><mo>∫</mo><msub><mi>ρ</mi><mi>l</mi></msub><msub><mi>ρ</mi><mi>s</mi></msub></msubsup><msub><mi>W</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mspace width="0.167em"></mspace><mi>d</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">U_{\mathrm{ad}}(\rho_s)=U_l+\int_{\rho_l}^{\rho_s}W_{\mathrm{ad}}\,d\ln\rho</annotation></semantics></math>, the closure takes the equivalent form</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>U</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>W</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>ρ</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>W</mi><mi>s</mi></msub></mrow><mrow><msub><mi>γ</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>ρ</mi><mi>s</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>−</mo><msubsup><mo>∫</mo><msub><mi>ρ</mi><mi>l</mi></msub><msub><mi>ρ</mi><mi>s</mi></msub></msubsup><msub><mi>W</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>d</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>ρ</mi><mi>.</mi><mspace width="2.0em"></mspace><mtext mathvariant="normal">(8)</mtext></mrow><annotation encoding="application/x-tex">\Delta U_{\mathrm{fus}}=\frac{W_{\mathrm{ad}}(\rho_s)-W_s}{\gamma_{\mathrm{ad}}(\rho_s)}-\int_{\rho_l}^{\rho_s}W_{\mathrm{ad}}(\rho)\,d\ln\rho .\qquad\text{(8)}</annotation></semantics></math></span></p>
+<p>In words: <em>compress the liquid along its adiabat to the crystal’s density, then freeze it at constant density; the pressure released in the second step is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\gamma\rho</annotation></semantics></math> times the energy released.</em> It is a Grüneisen relation for the latent change itself. Given <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ρ</mi><mi>s</mi></msub><annotation encoding="application/x-tex">\rho_s</annotation></semantics></math>, Eq. (1) yields the slope of the melting line.</p>
+<h3 id="why-the-melting-line-is-steeper-than-the-adiabat">2.4 Why the melting line is steeper than the adiabat</h3>
+<p>Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>ρ</mi><mi>s</mi></msub><mi>/</mi><msub><mi>ρ</mi><mi>l</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x=\ln(\rho_s/\rho_l)</annotation></semantics></math> and expand Eq. (8) at a triple point of negligible pressure. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mn>1</mn></msub><mo>=</mo><mi>d</mi><msub><mi>W</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>/</mi><mi>d</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">k_1=dW_{\mathrm{ad}}/d\ln\rho</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mn>2</mn></msub><mo>=</mo><msup><mi>d</mi><mn>2</mn></msup><msub><mi>W</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>/</mi><mi>d</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>ρ</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">k_2=d^2W_{\mathrm{ad}}/d(\ln\rho)^2</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>γ</mi><mo>′</mo></msup><mo>=</mo><mi>d</mi><msub><mi>γ</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mi>/</mi><mi>d</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\gamma&#39;=d\gamma_{\mathrm{ad}}/d\ln\rho</annotation></semantics></math>, all evaluated in the triple-point liquid,</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>U</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>K</mi><mi>σ</mi></msub><mrow><msub><mi>ρ</mi><mi>l</mi></msub><mi>γ</mi></mrow></mfrac><mspace width="0.167em"></mspace><mi>x</mi><mspace width="0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><mn>1</mn><mo>+</mo><mi>B</mi><mi>x</mi><mo>+</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>B</mi><mo>=</mo><mfrac><mrow><msub><mi>k</mi><mn>2</mn></msub><mi>/</mi><mn>2</mn><mi>γ</mi><mo>−</mo><msub><mi>k</mi><mn>1</mn></msub><msup><mi>γ</mi><mo>′</mo></msup><mi>/</mi><msup><mi>γ</mi><mn>2</mn></msup><mo>−</mo><msub><mi>k</mi><mn>1</mn></msub><mi>/</mi><mn>2</mn></mrow><mrow><msub><mi>k</mi><mn>1</mn></msub><mi>/</mi><mi>γ</mi><mo>+</mo><mi>R</mi><mi>T</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mtext mathvariant="normal">(9)</mtext></mrow><annotation encoding="application/x-tex">\Delta U_{\mathrm{fus}}=\frac{K_\sigma}{\rho_l\gamma}\,x\,\big[1+Bx+O(x^2)\big],\qquad B=\frac{k_2/2\gamma-k_1\gamma&#39;/\gamma^2-k_1/2}{k_1/\gamma+RT},\qquad\text{(9)}</annotation></semantics></math></span></p>
+<p>where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>σ</mi></msub><mo>=</mo><msub><mi>K</mi><mi>T</mi></msub><mo>+</mo><mi>γ</mi><mi>T</mi><msub><mi>β</mi><mi>V</mi></msub></mrow><annotation encoding="application/x-tex">K_\sigma=K_T+\gamma T\beta_V</annotation></semantics></math> is the bulk modulus along the adiabat, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>T</mi></msub><annotation encoding="application/x-tex">K_T</annotation></semantics></math> the isothermal bulk modulus and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mi>V</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>∂</mi><mi>P</mi><mi>/</mi><mi>∂</mi><mi>T</mi><msub><mo stretchy="false" form="postfix">)</mo><mi>ρ</mi></msub></mrow><annotation encoding="application/x-tex">\beta_V=(\partial P/\partial T)_\rho</annotation></semantics></math>.</p>
+<p><strong>Corollary 1 (first order; known).</strong> As <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\to0</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mspace width="0.278em"></mspace><mi>d</mi><mi>P</mi><mi>/</mi><mi>d</mi><mi>T</mi><msub><mo stretchy="false" form="prefix">|</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>→</mo><msub><mi>β</mi><mi>V</mi></msub><mo>+</mo><msub><mi>K</mi><mi>T</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>γ</mi><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\;dP/dT|_{\mathrm{melt}}\to\beta_V+K_T/(\gamma T)</annotation></semantics></math>, which is the slope of the configurational adiabat: the melting line is parallel to the liquid isomorph [8, 10]. We call this the <em>liquid-only adiabat rule</em> and use it as a baseline.</p>
+<p><strong>Corollary 2 (second order).</strong> Keeping the next term and using <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>V</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mi>/</mi><msub><mi>ρ</mi><mi>l</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mi>/</mi><mn>2</mn><mo>+</mo><mi>…</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Delta V=(x/\rho_l)(1-x/2+\dots)</annotation></semantics></math>,</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>P</mi></mrow><mrow><mi>d</mi><mi>T</mi></mrow></mfrac><msub><mo minsize="240%" maxsize="240%" stretchy="true" form="prefix">|</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><munder><munder><mrow><msub><mi>β</mi><mi>V</mi></msub><mo>+</mo><mfrac><msub><mi>K</mi><mi>T</mi></msub><mrow><mi>γ</mi><mi>T</mi></mrow></mfrac></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">adiabat</mtext></munder><mspace width="0.278em"></mspace><mo>+</mo><mspace width="0.278em"></mspace><mi>λ</mi><mspace width="0.167em"></mspace><mfrac><mrow><mi mathvariant="normal">Δ</mi><msub><mi>S</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><msub><mi>V</mi><mi>l</mi></msub></mfrac><mo>+</mo><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>λ</mi><mo>=</mo><mi>B</mi><mo>+</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>.</mi><mspace width="2.0em"></mspace><mtext mathvariant="normal">(10)</mtext></mrow><annotation encoding="application/x-tex">\frac{dP}{dT}\bigg|_{\mathrm{melt}}=\underbrace{\beta_V+\frac{K_T}{\gamma T}}_{\text{adiabat}}\;+\;\lambda\,\frac{\Delta S_{\mathrm{fus}}}{V_l}+O(x^2),\qquad\lambda=B+\tfrac12 .\qquad\text{(10)}</annotation></semantics></math></span></p>
+<p>The correction is the entropy of fusion per unit liquid volume times a dimensionless liquid property <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>. For the fluids whose equations of state give stable third derivatives, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math> is positive and of order 1–3 (argon 2.0, methane 2.5, nitrogen 3.0, krypton 1.3, cyclohexane 1.7, propane 2.0). The melting line is therefore steeper in the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>T</mi><mo>,</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(T,P)</annotation></semantics></math> plane than the adiabat, or equivalently its density exponent <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Γ</mi><mo>≡</mo><mi>d</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><msub><mi>T</mi><mi>m</mi></msub><mi>/</mi><mi>d</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><msub><mi>ρ</mi><mi>l</mi></msub></mrow><annotation encoding="application/x-tex">\Gamma\equiv d\ln T_m/d\ln\rho_l</annotation></semantics></math> is smaller than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>. This is the inequality that Fragiadakis and Roland found for 35 of 43 liquids [12] (their <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math> is the exponent that collapses dynamical data, which isomorph theory identifies with Eq. (3)); Eq. (10) attributes it to the finite density jump between the phases and predicts its size. Equation (10) is given for insight. Because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> reaches 0.25 and because third derivatives of fitted equations of state are noisy, all numbers below come from the full closure, Eq. (7).</p>
+<h3 id="a-crystal-made-from-the-liquids-functions">2.5 A crystal made from the liquid’s functions</h3>
+<p>To follow the melting line away from the triple point one needs the crystal’s free energy. The form consistent with Eq. (5) and with harmonic vibrations in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> rigid-body degrees of freedom is</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>a</mi><mi>s</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo>,</mo><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msub><mi>c</mi><mn>1</mn></msub><mspace width="0.167em"></mspace><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>R</mi><mi>T</mi><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">[</mo><mstyle displaystyle="false"><mfrac><mi>f</mi><mn>2</mn></mfrac></mstyle><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mfrac><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mo stretchy="false" form="postfix">)</mo></mrow><mi>T</mi></mfrac><mo>+</mo><msub><mi>c</mi><mn>0</mn></msub><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">]</mo><mo>,</mo><mspace width="2.0em"></mspace><mtext mathvariant="normal">(11)</mtext></mrow><annotation encoding="application/x-tex">a_s^{\mathrm{res}}(\rho,T)=g(\rho)+c_1\,h(\rho)+RT\Big[\tfrac f2\ln\frac{h(\rho)}{T}+c_0\Big],\qquad\text{(11)}</annotation></semantics></math></span></p>
+<p>with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">h=T_{\mathrm{ad}}</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><msub><mi>U</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">g=U_{\mathrm{ad}}</annotation></semantics></math> taken from the liquid as above. It is a Mie–Grüneisen solid whose cold curve and Grüneisen parameter, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>γ</mi><mi>G</mi></msub><mo>=</mo><mi>γ</mi><mi>/</mi><mn>2</mn><mo>+</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\gamma_G=\gamma/2+1/3</annotation></semantics></math> for atoms, are dictated by the liquid. The constants <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mn>1</mn></msub><annotation encoding="application/x-tex">c_1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mn>0</mn></msub><annotation encoding="application/x-tex">c_0</annotation></semantics></math> follow from the triple point: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mn>1</mn></msub><annotation encoding="application/x-tex">c_1</annotation></semantics></math> from the crystal energy <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>s</mi></msub><mo>=</mo><mi>g</mi><mo>+</mo><msub><mi>c</mi><mn>1</mn></msub><mi>h</mi><mo>+</mo><mstyle displaystyle="false"><mfrac><mi>f</mi><mn>2</mn></mfrac></mstyle><mi>R</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">U_s=g+c_1h+\tfrac f2RT</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mn>0</mn></msub><annotation encoding="application/x-tex">c_0</annotation></semantics></math> from equality of chemical potentials.</p>
+<p><strong>Proposition 3.</strong> The crystal density obtained from Eq. (11) at the triple point is the solution of Eq. (7) and does not depend on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>.</p>
+<p><em>Proof.</em> From Eq. (11), <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>s</mi></msub><mo>=</mo><mi>g</mi><mo>+</mo><msub><mi>c</mi><mn>1</mn></msub><mi>h</mi><mo>+</mo><mstyle displaystyle="false"><mfrac><mi>f</mi><mn>2</mn></mfrac></mstyle><mi>R</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">U_s=g+c_1h+\tfrac f2RT</annotation></semantics></math> and</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>s</mi></msub><mo>=</mo><mi>ρ</mi><mspace width="0.167em"></mspace><mfrac><mrow><mi>∂</mi><msubsup><mi>a</mi><mi>s</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi></mrow></msubsup></mrow><mrow><mi>∂</mi><mi>ρ</mi></mrow></mfrac><mo>=</mo><msub><mi>W</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>+</mo><mi>γ</mi><mspace width="0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><msub><mi>c</mi><mn>1</mn></msub><mi>h</mi><mo>+</mo><mstyle displaystyle="false"><mfrac><mi>f</mi><mn>2</mn></mfrac></mstyle><mi>R</mi><mi>T</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mo>=</mo><msub><mi>W</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>+</mo><mi>γ</mi><mspace width="0.167em"></mspace><mo stretchy="false" form="prefix">(</mo><msub><mi>U</mi><mi>s</mi></msub><mo>−</mo><mi>g</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mrow><annotation encoding="application/x-tex">W_s=\rho\,\frac{\partial a_s^{\mathrm{res}}}{\partial\rho}=W_{\mathrm{ad}}+\gamma\,\big[c_1h+\tfrac f2RT\big]=W_{\mathrm{ad}}+\gamma\,(U_s-g),</annotation></semantics></math></span></p>
+<p>which is Eq. (6′); the terms in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> cancel identically. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p>The melting line is then the locus where liquid (from the equation of state) and crystal (from Eq. (11)) have equal pressure and chemical potential. We set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">f=3</annotation></semantics></math> for atoms and for rotator-phase (“plastic”) crystals, identified by Timmermans’ criterion <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>S</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>&lt;</mo><mn>2.5</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">\Delta S_{\mathrm{fus}}&lt;2.5R</annotation></semantics></math> [19], <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">f=5</annotation></semantics></math> for linear and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">f=6</annotation></semantics></math> for non-linear molecules. (The rule is applied mechanically; it assigns <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">f=3</annotation></semantics></math> to methanol, whose entropy of fusion is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.2</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">2.2R</annotation></semantics></math>.) This choice barely matters: halving or doubling <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> moves the predicted melting temperature at the top of the tested range by a median of 0.2 % (maximum 4.6 %).</p>
+<h3 id="what-would-falsify-it">2.6 What would falsify it</h3>
+<p>The closure makes four commitments that data can break. (a) The crystal point computed from measured <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta H_{\mathrm{fus}}</annotation></semantics></math> and measured <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>V</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta V_{\mathrm{fus}}</annotation></semantics></math> must fall on the liquid’s line (Fig. 1). (b) The slope predicted from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta H_{\mathrm{fus}}</annotation></semantics></math> alone must equal the measured initial slope of the melting line (Table 1). (c) The curve must be right far from the triple point, where no information was supplied (Table 2). (d) It must <em>fail</em> where Eq. (5) is known not to apply. An objective applicability test is available before any comparison is made: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\gamma&gt;0</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>c</mi><mi>v</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi></mrow></msubsup><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c_v^{\mathrm{res}}&gt;0</annotation></semantics></math> along the reference adiabat.</p>
+<h2 id="data-and-method">3. Data and method</h2>
+<p><strong>Liquids.</strong> Multiparameter Helmholtz-energy equations of state as implemented in CoolProp 8.1.0 [14]; the original publication for each fluid is identified by its CoolProp key in the supplementary table <code>results/triple_point.csv</code>. These equations are fitted to fluid-phase measurements only and contain no information about the crystal.</p>
+<p><strong>Calorimetry.</strong> Enthalpies of fusion at the melting point from the <em>CRC Handbook of Chemistry and Physics</em> as distributed in the <code>chemicals</code> package, version 1.5.2 [15].</p>
+<p><strong>Measured melting lines.</strong> The melting-pressure correlations that accompany the reference equations of state (sources in Table 2). They are empirical fits to melting-pressure measurements and are used here only for comparison. The “measured” initial slope is the derivative of that correlation at the triple point, and the “measured” volume change is that slope inserted in Eq. (1). For the four fluids taken from Reeves, Scott and Babb [16] the correlation is a two-parameter Simon fit to high-pressure points, so its initial slope is an extrapolation and is less certain than the others.</p>
+<p><strong>Independent high-pressure points.</strong> Liquid–solid transition pressures of benzene at 25 °C and toluene at 0 and 25 °C measured with a controlled-clearance free-piston gauge by Osugi <em>et al.</em> [17]. Neither fluid has a melting correlation in the data set, so these are blind tests.</p>
+<p><strong>Selection rule.</strong> Fixed before outcomes were inspected: every pure fluid in CoolProp whose equation of state extends down to the real triple point (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>T</mi><mi>t</mi></msub><mo>−</mo><msubsup><mi>T</mi><mi>m</mi><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">R</mi><mi mathvariant="normal">C</mi></mrow></msubsup><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">|T_t-T_m^{\mathrm{CRC}}|&lt;1.5</annotation></semantics></math> K) and for which the CRC lists an enthalpy of fusion. This gives 76 substances. Of these, 21 have a melting correlation. Hydrogen and water have <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\gamma&lt;0</annotation></semantics></math> at the triple point and are outside the domain of the theory by the test of Section 2.6; for fluorine the adiabat cannot be traced with the available equation of state (valid to 20 MPa) and no solution exists. That leaves 18 substances for the slope test. Melting curves are compared up to the lowest of 1 GPa, the pressure limit of the equation of state, the range of the melting correlation, and the first solid–solid–liquid triple point (beyond which a different crystal coexists with the liquid); n-butane, whose usable range is under 3 % in temperature, drops out, leaving 17.</p>
+<p><strong>Numerics.</strong> The adiabat is traced on 220 densities up to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.8</mn><msub><mi>ρ</mi><mi>l</mi></msub></mrow><annotation encoding="application/x-tex">1.8\rho_l</annotation></semantics></math> by root-finding on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>s</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi></mrow></msup><annotation encoding="application/x-tex">s^{\mathrm{res}}</annotation></semantics></math> and interpolated with cubic splines in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">\ln\rho</annotation></semantics></math>. Equation (7) is solved by bracketing and Brent’s method. The melting curve is obtained by solving the two coexistence conditions with a quasi-Newton method, marching in temperature. Along the predicted argon curve the numerical <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>P</mi><mi>/</mi><mi>d</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">dP/dT</annotation></semantics></math> agrees with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>S</mi><mi>/</mi><mi mathvariant="normal">Δ</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">\Delta S/\Delta V</annotation></semantics></math> computed from the model’s own phases to 4 parts in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>6</mn></msup><annotation encoding="application/x-tex">10^6</annotation></semantics></math>, confirming thermodynamic consistency. Nothing is fitted anywhere.</p>
+<h2 id="results">4. Results</h2>
+<h3 id="the-crystal-is-on-the-line">4.1 The crystal is on the line</h3>
+<p>Figure 1 shows the central claim directly for four dissimilar substances. The blue curve is the liquid’s isochore at the <em>measured</em> crystal density, taken from the equation of state; the dashed line is its tangent at the reference state, extended down in energy; the orange diamond is the crystal, placed using only the calorimetric enthalpy of fusion and the measured volume change. The extrapolation is long: the crystal lies between 1 kJ/mol (methane) and 13 kJ/mol (carbon dioxide) below the reference liquid state. Read as a prediction of the crystal’s density at the triple point, the closure is within a median of 0.9 % of the measured value over the 18 substances of Table 1 (mean 1.2 %, worst case n-pentane at 4.2 %).</p>
+<figure>
+<img class="fig-light" src="figures/fig1_wu_line.png" alt="Figure 1. The virial–energy plane at the measured density of the crystal. Solid blue: stable liquid along that isochore (reference equation of state); dotted blue: its metastable continuation below the freezing temperature, shown for orientation and not used; blue circle: the reference liquid state on the configurational adiabat through the triple-point liquid; dashed grey: straight line through it with the liquid’s slope \gamma; orange diamond: the crystal at the triple point from calorimetry and the measured volume change. The closure asserts that the diamond lies on the dashed line." style="width:860px" loading="lazy" /><img class="fig-dark" src="figures/fig1_wu_line_dark.png" alt="Figure 1. The virial–energy plane at the measured density of the crystal. Solid blue: stable liquid along that isochore (reference equation of state); dotted blue: its metastable continuation below the freezing temperature, shown for orientation and not used; blue circle: the reference liquid state on the configurational adiabat through the triple-point liquid; dashed grey: straight line through it with the liquid’s slope \gamma; orange diamond: the crystal at the triple point from calorimetry and the measured volume change. The closure asserts that the diamond lies on the dashed line." style="width:860px" loading="lazy" />
+<figcaption aria-hidden="true"><strong>Figure 1.</strong> The virial–energy plane at the measured density of the crystal. Solid blue: stable liquid along that isochore (reference equation of state); dotted blue: its metastable continuation below the freezing temperature, shown for orientation and not used; blue circle: the reference liquid state on the configurational adiabat through the triple-point liquid; dashed grey: straight line through it with the liquid’s slope <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math>; orange diamond: the crystal at the triple point from calorimetry and the measured volume change. The closure asserts that the diamond lies on the dashed line.</figcaption>
+</figure>
+<h3 id="volume-of-fusion-and-initial-slope">4.2 Volume of fusion and initial slope</h3>
+<p><strong>Table 1.</strong> Triple-point test. <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>S</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub><mi>/</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">\Delta S_{\mathrm{fus}}/R</annotation></semantics></math> from calorimetry; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math> is the liquid’s density-scaling exponent at the triple point; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>V</mi><mi>/</mi><msub><mi>V</mi><mi>l</mi></msub></mrow><annotation encoding="application/x-tex">\Delta V/V_l</annotation></semantics></math> is the volume change on melting relative to the liquid volume (measured = Clausius–Clapeyron with the measured initial slope). Slopes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>P</mi><mi>/</mi><mi>d</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">dP/dT</annotation></semantics></math> in MPa/K. <em>L0</em> = liquid-only adiabat rule, <em>closure</em> = Eq. (7), <em><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">R\ln2</annotation></semantics></math> rule</em> = Eq. (12). The last column flags reference liquid states beyond the stated validity range of the equation of state.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Substance</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>t</mi></msub><annotation encoding="application/x-tex">T_t</annotation></semantics></math> (K)</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>S</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub><mi>/</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">\Delta S_{\mathrm{fus}}/R</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>V</mi><mi>/</mi><msub><mi>V</mi><mi>l</mi></msub></mrow><annotation encoding="application/x-tex">\Delta V/V_l</annotation></semantics></math> measured (%)</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>V</mi><mi>/</mi><msub><mi>V</mi><mi>l</mi></msub></mrow><annotation encoding="application/x-tex">\Delta V/V_l</annotation></semantics></math> closure (%)</th>
+<th>slope measured</th>
+<th>slope closure</th>
+<th>closure / measured</th>
+<th>L0 / measured</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">R\ln2</annotation></semantics></math> rule / measured</th>
+<th>EOS extrapolated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neon</td>
+<td>24.56</td>
+<td>1.61</td>
+<td>7.61</td>
+<td>13.0</td>
+<td>12.1</td>
+<td>6.38</td>
+<td>6.86</td>
+<td>1.08</td>
+<td>0.75</td>
+<td>0.95</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Argon</td>
+<td>83.81</td>
+<td>1.69</td>
+<td>5.75</td>
+<td>12.5</td>
+<td>11.3</td>
+<td>3.99</td>
+<td>4.41</td>
+<td>1.11</td>
+<td>0.83</td>
+<td>0.95</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Krypton</td>
+<td>115.77</td>
+<td>1.70</td>
+<td>6.12</td>
+<td>12.4</td>
+<td>12.8</td>
+<td>3.32</td>
+<td>3.24</td>
+<td>0.97</td>
+<td>0.79</td>
+<td>0.92</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Nitrogen</td>
+<td>63.15</td>
+<td>1.35</td>
+<td>5.67</td>
+<td>7.7</td>
+<td>7.8</td>
+<td>4.55</td>
+<td>4.47</td>
+<td>0.98</td>
+<td>0.84</td>
+<td>1.08</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Carbon monoxide</td>
+<td>68.16</td>
+<td>1.47</td>
+<td>4.75</td>
+<td>8.4</td>
+<td>8.9</td>
+<td>4.43</td>
+<td>4.18</td>
+<td>0.94</td>
+<td>0.88</td>
+<td>1.00</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Oxygen</td>
+<td>54.36</td>
+<td>0.97</td>
+<td>4.69</td>
+<td>3.8</td>
+<td>4.0</td>
+<td>8.71</td>
+<td>8.19</td>
+<td>0.94</td>
+<td>0.95</td>
+<td>1.47</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Fluorine</td>
+<td>53.48</td>
+<td>1.15</td>
+<td>5.84</td>
+<td>4.2</td>
+<td>—</td>
+<td>10.19</td>
+<td>—</td>
+<td>—</td>
+<td>0.82</td>
+<td>1.13</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Methane</td>
+<td>90.69</td>
+<td>1.25</td>
+<td>6.49</td>
+<td>7.5</td>
+<td>7.4</td>
+<td>3.90</td>
+<td>3.96</td>
+<td>1.02</td>
+<td>0.82</td>
+<td>1.17</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Carbon dioxide</td>
+<td>216.59</td>
+<td>5.01</td>
+<td>3.11</td>
+<td>23.7</td>
+<td>21.4</td>
+<td>4.70</td>
+<td>5.20</td>
+<td>1.11</td>
+<td>0.54</td>
+<td>0.43</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Cyclohexane</td>
+<td>279.47</td>
+<td>1.15</td>
+<td>7.02</td>
+<td>4.7</td>
+<td>4.6</td>
+<td>1.94</td>
+<td>1.94</td>
+<td>1.00</td>
+<td>0.90</td>
+<td>1.57</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Ethylene</td>
+<td>103.99</td>
+<td>3.87</td>
+<td>5.09</td>
+<td>10.6</td>
+<td>10.3</td>
+<td>7.12</td>
+<td>7.27</td>
+<td>1.02</td>
+<td>0.73</td>
+<td>0.45</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Ethane</td>
+<td>90.37</td>
+<td>3.62</td>
+<td>6.22</td>
+<td>10.5</td>
+<td>8.1</td>
+<td>6.22</td>
+<td>8.03</td>
+<td>1.29</td>
+<td>1.01</td>
+<td>0.61</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Propane</td>
+<td>85.53</td>
+<td>4.92</td>
+<td>6.64</td>
+<td>6.3</td>
+<td>7.2</td>
+<td>10.78</td>
+<td>9.40</td>
+<td>0.87</td>
+<td>0.70</td>
+<td>0.36</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Propylene</td>
+<td>87.95</td>
+<td>4.11</td>
+<td>4.98</td>
+<td>6.1</td>
+<td>6.7</td>
+<td>10.29</td>
+<td>9.24</td>
+<td>0.90</td>
+<td>0.83</td>
+<td>0.40</td>
+<td>no</td>
+</tr>
+<tr>
+<td>n-Butane</td>
+<td>134.90</td>
+<td>4.15</td>
+<td>6.18</td>
+<td>7.3</td>
+<td>8.8</td>
+<td>5.98</td>
+<td>4.95</td>
+<td>0.83</td>
+<td>0.74</td>
+<td>0.46</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Isopentane</td>
+<td>112.65</td>
+<td>5.50</td>
+<td>5.92</td>
+<td>6.1</td>
+<td>7.2</td>
+<td>8.23</td>
+<td>6.98</td>
+<td>0.85</td>
+<td>0.76</td>
+<td>0.40</td>
+<td>no</td>
+</tr>
+<tr>
+<td>n-Pentane</td>
+<td>143.47</td>
+<td>7.04</td>
+<td>6.80</td>
+<td>8.2</td>
+<td>11.9</td>
+<td>7.60</td>
+<td>5.21</td>
+<td>0.69</td>
+<td>0.54</td>
+<td>0.32</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Methanol</td>
+<td>175.61</td>
+<td>2.20</td>
+<td>2.49</td>
+<td>8.6</td>
+<td>7.4</td>
+<td>6.00</td>
+<td>6.99</td>
+<td>1.17</td>
+<td>1.08</td>
+<td>0.50</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Ethanol</td>
+<td>159.10</td>
+<td>3.73</td>
+<td>5.27</td>
+<td>8.3</td>
+<td>7.5</td>
+<td>7.37</td>
+<td>8.16</td>
+<td>1.11</td>
+<td>0.63</td>
+<td>0.39</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Hydrogen (quantum)</td>
+<td>13.96</td>
+<td>1.03</td>
+<td>-8.23</td>
+<td>10.8</td>
+<td>—</td>
+<td>3.04</td>
+<td>—</td>
+<td>—</td>
+<td>0.06</td>
+<td>0.96</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Water (network; <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\gamma&lt;0</annotation></semantics></math>)</td>
+<td>273.16</td>
+<td>2.65</td>
+<td>-0.21</td>
+<td>10.8</td>
+<td>—</td>
+<td>11.34</td>
+<td>—</td>
+<td>—</td>
+<td>-3.02</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Table 1 and Fig. 2 give the triple-point test. Over the 18 classical substances the closure’s predicted slope has a geometric-mean ratio to experiment of 0.98, a root-mean-square logarithmic deviation of 0.14 and a median absolute deviation of 10 %; 13 of 18 lie within ±15 %. The test spans a factor of 5.6 in slope (1.9 to 10.8 MPa/K) and a factor of 6 in relative volume change (3.8 % for oxygen to 24 % for carbon dioxide). The liquid-only adiabat rule is biased low by 21 % (geometric mean 0.79, 5 of 19 within ±15 %), as Eq. (10) predicts. The <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">R\ln2</annotation></semantics></math> rule,</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>S</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mi>R</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mn>2</mn><mo>+</mo><msub><mi>β</mi><mi>V</mi></msub><mspace width="0.167em"></mspace><mi mathvariant="normal">Δ</mi><msub><mi>V</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><mtext mathvariant="normal">(12)</mtext></mrow><annotation encoding="application/x-tex">\Delta S_{\mathrm{fus}}=R\ln 2+\beta_V\,\Delta V_{\mathrm{fus}},\qquad\text{(12)}</annotation></semantics></math></span></p>
+<p>performs as designed for the noble gases and collapses for molecules whose melting releases orientational entropy (geometric mean 0.67, r.m.s. 0.65). Restricting the closure to the ten fluids whose reference state lies inside the stated pressure range of the equation of state changes the r.m.s. deviation only from 0.14 to 0.13, so extrapolation of the equations of state is not the main source of error.</p>
+<figure>
+<img class="fig-light" src="figures/fig2_slopes.png" alt="Figure 2. Initial slope of the melting line at the triple point: prediction against measurement for 18 classical substances (19 for the two baselines, which do not require a solution of Eq. (7)). Blue circles: closure, Eq. (7), using only the liquid equation of state and the enthalpy of fusion. Orange squares: liquid-only adiabat rule, Corollary 1. Green triangles: the R\ln 2 rule, Eq. (12). The band is ±15 %." style="width:540px" loading="lazy" /><img class="fig-dark" src="figures/fig2_slopes_dark.png" alt="Figure 2. Initial slope of the melting line at the triple point: prediction against measurement for 18 classical substances (19 for the two baselines, which do not require a solution of Eq. (7)). Blue circles: closure, Eq. (7), using only the liquid equation of state and the enthalpy of fusion. Orange squares: liquid-only adiabat rule, Corollary 1. Green triangles: the R\ln 2 rule, Eq. (12). The band is ±15 %." style="width:540px" loading="lazy" />
+<figcaption aria-hidden="true"><strong>Figure 2.</strong> Initial slope of the melting line at the triple point: prediction against measurement for 18 classical substances (19 for the two baselines, which do not require a solution of Eq. (7)). Blue circles: closure, Eq. (7), using only the liquid equation of state and the enthalpy of fusion. Orange squares: liquid-only adiabat rule, Corollary 1. Green triangles: the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">R\ln 2</annotation></semantics></math> rule, Eq. (12). The band is ±15 %.</figcaption>
+</figure>
+<p>Three rows deserve comment.</p>
+<p><em>Ethane</em> is the largest overestimate (ratio 1.29). Ethane has three solid phases within 0.7 K of its triple point, and the CRC value used by our selection rule, 2.72 kJ/mol, is the sum over all of them. The crystal that actually coexists with the liquid at the triple point is the plastic phase I, for which the NIST Chemistry WebBook lists <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mn>0.583</mn></mrow><annotation encoding="application/x-tex">\Delta H_{\mathrm{fus}}=0.583</annotation></semantics></math> kJ/mol (Atake and Chihara) [18]. With that value the closure gives 6.49 MPa/K against the measured 6.22, a ratio of 1.04. We report the CRC-based number in the table because the rule was fixed in advance, and note that this correction was made after seeing the result.</p>
+<p><em>n-Pentane</em> is the largest underestimate (ratio 0.69), and the other C3–C5 hydrocarbons lean the same way (0.83–0.90). Two things contribute. Their “measured” initial slopes are Simon-fit extrapolations from high-pressure points [16]. More fundamentally, part of the enthalpy of fusion of a flexible molecule is <em>intramolecular</em>: the liquid contains gauche conformers and the crystal does not. That energy does not couple to the virial, so feeding the whole <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta H_{\mathrm{fus}}</annotation></semantics></math> into Eq. (7) overestimates the volume change. The sign of the error is the one this argument predicts; we have not attempted a quantitative correction.</p>
+<p><em>Methanol and ethanol</em> are hydrogen-bonded, and isomorph theory gives no reason to expect success. The closure nonetheless lands within 17 % and 11 %. We regard this as an empirical fact worth reporting, not as support for the theory in associated liquids.</p>
+<p>The same data give the exponent comparison of Section 2.4 directly. For 17 of the 19 fluids the measured melting-line exponent <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Γ</mi><annotation encoding="application/x-tex">\Gamma</annotation></semantics></math> is smaller than the liquid’s <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math> (argon 3.5 against 5.8, methane 4.1 against 6.5, carbon dioxide 0.9 against 3.1), and the closure reproduces <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Γ</mi><annotation encoding="application/x-tex">\Gamma</annotation></semantics></math> (argon 2.8, methane 3.9, carbon dioxide 0.7).</p>
+<h3 id="melting-curves-to-1-gpa">4.3 Melting curves to 1 GPa</h3>
+<p><strong>Table 2.</strong> Melting curves predicted without any melting-curve input, compared with measured curves up to the stated cap (lowest of: 1 GPa, the pressure limit of the equation of state, the range of the melting correlation, the first solid–solid–liquid triple point). <em>Rise error</em>: relative error of the predicted melting-point rise <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">p</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>T</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">T_m(P_{\mathrm{cap}})-T_t</annotation></semantics></math>. <em>Mean <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi mathvariant="normal">Δ</mi><mi>T</mi><mo stretchy="false" form="prefix">|</mo><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">|\Delta T|/T</annotation></semantics></math></em>: mean absolute relative deviation of the predicted melting temperature over the range.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Substance</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">p</mi></mrow></msub><mi>/</mi><msub><mi>T</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">T_{\mathrm{cap}}/T_t</annotation></semantics></math></th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">p</mi></mrow></msub><annotation encoding="application/x-tex">P_{\mathrm{cap}}</annotation></semantics></math> (MPa)</th>
+<th>rise error, closure (%)</th>
+<th>rise error, liquid-only rule (%)</th>
+<th>mean <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi mathvariant="normal">Δ</mi><mi>T</mi><mo stretchy="false" form="postfix">|</mo><mi>/</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\lvert\Delta T\rvert/T</annotation></semantics></math>, closure (%)</th>
+<th>source of measured curve (CoolProp key)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neon</td>
+<td>3</td>
+<td>4.45</td>
+<td>993</td>
+<td>-1</td>
+<td>+42</td>
+<td>0.36</td>
+<td>Bell-NeonMelting-2026</td>
+</tr>
+<tr>
+<td>Argon</td>
+<td>3</td>
+<td>3.03</td>
+<td>999</td>
+<td>-13</td>
+<td>+14</td>
+<td>6.22</td>
+<td>Tegeler-JPCRD-1999</td>
+</tr>
+<tr>
+<td>Krypton</td>
+<td>3</td>
+<td>1.46</td>
+<td>200</td>
+<td>+4</td>
+<td>+24</td>
+<td>0.65</td>
+<td>Michels-PHYSICA-1962</td>
+</tr>
+<tr>
+<td>Nitrogen</td>
+<td>3</td>
+<td>3.02</td>
+<td>998</td>
+<td>+14</td>
+<td>+33</td>
+<td>5.22</td>
+<td>Span-JPCRD-2000</td>
+</tr>
+<tr>
+<td>Carbon monoxide</td>
+<td>3</td>
+<td>1.29</td>
+<td>100</td>
+<td>+12</td>
+<td>+18</td>
+<td>1.29</td>
+<td>Barreiros-JCT-1982</td>
+</tr>
+<tr>
+<td>Oxygen</td>
+<td>3</td>
+<td>1.16</td>
+<td>80</td>
+<td>+3</td>
+<td>+16</td>
+<td>0.30</td>
+<td>Younglove-NIST-1982</td>
+</tr>
+<tr>
+<td>Methane</td>
+<td>3</td>
+<td>2.81</td>
+<td>996</td>
+<td>-1</td>
+<td>+25</td>
+<td>0.78</td>
+<td>Abramson-HPR-2011</td>
+</tr>
+<tr>
+<td>Carbon dioxide</td>
+<td>5</td>
+<td>1.51</td>
+<td>799</td>
+<td>-18</td>
+<td>+84</td>
+<td>3.47</td>
+<td>Span-JPCRD-1996</td>
+</tr>
+<tr>
+<td>Cyclohexane</td>
+<td>3</td>
+<td>1.43</td>
+<td>250</td>
+<td>-4</td>
+<td>+7</td>
+<td>0.54</td>
+<td>Penoncello-IJT-1995</td>
+</tr>
+<tr>
+<td>Ethylene</td>
+<td>6</td>
+<td>1.06</td>
+<td>47</td>
+<td>-1</td>
+<td>+36</td>
+<td>0.06</td>
+<td>Smukala-JPCRD-2000</td>
+</tr>
+<tr>
+<td>Ethane</td>
+<td>6</td>
+<td>2.05</td>
+<td>900</td>
+<td>-7</td>
+<td>+16</td>
+<td>5.03</td>
+<td>Buecker-JPCRD-2006</td>
+</tr>
+<tr>
+<td>Propane</td>
+<td>6</td>
+<td>1.97</td>
+<td>999</td>
+<td>-8</td>
+<td>+21</td>
+<td>1.51</td>
+<td>Reeves-JCP-1964</td>
+</tr>
+<tr>
+<td>Propylene</td>
+<td>6</td>
+<td>1.25</td>
+<td>275</td>
+<td>+27</td>
+<td>+34</td>
+<td>2.50</td>
+<td>Reeves-JCP-1964</td>
+</tr>
+<tr>
+<td>Isopentane</td>
+<td>6</td>
+<td>1.88</td>
+<td>999</td>
+<td>+18</td>
+<td>+27</td>
+<td>5.30</td>
+<td>Reeves-JCP-1964</td>
+</tr>
+<tr>
+<td>n-Pentane</td>
+<td>6</td>
+<td>1.60</td>
+<td>779</td>
+<td>+41</td>
+<td>+79</td>
+<td>9.87</td>
+<td>Reeves-JCP-1964</td>
+</tr>
+<tr>
+<td>Methanol</td>
+<td>3</td>
+<td>1.40</td>
+<td>798</td>
+<td>+5</td>
+<td>+17</td>
+<td>0.38</td>
+<td>deReuck-BOOK-1993</td>
+</tr>
+<tr>
+<td>Ethanol</td>
+<td>6</td>
+<td>1.20</td>
+<td>279</td>
+<td>-4</td>
+<td>+31</td>
+<td>0.47</td>
+<td>Sun-BBPC-1988</td>
+</tr>
+</tbody>
+</table></div>
+<figure>
+<img class="fig-light" src="figures/fig3_melting_curves.png" alt="Figure 3. Melting curves of 17 substances. Black: measured (melting-pressure correlations, Table 2). Blue: predicted from the liquid equation of state and the triple-point enthalpy of fusion, with no melting-curve input. Orange dashed: the liquid-only adiabat rule. The number in each panel is the error of the predicted rise of the melting temperature at the top of the range." style="width:992px" loading="lazy" /><img class="fig-dark" src="figures/fig3_melting_curves_dark.png" alt="Figure 3. Melting curves of 17 substances. Black: measured (melting-pressure correlations, Table 2). Blue: predicted from the liquid equation of state and the triple-point enthalpy of fusion, with no melting-curve input. Orange dashed: the liquid-only adiabat rule. The number in each panel is the error of the predicted rise of the melting temperature at the top of the range." style="width:992px" loading="lazy" />
+<figcaption aria-hidden="true"><strong>Figure 3.</strong> Melting curves of 17 substances. Black: measured (melting-pressure correlations, Table 2). Blue: predicted from the liquid equation of state and the triple-point enthalpy of fusion, with no melting-curve input. Orange dashed: the liquid-only adiabat rule. The number in each panel is the error of the predicted rise of the melting temperature at the top of the range.</figcaption>
+</figure>
+<p>Figure 3 and Table 2 compare predicted and measured melting curves. Because all curves share the triple point, the fair measure of success is the error in the pressure-induced <em>rise</em> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>m</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>P</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>T</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">T_m(P)-T_t</annotation></semantics></math>, not in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>m</mi></msub><annotation encoding="application/x-tex">T_m</annotation></semantics></math> itself. At the top of each measured range the closure’s median error in the rise is 7 % (mean 11 %); 8 of 17 substances are within 5 % and 13 within 15 %. The liquid-only adiabat rule has a median error of 25 % and overestimates the rise for every substance. Expressed in temperature, the mean deviation of the predicted melting temperature over the whole range has a median of 1.3 % and a maximum of 9.9 %.</p>
+<p>The best cases are remarkable given that nothing was fitted: neon to 4.4 times its triple-point temperature and 1 GPa within 1 %, methane to 2.8 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>t</mi></msub><annotation encoding="application/x-tex">T_t</annotation></semantics></math> and 1 GPa within 1 %. The worst are again the flexible hydrocarbons (n-pentane +41 %, propylene +27 %, isopentane +18 %) and carbon dioxide (−18 %), whose reference states lie furthest beyond the pressure range of its equation of state. Argon, the best-characterised substance in the set, is off by −13 %: its initial slope is overestimated by 11 % and the error persists along the curve. For argon the hidden-scale-invariance premise is as good as it gets, so we take this as a measure of the intrinsic accuracy of a <em>linear</em> virial–energy line; Fig. 1 shows the slight curvature of the isochore.</p>
+<figure>
+<img class="fig-light" src="figures/fig4_shift_errors.png" alt="Figure 4. Error of the predicted rise of the melting temperature at the top of each measured range (temperature and pressure of that point in parentheses), for the closure and for the liquid-only adiabat rule." style="width:760px" loading="lazy" /><img class="fig-dark" src="figures/fig4_shift_errors_dark.png" alt="Figure 4. Error of the predicted rise of the melting temperature at the top of each measured range (temperature and pressure of that point in parentheses), for the closure and for the liquid-only adiabat rule." style="width:760px" loading="lazy" />
+<figcaption aria-hidden="true"><strong>Figure 4.</strong> Error of the predicted rise of the melting temperature at the top of each measured range (temperature and pressure of that point in parentheses), for the closure and for the liquid-only adiabat rule.</figcaption>
+</figure>
+<h3 id="blind-tests-benzene-and-toluene">4.4 Blind tests: benzene and toluene</h3>
+<p>Neither benzene nor toluene has a melting correlation in the data set. Osugi <em>et al.</em> [17] measured their freezing pressures with a free-piston gauge to better than one part in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mn>3</mn></msup><annotation encoding="application/x-tex">10^3</annotation></semantics></math>. Using only the equations of state and the CRC enthalpies of fusion (9.87 and 6.64 kJ/mol), the closure predicts:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>measured [17]</th>
+<th>predicted</th>
+<th>error in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></th>
+<th>error in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>m</mi></msub><annotation encoding="application/x-tex">T_m</annotation></semantics></math> at the measured <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></th>
+<th>liquid-only rule, error in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Benzene, 25 °C</td>
+<td>69.3 MPa</td>
+<td>61.0 MPa</td>
+<td>−12 %</td>
+<td>+0.9 % (+2.5 K)</td>
+<td>−33 %</td>
+</tr>
+<tr>
+<td>Toluene, 0 °C</td>
+<td>631.6 MPa</td>
+<td>595.6 MPa</td>
+<td>−6 %</td>
+<td>+1.9 % (+5.2 K)</td>
+<td>−14 %</td>
+</tr>
+<tr>
+<td>Toluene, 25 °C</td>
+<td>843.3 MPa</td>
+<td>770.4 MPa</td>
+<td>−9 %</td>
+<td>+3.4 % (+10.2 K)</td>
+<td>−16 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>For toluene these points lie 95 and 120 K above the triple point and beyond the 500 MPa limit of its equation of state. The predicted initial slopes are 3.02 MPa/K for benzene and 5.44 MPa/K for toluene; the Simon parameters quoted in Ref. [17] (benzene from Babb [2]) correspond to 3.36 and 5.28 MPa/K.</p>
+<figure>
+<img class="fig-light" src="figures/fig5_blind_aromatics.png" alt="Figure 5. Blind tests. Black diamonds: free-piston-gauge freezing pressures of Osugi et al. (1968) [17]. Grey: Simon fits to melting measurements quoted in that paper. Blue: closure prediction. Orange dashed: liquid-only adiabat rule." style="width:840px" loading="lazy" /><img class="fig-dark" src="figures/fig5_blind_aromatics_dark.png" alt="Figure 5. Blind tests. Black diamonds: free-piston-gauge freezing pressures of Osugi et al. (1968) [17]. Grey: Simon fits to melting measurements quoted in that paper. Blue: closure prediction. Orange dashed: liquid-only adiabat rule." style="width:840px" loading="lazy" />
+<figcaption aria-hidden="true"><strong>Figure 5.</strong> Blind tests. Black diamonds: free-piston-gauge freezing pressures of Osugi <em>et al.</em> (1968) [17]. Grey: Simon fits to melting measurements quoted in that paper. Blue: closure prediction. Orange dashed: liquid-only adiabat rule.</figcaption>
+</figure>
+<h3 id="where-it-fails">4.5 Where it fails</h3>
+<p><em>Hydrogen.</em> The residual heat capacity and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math> of liquid hydrogen at its triple point are negative (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mi>−</mi><mn>8.2</mn></mrow><annotation encoding="application/x-tex">\gamma=-8.2</annotation></semantics></math>): zero-point motion, not the classical potential-energy landscape, controls the liquid. The applicability test of Section 2.6 rejects it. Neon, which is mildly quantum, passes the test and is predicted well.</p>
+<p><em>Water.</em> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mi>−</mi><mn>0.2</mn></mrow><annotation encoding="application/x-tex">\gamma=-0.2</annotation></semantics></math> at the triple point, reflecting the density anomaly; the test rejects it, and ice is in any case less dense than the liquid, which no single-line picture with positive <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>γ</mi><annotation encoding="application/x-tex">\gamma</annotation></semantics></math> can produce.</p>
+<p><em>Fluorine, and three of the 55 fluids without melting data</em> (R12, RC318, n-dodecane): the adiabat could not be traced or Eq. (7) had no root within <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.8</mn><msub><mi>ρ</mi><mi>l</mi></msub></mrow><annotation encoding="application/x-tex">1.8\rho_l</annotation></semantics></math>. We list these as “no prediction” and do not tune the numerics to recover them.</p>
+<p><em>Flexible chains.</em> The systematic underestimate of the slope for C3–C5 hydrocarbons (Section 4.2) means that predictions for longer chains in Table 3 should be read as lower bounds on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>P</mi><mi>/</mi><mi>d</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">dP/dT</annotation></semantics></math>.</p>
+<h3 id="robustness">4.6 Robustness</h3>
+<p><em>Reference state.</em> The closure should not depend on which liquid state on the isochore anchors the line. Replacing the adiabat state by the liquid at the crystal’s density <em>and</em> temperature (a metastable compressed liquid) changes the predicted volume change by a few percent for most fluids (geometric-mean ratio to experiment 1.04, r.m.s. 0.18, median 8 %). The isochoric lines are therefore straight to within the accuracy we claim and not better.</p>
+<p><em>Enthalpy of fusion.</em> A ±5 % change in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta H_{\mathrm{fus}}</annotation></semantics></math> changes the predicted volume of fusion by about ±4 % and the predicted slope by only ±1 to ±3 %, as Eq. (10) leads one to expect: to first order the slope is a property of the liquid alone.</p>
+<p><em>Crystal degrees of freedom.</em> See Section 2.5.</p>
+<h2 id="discussion">5. Discussion</h2>
+<p><strong>What the result says.</strong> The pressure dependence of melting is, to a useful approximation, written in the liquid. The crystal enters through a single scalar, its energy relative to the liquid, and its density then follows from the liquid’s own virial–energy line. This is a stronger statement than “the melting line is parallel to an isomorph”, which is the first-order limit and is quantitatively poor for molecular substances (bias −21 % in slope, +25 % in the rise of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>m</mi></msub><annotation encoding="application/x-tex">T_m</annotation></semantics></math>). The improvement comes entirely from taking the density jump between the phases seriously.</p>
+<p><strong>Relation to classical rules.</strong> Simon and Glatzel’s equation has two constants per substance, traditionally interpreted through the internal pressure and the Grüneisen parameter [2]. The present construction computes the curve those constants describe. Equation (12) is recovered in spirit, a linear relation between entropy and volume of fusion with a liquid coefficient, but with the constant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">R\ln2</annotation></semantics></math> replaced by a structure that accommodates rotational melting, which is why carbon dioxide and ethylene are handled where Eq. (12) fails by a factor of two.</p>
+<p><strong>What it does not do.</strong> It does not predict the melting temperature or the enthalpy of fusion. Nothing in the liquid can: in this data set the residual entropy of the liquid at its triple point ranges from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>3.2</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">-3.2R</annotation></semantics></math> (neon) and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>3.55</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">-3.55R</annotation></semantics></math> (argon, krypton, xenon alike) to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>25</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">-25R</annotation></semantics></math> (methyl oleate), and the reduced triple-point temperature <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>t</mi></msub><mi>/</mi><msub><mi>T</mi><mi>c</mi></msub></mrow><annotation encoding="application/x-tex">T_t/T_c</annotation></semantics></math> from 0.21 to 0.71, with no liquid-state quantity taking a common value. The melting temperature is set by a competition of free energies in which errors of 1 kJ/mol matter, and it depends on how a specific molecule packs. The closure takes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>m</mi></msub><annotation encoding="application/x-tex">T_m</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta H_{\mathrm{fus}}</annotation></semantics></math> as given and predicts everything pressure does next.</p>
+<p><strong>A recipe for a new compound.</strong> (1) Measure <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>m</mi></msub><annotation encoding="application/x-tex">T_m</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta H_{\mathrm{fus}}</annotation></semantics></math> by calorimetry. (2) Obtain a liquid equation of state, measured or from a molecular-based model. (3) Trace the configurational adiabat through the liquid at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>m</mi></msub><annotation encoding="application/x-tex">T_m</annotation></semantics></math> and solve Eq. (7) for the crystal density. This gives the density of a crystal that may never have been examined by diffraction, the volume change on melting, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>T</mi><mi>m</mi></msub><mi>/</mi><mi>d</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">dT_m/dP</annotation></semantics></math>. (4) Build Eq. (11) and solve for the melting curve. (5) Check applicability first: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\gamma&gt;0</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>c</mi><mi>v</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi></mrow></msubsup><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c_v^{\mathrm{res}}&gt;0</annotation></semantics></math>, and treat flexible chains and hydrogen-bonded networks with caution. Table 3 applies steps 1–3 to 52 substances for which our data set contains no melting-curve information. They are offered as predictions to be checked.</p>
+<p><strong>Limitations.</strong> The test set is 18 substances and is dominated by small molecules, because that is where reference equations of state and melting data coexist. “Measured” initial slopes inherit the quality of old melting correlations. Equations of state are used beyond their stated pressure range for about half the fluids; the evidence that this is not the dominant error (Section 4.2) is indirect. We have not propagated equation-of-state uncertainties. Enthalpies of fusion that lump neighbouring solid–solid transitions, as for ethane, silently corrupt the input. The accuracy, 10–15 % in slope and volume and 7 % in the rise of the melting point, is useful where nothing else is available and is not competitive with a fit where melting data exist. Finally, the linear line is an approximation even for argon; a controlled treatment of its curvature is the obvious next step.</p>
+<h2 id="conclusion">6. Conclusion</h2>
+<p>The crystal of a molecular substance at its melting point sits, to within about a percent in density, on the straight line that its own liquid draws in the virial–energy plane. That single geometric fact, combined with a calorimetric heat of fusion, yields the volume change on melting, the slope of the melting line and the melting curve to the gigapascal range without adjustable parameters and without any measurement on the crystal. The first-order version of the idea belongs to isomorph theory; the closure that makes it quantitative for real substances, the explanation of why melting lines are steeper than liquid adiabats, and the test against reference data are the contributions of this work. The result holds for noble gases, diatomics, small rigid molecules and, unexpectedly, two alcohols; it degrades for flexible chains and fails for hydrogen and water, in the directions the theory anticipates.</p>
+<h2 id="data-and-code-availability">Data and code availability</h2>
+<p>Everything needed to reproduce every number, table and figure is in the accompanying repository: <code>analysis/hsi.py</code> (the model), <code>analysis/run_all.py</code> (all substances), <code>analysis/blind_aromatics.py</code>, <code>analysis/checks.py</code>, <code>analysis/make_tables.py</code>, <code>analysis/make_figures.py</code>, and the outputs in <code>results/</code>. The software environment is recorded in <code>requirements.txt</code>.</p>
+<h2 id="references">References</h2>
+<ol type="1">
+<li>F. E. Simon and G. Glatzel, <em>Z. Anorg. Allg. Chem.</em> <strong>178</strong>, 309 (1929).</li>
+<li>S. E. Babb Jr., “Parameters in the Simon equation relating pressure and melting temperature”, <em>Rev. Mod. Phys.</em> <strong>35</strong>, 400 (1963).</li>
+<li>F. A. Lindemann, <em>Phys. Z.</em> <strong>11</strong>, 609 (1910).</li>
+<li>S. M. Stishov, “The thermodynamics of melting of simple substances”, <em>Sov. Phys. Usp.</em> <strong>17</strong>, 625 (1975).</li>
+<li>J. L. Tallon, “The entropy change on melting of simple substances”, <em>Phys. Lett. A</em> <strong>76</strong>, 139 (1980).</li>
+<li>N. P. Bailey, U. R. Pedersen, N. Gnan, T. B. Schrøder and J. C. Dyre, “Pressure-energy correlations in liquids. I. Results from computer simulations”, <em>J. Chem. Phys.</em> <strong>129</strong>, 184507 (2008).</li>
+<li>N. Gnan, T. B. Schrøder, U. R. Pedersen, N. P. Bailey and J. C. Dyre, “Pressure-energy correlations in liquids. IV. ‘Isomorphs’ in liquid phase diagrams”, <em>J. Chem. Phys.</em> <strong>131</strong>, 234504 (2009).</li>
+<li>J. C. Dyre, “Hidden scale invariance in condensed matter”, <em>J. Phys. Chem. B</em> <strong>118</strong>, 10007 (2014).</li>
+<li>T. B. Schrøder and J. C. Dyre, “Simplicity of condensed matter at its core: generic definition of a Roskilde-simple system”, <em>J. Chem. Phys.</em> <strong>141</strong>, 204502 (2014).</li>
+<li>U. R. Pedersen, L. Costigliola, N. P. Bailey, T. B. Schrøder and J. C. Dyre, “Thermodynamics of freezing and melting”, <em>Nat. Commun.</em> <strong>7</strong>, 12386 (2016).</li>
+<li>A. N. Singh, J. C. Dyre and U. R. Pedersen, “Solid–liquid coexistence of neon, argon, krypton, and xenon studied by simulations”, <em>J. Chem. Phys.</em> <strong>154</strong>, 134501 (2021).</li>
+<li>D. Fragiadakis and C. M. Roland, “Connection between dynamics and thermodynamics of liquids on the melting line”, <em>Phys. Rev. E</em> <strong>83</strong>, 031504 (2011); arXiv:1103.0500.</li>
+<li>E. Grüneisen, “Theorie des festen Zustandes einatomiger Elemente”, <em>Ann. Phys.</em> <strong>344</strong>, 257 (1912).</li>
+<li>I. H. Bell, J. Wronski, S. Quoilin and V. Lemort, “Pure and pseudo-pure fluid thermophysical property evaluation and the open-source thermophysical property library CoolProp”, <em>Ind. Eng. Chem. Res.</em> <strong>53</strong>, 2498 (2014). Version 8.1.0 used here; original equation-of-state and melting-line sources are identified per fluid by their CoolProp keys in <code>results/triple_point.csv</code> and Table 2.</li>
+<li>C. Bell and contributors, <em>chemicals: Chemical properties component of Chemical Engineering Design Library (ChEDL)</em>, version 1.5.2, https://github.com/CalebBell/chemicals; enthalpies of fusion from the <em>CRC Handbook of Chemistry and Physics</em>.</li>
+<li>L. E. Reeves, G. J. Scott and S. E. Babb Jr., “Melting curves of pressure-transmitting fluids”, <em>J. Chem. Phys.</em> <strong>40</strong>, 3662 (1964).</li>
+<li>J. Osugi, K. Shimizu, K. Yasunami, M. Moritoki and A. Onodera, “Liquid–solid transition at high pressure III. Benzene, monochlorobenzene and toluene at 25 °C”, <em>Rev. Phys. Chem. Japan</em> <strong>38</strong>, 90 (1968).</li>
+<li>NIST Chemistry WebBook, SRD 69, ethane, phase change data, https://webbook.nist.gov/cgi/cbook.cgi?ID=C74840&amp;Mask=4 (entry attributed to Atake and Chihara, 1976).</li>
+<li>J. Timmermans, “Plastic crystals: a historical review”, <em>J. Phys. Chem. Solids</em> <strong>18</strong>, 1 (1961).</li>
+<li>F. Hummel, G. Kresse, J. C. Dyre and U. R. Pedersen, “Hidden scale invariance of metals”, <em>Phys. Rev. B</em> <strong>92</strong>, 174116 (2015); arXiv:1504.03627.</li>
+</ol>
+<h2 id="appendix-a.-predictions">Appendix A. Predictions</h2>
+<p><strong>Table 3.</strong> Predictions for substances for which the data set contains no melting-curve information: volume change on melting and initial pressure coefficient of the melting temperature. Rows flagged <em>yes</em> rely on equation-of-state extrapolation beyond its stated pressure range and are correspondingly less certain. Plastic (rotator-phase) crystals are identified by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>S</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>&lt;</mo><mn>2.5</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">\Delta S_{\mathrm{fus}}&lt;2.5R</annotation></semantics></math>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Substance</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>t</mi></msub><annotation encoding="application/x-tex">T_t</annotation></semantics></math> (K)</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta H_{\mathrm{fus}}</annotation></semantics></math> (kJ/mol)</th>
+<th><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>S</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub><mi>/</mi><mi>R</mi></mrow><annotation encoding="application/x-tex">\Delta S_{\mathrm{fus}}/R</annotation></semantics></math></th>
+<th>predicted <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>V</mi><mi>/</mi><msub><mi>V</mi><mi>l</mi></msub></mrow><annotation encoding="application/x-tex">\Delta V/V_l</annotation></semantics></math> (%)</th>
+<th>predicted <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><msub><mi>T</mi><mi>m</mi></msub><mi>/</mi><mi>d</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">dT_m/dP</annotation></semantics></math> (K/MPa)</th>
+<th>EOS extrapolated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1-Butene</td>
+<td>87.80</td>
+<td>3.96</td>
+<td>5.42</td>
+<td>6.8</td>
+<td>0.103</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Vinyl chloride</td>
+<td>119.31</td>
+<td>4.92</td>
+<td>4.96</td>
+<td>8.6</td>
+<td>0.105</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Isohexane</td>
+<td>119.60</td>
+<td>6.27</td>
+<td>6.31</td>
+<td>7.2</td>
+<td>0.146</td>
+<td>no</td>
+</tr>
+<tr>
+<td>R218</td>
+<td>125.45</td>
+<td>0.48</td>
+<td>0.46</td>
+<td>0.9</td>
+<td>0.231</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>R41</td>
+<td>129.82</td>
+<td>1.43</td>
+<td>1.32</td>
+<td>5.2</td>
+<td>0.160</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>R161</td>
+<td>130.00</td>
+<td>4.02</td>
+<td>3.72</td>
+<td>6.3</td>
+<td>0.103</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Isobutene</td>
+<td>132.40</td>
+<td>5.92</td>
+<td>5.38</td>
+<td>10.3</td>
+<td>0.168</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Carbonyl sulfide</td>
+<td>134.30</td>
+<td>4.73</td>
+<td>4.24</td>
+<td>12.0</td>
+<td>0.151</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>cis-2-Butene</td>
+<td>134.30</td>
+<td>7.31</td>
+<td>6.55</td>
+<td>11.6</td>
+<td>0.151</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>R32</td>
+<td>136.34</td>
+<td>4.51</td>
+<td>3.97</td>
+<td>11.4</td>
+<td>0.126</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>R142b</td>
+<td>142.72</td>
+<td>3.88</td>
+<td>3.27</td>
+<td>5.9</td>
+<td>0.151</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>n-Perfluorobutane</td>
+<td>144.00</td>
+<td>7.66</td>
+<td>6.40</td>
+<td>12.4</td>
+<td>0.271</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Ethylene oxide</td>
+<td>160.65</td>
+<td>5.17</td>
+<td>3.87</td>
+<td>8.7</td>
+<td>0.115</td>
+<td>no</td>
+</tr>
+<tr>
+<td>R143a</td>
+<td>161.34</td>
+<td>6.19</td>
+<td>4.61</td>
+<td>15.1</td>
+<td>0.249</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Xenon</td>
+<td>161.40</td>
+<td>2.27</td>
+<td>1.69</td>
+<td>12.7</td>
+<td>0.400</td>
+<td>no</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>162.68</td>
+<td>6.89</td>
+<td>5.09</td>
+<td>6.2</td>
+<td>0.114</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Tetrahydrofuran</td>
+<td>164.76</td>
+<td>8.54</td>
+<td>6.23</td>
+<td>12.0</td>
+<td>0.163</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Novec649</td>
+<td>165.00</td>
+<td>12.79</td>
+<td>9.32</td>
+<td>11.2</td>
+<td>0.232</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>R123</td>
+<td>166.00</td>
+<td>7.63</td>
+<td>5.53</td>
+<td>9.3</td>
+<td>0.174</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>trans-2-Butene</td>
+<td>167.60</td>
+<td>9.76</td>
+<td>7.00</td>
+<td>17.6</td>
+<td>0.230</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>R141b</td>
+<td>169.68</td>
+<td>5.00</td>
+<td>3.54</td>
+<td>6.8</td>
+<td>0.184</td>
+<td>no</td>
+</tr>
+<tr>
+<td>R245fa</td>
+<td>171.05</td>
+<td>7.99</td>
+<td>5.62</td>
+<td>11.4</td>
+<td>0.199</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Chlorine</td>
+<td>172.17</td>
+<td>6.40</td>
+<td>4.47</td>
+<td>17.3</td>
+<td>0.189</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>R116</td>
+<td>173.10</td>
+<td>2.69</td>
+<td>1.87</td>
+<td>9.7</td>
+<td>0.508</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>R115</td>
+<td>173.57</td>
+<td>1.86</td>
+<td>1.29</td>
+<td>3.9</td>
+<td>0.323</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>n-Hexane</td>
+<td>177.83</td>
+<td>13.08</td>
+<td>8.85</td>
+<td>14.6</td>
+<td>0.225</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Toluene</td>
+<td>178.00</td>
+<td>6.64</td>
+<td>4.49</td>
+<td>7.3</td>
+<td>0.184</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Ethylbenzene</td>
+<td>178.20</td>
+<td>9.18</td>
+<td>6.20</td>
+<td>8.4</td>
+<td>0.178</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Acetone</td>
+<td>178.50</td>
+<td>5.77</td>
+<td>3.89</td>
+<td>7.6</td>
+<td>0.150</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Cyclopentane</td>
+<td>179.70</td>
+<td>0.61</td>
+<td>0.41</td>
+<td>1.0</td>
+<td>0.254</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Nitrous oxide</td>
+<td>182.33</td>
+<td>6.54</td>
+<td>4.31</td>
+<td>21.7</td>
+<td>0.215</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>n-Heptane</td>
+<td>182.55</td>
+<td>14.03</td>
+<td>9.24</td>
+<td>13.9</td>
+<td>0.233</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Hydrogen sulfide</td>
+<td>187.70</td>
+<td>2.38</td>
+<td>1.53</td>
+<td>8.2</td>
+<td>0.222</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>R1123</td>
+<td>195.15</td>
+<td>9.07</td>
+<td>5.59</td>
+<td>22.1</td>
+<td>0.280</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Ammonia</td>
+<td>195.50</td>
+<td>5.66</td>
+<td>3.48</td>
+<td>14.6</td>
+<td>0.117</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Propylene glycol</td>
+<td>213.00</td>
+<td>8.18</td>
+<td>4.62</td>
+<td>5.5</td>
+<td>0.099</td>
+<td>no</td>
+</tr>
+<tr>
+<td>n-Octane</td>
+<td>216.37</td>
+<td>20.73</td>
+<td>11.52</td>
+<td>17.7</td>
+<td>0.277</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>n-Nonane</td>
+<td>219.70</td>
+<td>15.47</td>
+<td>8.47</td>
+<td>12.8</td>
+<td>0.300</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>R1130(E)</td>
+<td>223.31</td>
+<td>9.53</td>
+<td>5.13</td>
+<td>16.1</td>
+<td>0.265</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Sulfur hexafluoride</td>
+<td>223.56</td>
+<td>5.02</td>
+<td>2.70</td>
+<td>17.0</td>
+<td>0.600</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>m-Xylene</td>
+<td>225.30</td>
+<td>11.60</td>
+<td>6.19</td>
+<td>14.9</td>
+<td>0.334</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>R113</td>
+<td>236.93</td>
+<td>2.47</td>
+<td>1.25</td>
+<td>4.0</td>
+<td>0.426</td>
+<td>no</td>
+</tr>
+<tr>
+<td>1,2-Dichloroethane</td>
+<td>237.52</td>
+<td>8.84</td>
+<td>4.48</td>
+<td>11.0</td>
+<td>0.219</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>n-Decane</td>
+<td>243.50</td>
+<td>28.72</td>
+<td>14.19</td>
+<td>20.6</td>
+<td>0.323</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>n-Undecane</td>
+<td>247.54</td>
+<td>22.20</td>
+<td>10.79</td>
+<td>11.8</td>
+<td>0.264</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>o-Xylene</td>
+<td>247.99</td>
+<td>13.60</td>
+<td>6.60</td>
+<td>14.3</td>
+<td>0.301</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Methyl oleate</td>
+<td>253.47</td>
+<td>49.54</td>
+<td>23.51</td>
+<td>10.3</td>
+<td>0.174</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Neopentane</td>
+<td>256.60</td>
+<td>3.10</td>
+<td>1.45</td>
+<td>8.0</td>
+<td>0.762</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Benzene</td>
+<td>278.67</td>
+<td>9.87</td>
+<td>4.26</td>
+<td>13.4</td>
+<td>0.331</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>p-Xylene</td>
+<td>286.40</td>
+<td>17.12</td>
+<td>7.19</td>
+<td>17.8</td>
+<td>0.364</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Methyl palmitate</td>
+<td>302.71</td>
+<td>44.16</td>
+<td>17.54</td>
+<td>11.7</td>
+<td>0.251</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Methyl stearate</td>
+<td>311.84</td>
+<td>49.34</td>
+<td>19.03</td>
+<td>11.7</td>
+<td>0.260</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="appendix-b.-derivation-of-eq.-10">Appendix B. Derivation of Eq. (10)</h2>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ξ</mi><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>ρ</mi><mi>/</mi><msub><mi>ρ</mi><mi>l</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\xi=\ln(\rho/\rho_l)</annotation></semantics></math> along the reference adiabat and expand</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><mi>R</mi><mi>T</mi><mo>+</mo><msub><mi>k</mi><mn>1</mn></msub><mi>ξ</mi><mo>+</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mi>k</mi><mn>2</mn></msub><msup><mi>ξ</mi><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>γ</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>ξ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>γ</mi><mo>+</mo><msup><mi>γ</mi><mo>′</mo></msup><mi>ξ</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">W_{\mathrm{ad}}(\xi)=-RT+k_1\xi+\tfrac12k_2\xi^2,\qquad \gamma_{\mathrm{ad}}(\xi)=\gamma+\gamma&#39;\xi,</annotation></semantics></math></span></p>
+<p>with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>t</mi></msub><mo>≈</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">P_t\approx0</annotation></semantics></math> so that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>s</mi></msub><mo>=</mo><msub><mi>W</mi><mi>l</mi></msub><mo>=</mo><mi>−</mi><mi>R</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">W_s=W_l=-RT</annotation></semantics></math>. Then</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><msub><mi>W</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>R</mi><mi>T</mi></mrow><mrow><msub><mi>γ</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac><mo>=</mo><mfrac><msub><mi>k</mi><mn>1</mn></msub><mi>γ</mi></mfrac><mspace width="0.167em"></mspace><mi>x</mi><mo>+</mo><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">[</mo><mfrac><msub><mi>k</mi><mn>2</mn></msub><mrow><mn>2</mn><mi>γ</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><msub><mi>k</mi><mn>1</mn></msub><msup><mi>γ</mi><mo>′</mo></msup></mrow><msup><mi>γ</mi><mn>2</mn></msup></mfrac><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">]</mo><msup><mi>x</mi><mn>2</mn></msup><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mo>∫</mo><mn>0</mn><mi>x</mi></msubsup><msub><mi>W</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mspace width="0.167em"></mspace><mi>d</mi><mi>ξ</mi><mo>=</mo><mi>−</mi><mi>R</mi><mi>T</mi><mi>x</mi><mo>+</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mi>k</mi><mn>1</mn></msub><msup><mi>x</mi><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{W_{\mathrm{ad}}(x)+RT}{\gamma_{\mathrm{ad}}(x)}=\frac{k_1}{\gamma}\,x+\Big[\frac{k_2}{2\gamma}-\frac{k_1\gamma&#39;}{\gamma^2}\Big]x^2,\qquad \int_0^xW_{\mathrm{ad}}\,d\xi=-RTx+\tfrac12k_1x^2 .</annotation></semantics></math></span></p>
+<p>Equation (8) gives</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>U</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mi>x</mi><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">(</mo><mfrac><msub><mi>k</mi><mn>1</mn></msub><mi>γ</mi></mfrac><mo>+</mo><mi>R</mi><mi>T</mi><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">)</mo><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup><mo minsize="180%" maxsize="180%" stretchy="true" form="prefix">[</mo><mfrac><msub><mi>k</mi><mn>2</mn></msub><mrow><mn>2</mn><mi>γ</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><msub><mi>k</mi><mn>1</mn></msub><msup><mi>γ</mi><mo>′</mo></msup></mrow><msup><mi>γ</mi><mn>2</mn></msup></mfrac><mo>−</mo><mfrac><msub><mi>k</mi><mn>1</mn></msub><mn>2</mn></mfrac><mo minsize="180%" maxsize="180%" stretchy="true" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta U_{\mathrm{fus}}=x\Big(\frac{k_1}{\gamma}+RT\Big)+x^2\Big[\frac{k_2}{2\gamma}-\frac{k_1\gamma&#39;}{\gamma^2}-\frac{k_1}{2}\Big].</annotation></semantics></math></span></p>
+<p>Differentiating <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mi>P</mi><mi>/</mi><mi>ρ</mi><mo>−</mo><mi>R</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">W=P/\rho-RT</annotation></semantics></math> along the adiabat with Eq. (4) gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mn>1</mn></msub><mo>=</mo><msub><mi>K</mi><mi>σ</mi></msub><mi>/</mi><msub><mi>ρ</mi><mi>l</mi></msub><mo>−</mo><mi>γ</mi><mi>R</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">k_1=K_\sigma/\rho_l-\gamma RT</annotation></semantics></math> at zero pressure, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>K</mi><mi>σ</mi></msub><annotation encoding="application/x-tex">K_\sigma</annotation></semantics></math>, the derivative <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>P</mi><mi>/</mi><mi>d</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>ρ</mi></mrow><annotation encoding="application/x-tex">dP/d\ln\rho</annotation></semantics></math> at constant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>s</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi></mrow></msup><annotation encoding="application/x-tex">s^{\mathrm{res}}</annotation></semantics></math>, equals <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>T</mi></msub><mo>+</mo><mi>γ</mi><mi>T</mi><msub><mi>β</mi><mi>V</mi></msub></mrow><annotation encoding="application/x-tex">K_T+\gamma T\beta_V</annotation></semantics></math>; hence <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mn>1</mn></msub><mi>/</mi><mi>γ</mi><mo>+</mo><mi>R</mi><mi>T</mi><mo>=</mo><msub><mi>K</mi><mi>σ</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>ρ</mi><mi>l</mi></msub><mi>γ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">k_1/\gamma+RT=K_\sigma/(\rho_l\gamma)</annotation></semantics></math>. With <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>V</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>x</mi></mrow></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><msub><mi>ρ</mi><mi>l</mi></msub></mrow><annotation encoding="application/x-tex">\Delta V=(1-e^{-x})/\rho_l</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>≈</mo><mi mathvariant="normal">Δ</mi><msub><mi>U</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta H_{\mathrm{fus}}\approx\Delta U_{\mathrm{fus}}</annotation></semantics></math> at zero pressure,</p>
+<p><span class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><mrow><mi>T</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">Δ</mi><mi>V</mi></mrow></mfrac><mo>=</mo><mfrac><msub><mi>K</mi><mi>σ</mi></msub><mrow><mi>γ</mi><mi>T</mi></mrow></mfrac><mspace width="0.167em"></mspace><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">[</mo><mn>1</mn><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>+</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>x</mi><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">]</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\frac{\Delta H_{\mathrm{fus}}}{T\,\Delta V}=\frac{K_\sigma}{\gamma T}\,\big[1+(B+\tfrac12)\,x\big].</annotation></semantics></math></span></p>
+<p>Since <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>σ</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>γ</mi><mi>T</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi>β</mi><mi>V</mi></msub><mo>+</mo><msub><mi>K</mi><mi>T</mi></msub><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>γ</mi><mi>T</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">K_\sigma/(\gamma T)=\beta_V+K_T/(\gamma T)</annotation></semantics></math> and, to leading order, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msub><mi>ρ</mi><mi>l</mi></msub><mspace width="0.167em"></mspace><mi mathvariant="normal">Δ</mi><msub><mi>H</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub><mspace width="0.167em"></mspace><mi>γ</mi><mi>/</mi><msub><mi>K</mi><mi>σ</mi></msub></mrow><annotation encoding="application/x-tex">x=\rho_l\,\Delta H_{\mathrm{fus}}\,\gamma/K_\sigma</annotation></semantics></math>, the correction equals <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo>+</mo><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><msub><mi>ρ</mi><mi>l</mi></msub><mspace width="0.167em"></mspace><mi mathvariant="normal">Δ</mi><msub><mi>S</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><annotation encoding="application/x-tex">(B+\tfrac12)\,\rho_l\,\Delta S_{\mathrm{fus}}</annotation></semantics></math>, which is Eq. (10).</p>
+<footer class="colophon">Every number, table and figure on this page is generated by the code in the accompanying repository
+(<code>analysis/</code>, outputs in <code>results/</code>). Liquid properties: CoolProp 8.1.0 reference equations of state.
+Enthalpies of fusion: CRC Handbook via <code>chemicals</code> 1.5.2.</footer>
+</main>

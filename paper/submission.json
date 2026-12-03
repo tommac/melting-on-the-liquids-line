@@ -1,0 +1,33 @@
+{
+ "author_line": "Tom Maciejewski",
+ "affiliation": "Independent Researcher",
+ "authors": [
+  {
+   "given": "Tom",
+   "family": "Maciejewski",
+   "affiliation": "Independent Researcher"
+  }
+ ],
+ "copyright_holder": "Tom Maciejewski",
+ "year": "2026",
+ "code_license": "MIT",
+ "version": "2.0.0",
+ "date": "2026-12-02",
+ "repository": "https://github.com/tommac/melting-on-the-liquids-line",
+ "include_nist_extract": false,
+ "keywords": [
+  "melting curve",
+  "Clausius-Clapeyron equation",
+  "enthalpy of fusion",
+  "volume change on melting",
+  "isomorph theory",
+  "hidden scale invariance",
+  "density scaling",
+  "equation of state",
+  "Simon-Glatzel equation"
+ ],
+ "availability": "{FILES} The repository is public at <https://github.com/tommac/melting-on-the-liquids-line>; the state that corresponds to this version of the paper carries the tag `v2.0.0`. The code is released under the MIT License and the text, figures and tables under CC BY 4.0; data taken from other sources, and their terms, are listed in `NOTICE.md`. The extract of the NIST Chemistry WebBook that `analysis/build_inputs.py` reads is not redistributed; `analysis/nist_webbook_fetch.py` recreates it, and the audited input table derived from it, `data/fusion_inputs.csv`, is in the repository.",
+ "ai_models": "Claude (Anthropic), run in Claude Code: derivations, analysis code, data audit, literature search and drafting.",
+ "human_role": "Posed the question and directed the work; read and approved the manuscript. The derivations, code, data audit and literature search were carried out by the AI system and were not independently re-derived or re-checked by the author, who takes responsibility for the submission.",
+ "ai_statement": "The derivations, the analysis code, the audit of the data, the literature search and the text of this paper were produced with an AI system, Claude (Anthropic), run in Claude Code, working at the direction of the author. The author posed the question and directed the work, and read and approved the manuscript. The derivations, code, data audit and literature search were carried out by the AI system and were not independently re-derived or re-checked by the author, who takes responsibility for the submission. The bibliography was generated from Crossref records, and the statements about prior work on which Section 1 rests were checked by the same system against the text or the abstract of the cited papers, not by a specialist in the field."
+}

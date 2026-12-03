@@ -1,0 +1,4 @@
+name,dV_cm3_mol,u_cm3_mol,method,source
+Nitrogen,2.525,,dilatometric volume change extrapolated to the triple point,GrillyMills1957
+CarbonDioxide,8.05,,from the densities of liquid (1.178 g/cm³) and solid (1.501 g/cm³) at the triple point,Clusius1960b
+Oxygen,0.80,0.03,X-ray molar volume of the solid and the density of the liquid,Roder1978

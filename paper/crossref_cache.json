@@ -1,0 +1,6610 @@
+{
+"10.1080/08957959.2011.629617": {
+"DOI": "10.1080/08957959.2011.629617",
+"title": [
+"Melting curves of argon and methane"
+],
+"author": [
+{
+"given": "Evan H.",
+"family": "Abramson",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"High Pressure Research"
+],
+"volume": "31",
+"page": "549-554",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2011,
+12
+]
+]
+},
+"type": "journal-article",
+"publisher": "Informa UK Limited",
+"editor": null
+},
+"10.1246/cl.1976.683": {
+"DOI": "10.1246/cl.1976.683",
+"title": [
+"CALORIMETRIC STUDY OF THE PHASE CHANGES IN SOLID ETHANE"
+],
+"author": [
+{
+"given": "Tooru",
+"family": "Atake",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Department of Chemistry, Faculty of Science, Osaka University"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Hideaki",
+"family": "Chihara",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Department of Chemistry, Faculty of Science, Osaka University"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"Chemistry Letters"
+],
+"volume": "5",
+"page": "683-688",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1976,
+7
+]
+]
+},
+"type": "journal-article",
+"publisher": "Oxford University Press (OUP)",
+"editor": null
+},
+"10.1103/RevModPhys.35.400": {
+"DOI": "10.1103/revmodphys.35.400",
+"title": [
+"Parameters in the Simon Equation Relating Pressure and Melting Temperature"
+],
+"author": [
+{
+"given": "Stanley E.",
+"family": "Babb",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Reviews of Modern Physics"
+],
+"volume": "35",
+"page": "400-413",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1963,
+4,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "American Physical Society (APS)",
+"editor": null
+},
+"10.1063/1.2982247": {
+"DOI": "10.1063/1.2982247",
+"title": [
+"Pressure-energy correlations in liquids. I. Results from computer simulations"
+],
+"author": [
+{
+"given": "Nicholas P.",
+"family": "Bailey",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Roskilde University DNRF Center \u201cGlass and Time,\u201d IMFUFA, Department of Sciences, , P.O. Box 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Ulf R.",
+"family": "Pedersen",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Roskilde University DNRF Center \u201cGlass and Time,\u201d IMFUFA, Department of Sciences, , P.O. Box 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Nicoletta",
+"family": "Gnan",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Roskilde University DNRF Center \u201cGlass and Time,\u201d IMFUFA, Department of Sciences, , P.O. Box 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Thomas B.",
+"family": "Schr\u00f8der",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Roskilde University DNRF Center \u201cGlass and Time,\u201d IMFUFA, Department of Sciences, , P.O. Box 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Jeppe C.",
+"family": "Dyre",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Roskilde University DNRF Center \u201cGlass and Time,\u201d IMFUFA, Department of Sciences, , P.O. Box 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Chemical Physics"
+],
+"volume": "129",
+"page": null,
+"article-number": "184507",
+"issued": {
+"date-parts": [
+[
+2008,
+11,
+14
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1063/1.2982249": {
+"DOI": "10.1063/1.2982249",
+"title": [
+"Pressure-energy correlations in liquids. II. Analysis and consequences"
+],
+"author": [
+{
+"given": "Nicholas P.",
+"family": "Bailey",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Roskilde University DNRF Center \u201cGlass and Time,\u201d IMFUFA, Department of Sciences, , P.O. Box 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Ulf R.",
+"family": "Pedersen",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Roskilde University DNRF Center \u201cGlass and Time,\u201d IMFUFA, Department of Sciences, , P.O. Box 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Nicoletta",
+"family": "Gnan",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Roskilde University DNRF Center \u201cGlass and Time,\u201d IMFUFA, Department of Sciences, , P.O. Box 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Thomas B.",
+"family": "Schr\u00f8der",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Roskilde University DNRF Center \u201cGlass and Time,\u201d IMFUFA, Department of Sciences, , P.O. Box 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Jeppe C.",
+"family": "Dyre",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Roskilde University DNRF Center \u201cGlass and Time,\u201d IMFUFA, Department of Sciences, , P.O. Box 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Chemical Physics"
+],
+"volume": "129",
+"page": null,
+"article-number": "184508",
+"issued": {
+"date-parts": [
+[
+2008,
+11,
+14
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1016/0021-9614(82)90044-1": {
+"DOI": "10.1016/0021-9614(82)90044-1",
+"title": [
+"The melting curve of carbon monoxide"
+],
+"author": [
+{
+"given": "Susana F.",
+"family": "Barreiros",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Jorge C.G.",
+"family": "Calado",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Manuel",
+"family": "Nunes da Ponte",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Chemical Thermodynamics"
+],
+"volume": "14",
+"page": "1197-1198",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1982,
+12
+]
+]
+},
+"type": "journal-article",
+"publisher": "Elsevier BV",
+"editor": null
+},
+"10.1021/ie4033999": {
+"DOI": "10.1021/ie4033999",
+"title": [
+"Pure and Pseudo-pure Fluid Thermophysical Property Evaluation and the Open-Source Thermophysical Property Library CoolProp"
+],
+"author": [
+{
+"given": "Ian H.",
+"family": "Bell",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Energy Systems Research Unit, University of Li\u00e8ge, Li\u00e8ge, Belgium"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Jorrit",
+"family": "Wronski",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Department\rof Mechanical Engineering, Technical University of Denmark, Kongens Lyngby, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Sylvain",
+"family": "Quoilin",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Energy Systems Research Unit, University of Li\u00e8ge, Li\u00e8ge, Belgium"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Vincent",
+"family": "Lemort",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Energy Systems Research Unit, University of Li\u00e8ge, Li\u00e8ge, Belgium"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Industrial &amp; Engineering Chemistry Research"
+],
+"volume": "53",
+"page": "2498-2508",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2014,
+1,
+27
+]
+]
+},
+"type": "journal-article",
+"publisher": "American Chemical Society (ACS)",
+"editor": null
+},
+"10.1063/5.0097088": {
+"DOI": "10.1063/5.0097088",
+"title": [
+"Connecting entropy scaling and density scaling"
+],
+"author": [
+{
+"ORCID": "https://orcid.org/0000-0003-1091-9080",
+"authenticated-orcid": false,
+"given": "Ian H.",
+"family": "Bell",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Applied Chemicals and Materials Division, National Institute of Standards and Technology 1 , Boulder, Colorado 80305, USA"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Robin",
+"family": "Fingerhut",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Thermodynamics and Process Engineering, Technische Universit\u00e4t Berlin 2 , Ernst-Reuter-Platz 1, 10587 Berlin, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-7947-4051",
+"authenticated-orcid": false,
+"given": "Jadran",
+"family": "Vrabec",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Thermodynamics and Process Engineering, Technische Universit\u00e4t Berlin 2 , Ernst-Reuter-Platz 1, 10587 Berlin, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-3324-2693",
+"authenticated-orcid": false,
+"given": "Lorenzo",
+"family": "Costigliola",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Department of Science and Environment, Roskilde University 3 , P.O. BOX 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Chemical Physics"
+],
+"volume": "157",
+"page": null,
+"article-number": "074501",
+"issued": {
+"date-parts": [
+[
+2022,
+8,
+17
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1063/1.1859286": {
+"DOI": "10.1063/1.1859286",
+"title": [
+"A Reference Equation of State for the Thermodynamic Properties of Ethane for Temperatures from the Melting Line to 675 K and Pressures up to 900 MPa"
+],
+"author": [
+{
+"given": "D.",
+"family": "B\u00fccker",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik, Ruhr-Universit\u00e4t Bochum, D-44780\u2009Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "W.",
+"family": "Wagner",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik, Ruhr-Universit\u00e4t Bochum, D-44780\u2009Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Physical and Chemical Reference Data"
+],
+"volume": "35",
+"page": "205-266",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2006,
+1,
+31
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1063/1.1901687": {
+"DOI": "10.1063/1.1901687",
+"title": [
+"Reference Equations of State for the Thermodynamic Properties of Fluid Phase n-Butane and Isobutane"
+],
+"author": [
+{
+"given": "D.",
+"family": "B\u00fccker",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik, Ruhr-Universit\u00e4t Bochum, D-44780\u2009Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "W.",
+"family": "Wagner",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik, Ruhr-Universit\u00e4t Bochum, D-44780\u2009Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Physical and Chemical Reference Data"
+],
+"volume": "35",
+"page": "929-1019",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2006,
+6,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1201/b17118": {
+"DOI": "10.1201/b17118",
+"title": [
+"CRC Handbook of Chemistry and Physics"
+],
+"author": null,
+"container-title": [],
+"volume": null,
+"page": null,
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2014,
+6,
+4
+]
+]
+},
+"type": "book",
+"publisher": "CRC Press",
+"editor": [
+{
+"given": "William M.",
+"family": "Haynes",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "editor"
+}
+]
+}
+]
+},
+"10.1039/C5CP06363A": {
+"DOI": "10.1039/c5cp06363a",
+"title": [
+"Freezing and melting line invariants of the Lennard-Jones system"
+],
+"author": [
+{
+"given": "Lorenzo",
+"family": "Costigliola",
+"sequence": "first",
+"affiliation": [
+{
+"name": "\u201cGlass and Time\u201d, IMFUFA, Department of Sciences"
+},
+{
+"name": "Roskilde University"
+},
+{
+"name": "DK-4000 Roskilde"
+},
+{
+"name": "Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Thomas B.",
+"family": "Schr\u00f8der",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "\u201cGlass and Time\u201d, IMFUFA, Department of Sciences"
+},
+{
+"name": "Roskilde University"
+},
+{
+"name": "DK-4000 Roskilde"
+},
+{
+"name": "Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Jeppe C.",
+"family": "Dyre",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "\u201cGlass and Time\u201d, IMFUFA, Department of Sciences"
+},
+{
+"name": "Roskilde University"
+},
+{
+"name": "DK-4000 Roskilde"
+},
+{
+"name": "Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Physical Chemistry Chemical Physics"
+],
+"volume": "18",
+"page": "14678-14690",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2016
+]
+]
+},
+"type": "journal-article",
+"publisher": "Royal Society of Chemistry (RSC)",
+"editor": null
+},
+"10.1103/PhysRevB.61.6535": {
+"DOI": "10.1103/physrevb.61.6535",
+"title": [
+"Extended and accurate determination of the melting curves of argon, helium, ice<mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mml:mo>(</mml:mo><mml:mrow><mml:msub><mml:mrow><mml:mi mathvariant=\"normal\">H</mml:mi></mml:mrow><mml:mrow><mml:mn>2</mml:mn></mml:mrow></mml:msub></mml:mrow><mml:mi mathvariant=\"normal\">O</mml:mi><mml:mo>)</mml:mo><mml:mo>,</mml:mo></mml:math>and hydrogen<mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mml:mo>(</mml:mo><mml:mrow><mml:msub><mml:mrow><mml:mi mathvariant=\"normal\">H</mml:mi></mml:mrow><mml:mrow><mml:mn>2</mml:mn></mml:mrow></mml:msub></mml:mrow><mml:mo>)</mml:mo></mml:math>"
+],
+"author": [
+{
+"given": "Fr\u00e9d\u00e9ric",
+"family": "Datchi",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Paul",
+"family": "Loubeyre",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Ren\u00e9",
+"family": "LeToullec",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Physical Review B"
+],
+"volume": "61",
+"page": "6535-6546",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2000,
+3,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "American Physical Society (APS)",
+"editor": null
+},
+"10.1021/jp501852b": {
+"DOI": "10.1021/jp501852b",
+"title": [
+"Hidden Scale Invariance in Condensed Matter"
+],
+"author": [
+{
+"given": "Jeppe C.",
+"family": "Dyre",
+"sequence": "first",
+"affiliation": [
+{
+"name": "DNRF Center \u201cGlass\rand Time\u201d, IMFUFA, Department of Sciences, Roskilde University, P.O. Box 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Physical Chemistry B"
+],
+"volume": "118",
+"page": "10007-10024",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2014,
+7,
+25
+]
+]
+},
+"type": "journal-article",
+"publisher": "American Chemical Society (ACS)",
+"editor": null
+},
+"10.1103/PhysRevE.83.031504": {
+"DOI": "10.1103/physreve.83.031504",
+"title": [
+"Connection between dynamics and thermodynamics of liquids on the melting line"
+],
+"author": [
+{
+"given": "D.",
+"family": "Fragiadakis",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "C. M.",
+"family": "Roland",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"Physical Review E"
+],
+"volume": "83",
+"page": null,
+"article-number": "031504",
+"issued": {
+"date-parts": [
+[
+2011,
+3,
+21
+]
+]
+},
+"type": "journal-article",
+"publisher": "American Physical Society (APS)",
+"editor": null
+},
+"10.1021/ci050067b": {
+"DOI": "10.1021/ci050067b",
+"title": [
+"ThermoData Engine (TDE):\u2009 Software Implementation of the Dynamic Data Evaluation Concept"
+],
+"author": [
+{
+"given": "Michael",
+"family": "Frenkel",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Physical and Chemical Properties Division, National Institute of Standards and Technology, Boulder, Colorado 80305-3328"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Robert D.",
+"family": "Chirico",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Physical and Chemical Properties Division, National Institute of Standards and Technology, Boulder, Colorado 80305-3328"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Vladimir",
+"family": "Diky",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Physical and Chemical Properties Division, National Institute of Standards and Technology, Boulder, Colorado 80305-3328"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Xinjian",
+"family": "Yan",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Physical and Chemical Properties Division, National Institute of Standards and Technology, Boulder, Colorado 80305-3328"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Qian",
+"family": "Dong",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Physical and Chemical Properties Division, National Institute of Standards and Technology, Boulder, Colorado 80305-3328"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Chris",
+"family": "Muzny",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Physical and Chemical Properties Division, National Institute of Standards and Technology, Boulder, Colorado 80305-3328"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Chemical Information and Modeling"
+],
+"volume": "45",
+"page": "816-838",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2005,
+5,
+18
+]
+]
+},
+"type": "journal-article",
+"publisher": "American Chemical Society (ACS)",
+"editor": null
+},
+"10.1103/PhysRev.102.308": {
+"DOI": "10.1103/physrev.102.308",
+"title": [
+"The Lindemann and Gr\u00fcneisen Laws"
+],
+"author": [
+{
+"given": "J. J.",
+"family": "Gilvarry",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Physical Review"
+],
+"volume": "102",
+"page": "308-316",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1956,
+4,
+15
+]
+]
+},
+"type": "journal-article",
+"publisher": "American Physical Society (APS)",
+"editor": null
+},
+"10.1063/1.3265957": {
+"DOI": "10.1063/1.3265957",
+"title": [
+"Pressure-energy correlations in liquids. IV. \u201cIsomorphs\u201d in liquid phase diagrams"
+],
+"author": [
+{
+"given": "Nicoletta",
+"family": "Gnan",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Roskilde University DNRF Center \u201cGlass and Time,\u201d IMFUFA, Department of Sciences, , P.O. Box 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Thomas B.",
+"family": "Schr\u00f8der",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Roskilde University DNRF Center \u201cGlass and Time,\u201d IMFUFA, Department of Sciences, , P.O. Box 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Ulf R.",
+"family": "Pedersen",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Roskilde University DNRF Center \u201cGlass and Time,\u201d IMFUFA, Department of Sciences, , P.O. Box 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Nicholas P.",
+"family": "Bailey",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Roskilde University DNRF Center \u201cGlass and Time,\u201d IMFUFA, Department of Sciences, , P.O. Box 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Jeppe C.",
+"family": "Dyre",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Roskilde University DNRF Center \u201cGlass and Time,\u201d IMFUFA, Department of Sciences, , P.O. Box 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Chemical Physics"
+],
+"volume": "131",
+"page": null,
+"article-number": "234504",
+"issued": {
+"date-parts": [
+[
+2009,
+12,
+17
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1002/andp.19123441202": {
+"DOI": "10.1002/andp.19123441202",
+"title": [
+"Theorie des festen Zustandes einatomiger Elemente"
+],
+"author": [
+{
+"given": "E.",
+"family": "Gr\u00fcneisen",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Annalen der Physik"
+],
+"volume": "344",
+"page": "257-306",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1912,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "Wiley",
+"editor": null
+},
+"10.1103/PhysRevB.92.174116": {
+"DOI": "10.1103/physrevb.92.174116",
+"title": [
+"Hidden scale invariance of metals"
+],
+"author": [
+{
+"given": "Felix",
+"family": "Hummel",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Georg",
+"family": "Kresse",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Jeppe C.",
+"family": "Dyre",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Ulf R.",
+"family": "Pedersen",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Physical Review B"
+],
+"volume": "92",
+"page": null,
+"article-number": "174116",
+"issued": {
+"date-parts": [
+[
+2015,
+11,
+23
+]
+]
+},
+"type": "journal-article",
+"publisher": "American Physical Society (APS)",
+"editor": null
+},
+"10.1007/978-1-4613-2213-9_132": {
+"DOI": "10.1007/978-1-4613-2213-9_132",
+"title": [
+"Thermodynamic Properties of Neon for Temperatures from the Triple Point to 700 K at Pressures to 700 MPa"
+],
+"author": [
+{
+"given": "R.",
+"family": "Katti",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "R. T",
+"family": "Jacobsen",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "R. B.",
+"family": "Stewart",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "M.",
+"family": "Jahangiri",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Advances in Cryogenic Engineering"
+],
+"volume": null,
+"page": "1189-1197",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1986
+]
+]
+},
+"type": "book-chapter",
+"publisher": "Springer US",
+"editor": null
+},
+"10.1063/5.0096947": {
+"DOI": "10.1063/5.0096947",
+"title": [
+"Freezing density scaling of fluid transport properties: Application to liquefied noble gases"
+],
+"author": [
+{
+"ORCID": "https://orcid.org/0000-0002-3393-6767",
+"authenticated-orcid": false,
+"given": "S. A.",
+"family": "Khrapak",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Joint Institute for High Temperatures, Russian Academy of Sciences , 125412 Moscow, Russia"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0001-9987-4530",
+"authenticated-orcid": false,
+"given": "A. G.",
+"family": "Khrapak",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Joint Institute for High Temperatures, Russian Academy of Sciences , 125412 Moscow, Russia"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Chemical Physics"
+],
+"volume": "157",
+"page": null,
+"article-number": "014501",
+"issued": {
+"date-parts": [
+[
+2022,
+7,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1063/1.3160306": {
+"DOI": "10.1063/1.3160306",
+"title": [
+"Fundamental Equations of State for Parahydrogen, Normal Hydrogen, and Orthohydrogen"
+],
+"author": [
+{
+"given": "J. W.",
+"family": "Leachman",
+"sequence": "first",
+"affiliation": [
+{
+"name": "University of Idaho Center for Applied Thermodynamic Studies (CATS), , Moscow, Idaho 83844, USA"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "R. T",
+"family": "Jacobsen",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Idaho State University College of Engineering, , Pocatello, Idaho 83209, USA"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "S. G.",
+"family": "Penoncello",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "University of Idaho Center for Applied Thermodynamics Studies (CATS), , Moscow, Idaho 83844, USA"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "E. W.",
+"family": "Lemmon",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "National Institute of Standards and Technology Thermophysical Properties Division, , 325 Broadway, Boulder, Colorado 80305, USA"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Physical and Chemical Reference Data"
+],
+"volume": "38",
+"page": "721-748",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2009,
+9,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1021/je050186n": {
+"DOI": "10.1021/je050186n",
+"title": [
+"Short Fundamental Equations of State for 20 Industrial Fluids"
+],
+"author": [
+{
+"given": "Eric W.",
+"family": "Lemmon",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Physical and Chemical Properties Division, National Institute of Standards and Technology, 325 Broadway, Boulder, Colorado 80305"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Roland",
+"family": "Span",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Thermodynamik und Energietechnik, Universit\u00e4t Paderborn, Warburger Strasse 100, D-33098 Paderborn, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Chemical &amp; Engineering Data"
+],
+"volume": "51",
+"page": "785-850",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2006,
+4,
+11
+]
+]
+},
+"type": "journal-article",
+"publisher": "American Chemical Society (ACS)",
+"editor": null
+},
+"10.1021/je900217v": {
+"DOI": "10.1021/je900217v",
+"title": [
+"Thermodynamic Properties of Propane. III. A Reference Equation of State for Temperatures from the Melting Line to 650 K and Pressures up to 1000 MPa"
+],
+"author": [
+{
+"given": "Eric W.",
+"family": "Lemmon",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Thermophysical Properties Division, National Institute of Standards and Technology, 325 Broadway, Boulder, Colorado 80305"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Mark O.",
+"family": "McLinden",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Thermophysical Properties Division, National Institute of Standards and Technology, 325 Broadway, Boulder, Colorado 80305"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Wolfgang",
+"family": "Wagner",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik, Ruhr-Universit\u00e4t Bochum, D-44780 Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Chemical &amp; Engineering Data"
+],
+"volume": "54",
+"page": "3141-3180",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2009,
+11,
+23
+]
+]
+},
+"type": "journal-article",
+"publisher": "American Chemical Society (ACS)",
+"editor": null
+},
+"10.1063/1.4954282": {
+"DOI": "10.1063/1.4954282",
+"title": [
+"Comparative study of the Gr\u00fcneisen parameter for 28 pure fluids"
+],
+"author": [
+{
+"ORCID": "https://orcid.org/0000-0002-7638-3613",
+"authenticated-orcid": false,
+"given": "Peter",
+"family": "Mausbach",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Cologne University of Applied Sciences 1 , 50678 K\u00f6ln, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Andreas",
+"family": "K\u00f6ster",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Universit\u00e4t Paderborn 2 Thermodynamics and Energy Technology, , 33098 Paderborn, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "G\u00e1bor",
+"family": "Rutkai",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Universit\u00e4t Paderborn 2 Thermodynamics and Energy Technology, , 33098 Paderborn, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Monika",
+"family": "Thol",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Ruhr-Universit\u00e4t Bochum 3 Thermodynamics, , 44801 Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-7947-4051",
+"authenticated-orcid": false,
+"given": "Jadran",
+"family": "Vrabec",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Universit\u00e4t Paderborn 2 Thermodynamics and Energy Technology, , 33098 Paderborn, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Chemical Physics"
+],
+"volume": "144",
+"page": null,
+"article-number": "244505",
+"issued": {
+"date-parts": [
+[
+2016,
+6,
+28
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1103/PhysRevE.97.052149": {
+"DOI": "10.1103/physreve.97.052149",
+"title": [
+"Liquid state isomorphism, Rosenfeld-Tarazona temperature scaling, and Riemannian thermodynamic geometry"
+],
+"author": [
+{
+"given": "Peter",
+"family": "Mausbach",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Andreas",
+"family": "K\u00f6ster",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Jadran",
+"family": "Vrabec",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Physical Review E"
+],
+"volume": "97",
+"page": null,
+"article-number": "052149",
+"issued": {
+"date-parts": [
+[
+2018,
+5,
+31
+]
+]
+},
+"type": "journal-article",
+"publisher": "American Physical Society (APS)",
+"editor": null
+},
+"10.1016/0031-8914(62)90096-4": {
+"DOI": "10.1016/0031-8914(62)90096-4",
+"title": [
+"The melting lines of argon, krypton and xenon up to 1500 atm; representation of the results by a law of corresponding states"
+],
+"author": [
+{
+"given": "A.",
+"family": "Michels",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "C.",
+"family": "Prins",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"Physica"
+],
+"volume": "28",
+"page": "101-116",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1962,
+2
+]
+]
+},
+"type": "journal-article",
+"publisher": "Elsevier BV",
+"editor": null
+},
+"10.1063/1.1747997": {
+"DOI": "10.1063/1.1747997",
+"title": [
+"The Entropies of Melting of Metals"
+],
+"author": [
+{
+"given": "R. A.",
+"family": "Oriani",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Research Laboratory, General Electric Company, Schenectady, New York"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Chemical Physics"
+],
+"volume": "19",
+"page": "93-97",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1951,
+1,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1063/1.4818747": {
+"DOI": "10.1063/1.4818747",
+"title": [
+"Direct calculation of the solid-liquid Gibbs free energy difference in a single equilibrium simulation"
+],
+"author": [
+{
+"given": "Ulf R.",
+"family": "Pedersen",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Vienna University of Technology Institute of Theoretical Physics, , Wiedner Hauptstrasse 8-10, A-1040 Vienna, Austria and Faculty of Physics, , Boltzmanngasse 5, A-1090 Vienna, Austria"
+},
+{
+"name": "University of Vienna Institute of Theoretical Physics, , Wiedner Hauptstrasse 8-10, A-1040 Vienna, Austria and Faculty of Physics, , Boltzmanngasse 5, A-1090 Vienna, Austria"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Chemical Physics"
+],
+"volume": "139",
+"page": null,
+"article-number": "104102",
+"issued": {
+"date-parts": [
+[
+2013,
+9,
+9
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1038/ncomms12386": {
+"DOI": "10.1038/ncomms12386",
+"title": [
+"Thermodynamics of freezing and melting"
+],
+"author": [
+{
+"given": "Ulf R.",
+"family": "Pedersen",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Lorenzo",
+"family": "Costigliola",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Nicholas P.",
+"family": "Bailey",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Thomas B.",
+"family": "Schr\u00f8der",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Jeppe C.",
+"family": "Dyre",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Nature Communications"
+],
+"volume": "7",
+"page": null,
+"article-number": "12386",
+"issued": {
+"date-parts": [
+[
+2016,
+8,
+17
+]
+]
+},
+"type": "journal-article",
+"publisher": "Springer Science and Business Media LLC",
+"editor": null
+},
+"10.21468/SciPostPhys.2.3.022": {
+"DOI": "10.21468/scipostphys.2.3.022",
+"title": [
+"Variation along liquid isomorphs of the driving force for  crystallization"
+],
+"author": [
+{
+"given": "Ulf",
+"family": "Pedersen",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Roskilde University"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0003-0212-5010",
+"authenticated-orcid": false,
+"given": "Karolina",
+"family": "Adrjanowicz",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "SMCEBI"
+},
+{
+"name": "University of Silesia"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Kristine",
+"family": "Niss",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Roskilde University"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-2519-2403",
+"authenticated-orcid": false,
+"given": "Nicholas",
+"family": "Bailey",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Roskilde University"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"SciPost Physics"
+],
+"volume": "2",
+"page": null,
+"article-number": "022",
+"issued": {
+"date-parts": [
+[
+2017,
+6,
+21
+]
+]
+},
+"type": "journal-article",
+"publisher": "Stichting SciPost",
+"editor": null
+},
+"10.1007/BF01441918": {
+"DOI": "10.1007/bf01441918",
+"title": [
+"A thermodynamic property formulation for cyclohexane"
+],
+"author": [
+{
+"given": "S. G.",
+"family": "Penoncello",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "R. T.",
+"family": "Jacobsen",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "A. R. H.",
+"family": "Goodwin",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"International Journal of Thermophysics"
+],
+"volume": "16",
+"page": "519-531",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1995,
+3
+]
+]
+},
+"type": "journal-article",
+"publisher": "Springer Science and Business Media LLC",
+"editor": null
+},
+"10.1016/j.fluid.2013.03.024": {
+"DOI": "10.1016/j.fluid.2013.03.024",
+"title": [
+"An equation of state for methanol including the association term of SAFT"
+],
+"author": [
+{
+"given": "L.",
+"family": "Piazza",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "R.",
+"family": "Span",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"Fluid Phase Equilibria"
+],
+"volume": "349",
+"page": "12-24",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2013,
+7
+]
+]
+},
+"type": "journal-article",
+"publisher": "Elsevier BV",
+"editor": null
+},
+"10.1063/1.1725068": {
+"DOI": "10.1063/1.1725068",
+"title": [
+"Melting Curves of Pressure-Transmitting Fluids"
+],
+"author": [
+{
+"given": "Larry E.",
+"family": "Reeves",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Department of Physics, University of Oklahoma, Norman, Oklahoma"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Gene J.",
+"family": "Scott",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Department of Physics, University of Oklahoma, Norman, Oklahoma"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"suffix": "Jr.",
+"given": "Stanley E.",
+"family": "Babb",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Department of Physics, University of Oklahoma, Norman, Oklahoma"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Chemical Physics"
+],
+"volume": "40",
+"page": "3662-3666",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1964,
+6,
+15
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1016/0378-3812(85)87016-3": {
+"DOI": "10.1016/0378-3812(85)87016-3",
+"title": [
+"A new form of the equation of state for pure substances and its application to oxygen"
+],
+"author": [
+{
+"given": "R.",
+"family": "Schmidt",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "W.",
+"family": "Wagner",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Fluid Phase Equilibria"
+],
+"volume": "19",
+"page": "175-200",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1985,
+12
+]
+]
+},
+"type": "journal-article",
+"publisher": "Elsevier BV",
+"editor": null
+},
+"10.1063/1.3265955": {
+"DOI": "10.1063/1.3265955",
+"title": [
+"Pressure-energy correlations in liquids. III. Statistical mechanics and thermodynamics of liquids with hidden scale invariance"
+],
+"author": [
+{
+"given": "Thomas B.",
+"family": "Schr\u00f8der",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Roskilde University DNRF Center \u201cGlass and Time,\u201d IMFUFA, Department of Sciences, , P.O. Box 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Nicholas P.",
+"family": "Bailey",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Roskilde University DNRF Center \u201cGlass and Time,\u201d IMFUFA, Department of Sciences, , P.O. Box 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Ulf R.",
+"family": "Pedersen",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Roskilde University DNRF Center \u201cGlass and Time,\u201d IMFUFA, Department of Sciences, , P.O. Box 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Nicoletta",
+"family": "Gnan",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Roskilde University DNRF Center \u201cGlass and Time,\u201d IMFUFA, Department of Sciences, , P.O. Box 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Jeppe C.",
+"family": "Dyre",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Roskilde University DNRF Center \u201cGlass and Time,\u201d IMFUFA, Department of Sciences, , P.O. Box 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Chemical Physics"
+],
+"volume": "131",
+"page": null,
+"article-number": "234503",
+"issued": {
+"date-parts": [
+[
+2009,
+12,
+17
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1063/1.4901215": {
+"DOI": "10.1063/1.4901215",
+"title": [
+"Simplicity of condensed matter at its core: Generic definition of a Roskilde-simple system"
+],
+"author": [
+{
+"given": "Thomas B.",
+"family": "Schr\u00f8der",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Roskilde University DNRF Centre \u201cGlass and Time,\u201d IMFUFA, Department of Sciences, , Postbox 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Jeppe C.",
+"family": "Dyre",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Roskilde University DNRF Centre \u201cGlass and Time,\u201d IMFUFA, Department of Sciences, , Postbox 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Chemical Physics"
+],
+"volume": "141",
+"page": null,
+"article-number": "204502",
+"issued": {
+"date-parts": [
+[
+2014,
+11,
+25
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1063/1.4895394": {
+"DOI": "10.1063/1.4895394",
+"title": [
+"A Fundamental Equation of State for Ethanol"
+],
+"author": [
+{
+"given": "J. A.",
+"family": "Schroeder",
+"sequence": "first",
+"affiliation": [
+{
+"name": "University of Idaho Center for Applied Thermodynamic Studies, , Moscow, Idaho 83844, USA"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "S. G.",
+"family": "Penoncello",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "University of Idaho Center for Applied Thermodynamic Studies, , Moscow, Idaho 83844, USA"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "J. S.",
+"family": "Schroeder",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "University of Idaho Center for Applied Thermodynamic Studies, , Moscow, Idaho 83844, USA"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Physical and Chemical Reference Data"
+],
+"volume": "43",
+"page": null,
+"article-number": "043102",
+"issued": {
+"date-parts": [
+[
+2014,
+10,
+13
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1063/1.555898": {
+"DOI": "10.1063/1.555898",
+"title": [
+"A New Equation of State and Tables of Thermodynamic Properties for Methane Covering the Range from the Melting Line to 625 K at Pressures up to 1000 MPa"
+],
+"author": [
+{
+"given": "U.",
+"family": "Setzmann",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Institut f\u00fcr Thermo- und Fluiddynamik, Ruhr-Universit\u00e1t Bochum, D-4630 Bochum, Federal Republic of Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "W.",
+"family": "Wagner",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Institut f\u00fcr Thermo- und Fluiddynamik, Ruhr-Universit\u00e1t Bochum, D-4630 Bochum, Federal Republic of Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Physical and Chemical Reference Data"
+],
+"volume": "20",
+"page": "1061-1155",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1991,
+11,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1002/zaac.19291780123": {
+"DOI": "10.1002/zaac.19291780123",
+"title": [
+"Bemerkungen zur Schmelzdruckkurve"
+],
+"author": [
+{
+"given": "Franz",
+"family": "Simon",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Gunther",
+"family": "Glatzel",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Zeitschrift f\u00fcr anorganische und allgemeine Chemie"
+],
+"volume": "178",
+"page": "309-316",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1929,
+1,
+22
+]
+]
+},
+"type": "journal-article",
+"publisher": "Wiley",
+"editor": null
+},
+"10.1063/5.0045398": {
+"DOI": "10.1063/5.0045398",
+"title": [
+"Solid\u2013liquid coexistence of neon, argon, krypton, and xenon studied by simulations"
+],
+"author": [
+{
+"ORCID": "https://orcid.org/0000-0002-8019-2967",
+"authenticated-orcid": false,
+"given": "Aditya N.",
+"family": "Singh",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Department of Chemistry, University of California 1 , Berkeley, California 94720, USA and , 1101 University Avenue, Madison, Wisconsin 53703, USA"
+},
+{
+"name": "Theoretical Chemistry Institute and Department of Chemistry, University of Wisconsin-Madison 1 , Berkeley, California 94720, USA and , 1101 University Avenue, Madison, Wisconsin 53703, USA"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-0770-5690",
+"authenticated-orcid": false,
+"given": "Jeppe C.",
+"family": "Dyre",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Glass and Time, IMFUFA, Department of Science and Environment, Roskilde University 2 , P. O. Box 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0003-2567-555X",
+"authenticated-orcid": false,
+"given": "Ulf R.",
+"family": "Pedersen",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Glass and Time, IMFUFA, Department of Science and Environment, Roskilde University 2 , P. O. Box 260, DK-4000 Roskilde, Denmark"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Chemical Physics"
+],
+"volume": "154",
+"page": null,
+"article-number": "134501",
+"issued": {
+"date-parts": [
+[
+2021,
+4,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1063/1.1329318": {
+"DOI": "10.1063/1.1329318",
+"title": [
+"New Equation of State for Ethylene Covering the Fluid Region for Temperatures From the Melting Line to 450 K at Pressures up to 300 MPa"
+],
+"author": [
+{
+"given": "J.",
+"family": "Smukala",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik, Ruhr-Universit\u00e4t Bochum, D-44780\u2009Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Roland",
+"family": "Span",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik, Ruhr-Universit\u00e4t Bochum, D-44780\u2009Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Wolfgang",
+"family": "Wagner",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik, Ruhr-Universit\u00e4t Bochum, D-44780\u2009Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Physical and Chemical Reference Data"
+],
+"volume": "29",
+"page": "1053-1121",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2000,
+9,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1063/1.555991": {
+"DOI": "10.1063/1.555991",
+"title": [
+"A New Equation of State for Carbon Dioxide Covering the Fluid Region from the Triple-Point Temperature to 1100 K at Pressures up to 800 MPa"
+],
+"author": [
+{
+"given": "Roland",
+"family": "Span",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik, Ruhr-Universit\u00e4t Bochum, D-44780 Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Wolfgang",
+"family": "Wagner",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik, Ruhr-Universit\u00e4t Bochum, D-44780 Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Physical and Chemical Reference Data"
+],
+"volume": "25",
+"page": "1509-1596",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1996,
+11,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1063/1.1349047": {
+"DOI": "10.1063/1.1349047",
+"title": [
+"A Reference Equation of State for the Thermodynamic Properties of Nitrogen for Temperatures from 63.151 to 1000 K and Pressures to 2200 MPa"
+],
+"author": [
+{
+"given": "Roland",
+"family": "Span",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik, Ruhr-Universit\u00e4t Bochum, D-44780\u2009Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Eric W.",
+"family": "Lemmon",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Physical and Chemical Properties Division, National Institute of Standards and Technology, 325 Broadway, Boulder, Colorado\u200980305-3328"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Richard T",
+"family": "Jacobsen",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Center for Applied Thermodynamic Studies, College of Engineering, University of Idaho, Moscow, Idaho\u200983844-1011"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Wolfgang",
+"family": "Wagner",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik, Ruhr-Universit\u00e4t Bochum, D-44780\u2009Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Akimichi",
+"family": "Yokozeki",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "DuPont FluoroProducts Laboratory, Chestnut Run Plaza 711, Wilmington, Delaware\u200919880"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Physical and Chemical Reference Data"
+],
+"volume": "29",
+"page": "1361-1433",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2000,
+11,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1023/A:1022310214958": {
+"DOI": "10.1023/a:1022310214958",
+"title": [
+"Equations of State for Technical Applications. II. Results for Nonpolar Fluids"
+],
+"author": [
+{
+"given": "R.",
+"family": "Span",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "W.",
+"family": "Wagner",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"International Journal of Thermophysics"
+],
+"volume": "24",
+"page": "41-109",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2003,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "Springer Science and Business Media LLC",
+"editor": null
+},
+"10.1071/PH770631": {
+"DOI": "10.1071/ph770631",
+"title": [
+"Theory of Melting: Thermodynamic Basis of Lindemann's Law"
+],
+"author": [
+{
+"given": "FD",
+"family": "Stacey",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "RD",
+"family": "Irvine",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Australian Journal of Physics"
+],
+"volume": "30",
+"page": "631-640",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1977,
+12,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "CSIRO Publishing",
+"editor": null
+},
+"10.1016/0031-9201(80)90099-0": {
+"DOI": "10.1016/0031-9201(80)90099-0",
+"title": [
+"Applications of liquid state physics to the Earth's core"
+],
+"author": [
+{
+"given": "D.J.",
+"family": "Stevenson",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Physics of the Earth and Planetary Interiors"
+],
+"volume": "22",
+"page": "42-52",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1980,
+4
+]
+]
+},
+"type": "journal-article",
+"publisher": "Elsevier BV",
+"editor": null
+},
+"10.1063/1.555897": {
+"DOI": "10.1063/1.555897",
+"title": [
+"Thermodynamic Properties of Oxygen from the Triple Point to 300 K with Pressures to 80 MPa"
+],
+"author": [
+{
+"given": "Richard B.",
+"family": "Stewart",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Center for Applied Thermodynamic Studies, College of Engineering, University of Idaho, Moscow, ID 83843"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Richard T",
+"family": "Jacobsen",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Center for Applied Thermodynamic Studies, College of Engineering, University of Idaho, Moscow, ID 83843"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "W.",
+"family": "Wagner",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Institut f\u2009\u00fcr Thermo- und Fluiddynamik, Ruhr-Universit\u00e1t Bochum, Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Physical and Chemical Reference Data"
+],
+"volume": "20",
+"page": "917-1021",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1991,
+9,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1070/PU1975v017n05ABEH004361": {
+"DOI": "10.1070/pu1975v017n05abeh004361",
+"title": [
+"The thermodynamics of melting of simple substances"
+],
+"author": [
+{
+"given": "Sergei M",
+"family": "Stishov",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Soviet Physics Uspekhi"
+],
+"volume": "17",
+"page": "625-643",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1975,
+5,
+31
+]
+]
+},
+"type": "journal-article",
+"publisher": "Uspekhi Fizicheskikh Nauk (UFN) Journal",
+"editor": null
+},
+"10.1002/bbpc.198800153": {
+"DOI": "10.1002/bbpc.198800153",
+"title": [
+"Accurate Measurement of the Melting Line of Methanol and Ethanol at Pressures up to 270 MPa"
+],
+"author": [
+{
+"given": "T. F.",
+"family": "Sun",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "J. A.",
+"family": "Schouten",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "N. J.",
+"family": "Trappeniers",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "S. N.",
+"family": "Biswas",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"Berichte der Bunsengesellschaft f\u00fcr physikalische Chemie"
+],
+"volume": "92",
+"page": "652-655",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1988,
+5
+]
+]
+},
+"type": "journal-article",
+"publisher": "Wiley",
+"editor": null
+},
+"10.1016/0375-9601(80)90594-0": {
+"DOI": "10.1016/0375-9601(80)90594-0",
+"title": [
+"The entropy change on melting of simple substances"
+],
+"author": [
+{
+"given": "Jeffery L.",
+"family": "Tallon",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Physics Letters A"
+],
+"volume": "76",
+"page": "139-142",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1980,
+3
+]
+]
+},
+"type": "journal-article",
+"publisher": "Elsevier BV",
+"editor": null
+},
+"10.1063/1.556037": {
+"DOI": "10.1063/1.556037",
+"title": [
+"A New Equation of State for Argon Covering the Fluid Region for Temperatures From the Melting Line to 700 K at Pressures up to 1000 MPa"
+],
+"author": [
+{
+"given": "Ch.",
+"family": "Tegeler",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik, Ruhr-Universit\u00e4t Bochum, D-44780\u2009Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Roland",
+"family": "Span",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik, Ruhr-Universit\u00e4t Bochum, D-44780\u2009Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Wolfgang",
+"family": "Wagner",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik, Ruhr-Universit\u00e4t Bochum, D-44780\u2009Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Physical and Chemical Reference Data"
+],
+"volume": "28",
+"page": "779-850",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1999,
+5,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1016/0022-3697(61)90076-2": {
+"DOI": "10.1016/0022-3697(61)90076-2",
+"title": [
+"Plastic crystals: A historical review"
+],
+"author": [
+{
+"given": "J.",
+"family": "Timmermans",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Physics and Chemistry of Solids"
+],
+"volume": "18",
+"page": "1-8",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1961,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "Elsevier BV",
+"editor": null
+},
+"10.1103/PhysRevE.109.034122": {
+"DOI": "10.1103/physreve.109.034122",
+"title": [
+"Theory of melting lines"
+],
+"author": [
+{
+"ORCID": "https://orcid.org/0000-0003-4832-7101",
+"authenticated-orcid": true,
+"given": "K.",
+"family": "Trachenko",
+"sequence": "first",
+"affiliation": [
+{
+"name": "School of Physical and Chemical Sciences, Queen Mary University of London, Mile End Road, London E1 4NS, United Kingdom"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Physical Review E"
+],
+"volume": "109",
+"page": null,
+"article-number": "034122",
+"issued": {
+"date-parts": [
+[
+2024,
+3,
+18
+]
+]
+},
+"type": "journal-article",
+"publisher": "American Physical Society (APS)",
+"editor": null
+},
+"10.1063/1.1461829": {
+"DOI": "10.1063/1.1461829",
+"title": [
+"The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use"
+],
+"author": [
+{
+"given": "W.",
+"family": "Wagner",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik, Ruhr-Universit\u00e4t Bochum, D-44780\u2009Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "A.",
+"family": "Pru\u00df",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik, Ruhr-Universit\u00e4t Bochum, D-44780\u2009Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Physical and Chemical Reference Data"
+],
+"volume": "31",
+"page": "387-535",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2002,
+6,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1063/1.4900538": {
+"DOI": "10.1063/1.4900538",
+"title": [
+"An Equation of State for the Thermodynamic Properties of Cyclohexane"
+],
+"author": [
+{
+"given": "Yong",
+"family": "Zhou",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Honeywell Integrated Technology (China) Co. Ltd. , 430 Li Bing Road, Zhangjiang Hi-Tech Park, Shanghai 201203, China"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Jun",
+"family": "Liu",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Honeywell Integrated Technology (China) Co. Ltd. , 430 Li Bing Road, Zhangjiang Hi-Tech Park, Shanghai 201203, China"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Steven G.",
+"family": "Penoncello",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "University of Idaho Center for Applied Thermodynamic Studies, College of Engineering, , Moscow, Idaho 83844, USA"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Eric W.",
+"family": "Lemmon",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "National Institute of Standards and Technology Applied Chemicals and Materials Division, , 325 Broadway, Boulder, Colorado 80305, USA"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Physical and Chemical Reference Data"
+],
+"volume": "43",
+"page": null,
+"article-number": "043105",
+"issued": {
+"date-parts": [
+[
+2014,
+12,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1039/9781788010214-00411": {
+"DOI": "10.1039/9781788010214-00411",
+"title": [
+"Chapter 16. Internal Pressure and Internal Energy of Saturated and Compressed Phases"
+],
+"author": [
+{
+"given": "Ilmutdin M.",
+"family": "Abdulagatov",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Joseph W.",
+"family": "Magee",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Nikolai G.",
+"family": "PolikhronidI",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Rabiyat G.",
+"family": "Batyrova",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Enthalpy and Internal Energy"
+],
+"volume": null,
+"page": "411-446",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2017
+]
+]
+},
+"type": "book-chapter",
+"publisher": "Royal Society of Chemistry",
+"editor": null
+},
+"10.1134/S0040601511080027": {
+"DOI": "10.1134/s0040601511080027",
+"title": [
+"Using fundamental equations of state for calculating the thermodynamic properties of normal undecane"
+],
+"author": [
+{
+"given": "I. S.",
+"family": "Aleksandrov",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "A. A.",
+"family": "Gerasimov",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "B. A.",
+"family": "Grigor\u2019ev",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Thermal Engineering"
+],
+"volume": "58",
+"page": "691-698",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2011,
+8
+]
+]
+},
+"type": "journal-article",
+"publisher": "Pleiades Publishing Ltd",
+"editor": null
+},
+"10.1063/5.0104661": {
+"DOI": "10.1063/5.0104661",
+"title": [
+"A Fundamental Equation of State for the Calculation of Thermodynamic Properties of<i>n</i>-Octane"
+],
+"author": [
+{
+"ORCID": "https://orcid.org/0000-0002-5949-4995",
+"authenticated-orcid": false,
+"given": "R.",
+"family": "Beckm\u00fcller",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Thermodynamics, Ruhr University Bochum 1 , Universit\u00e4tsstra\u00dfe 150, 44801 Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-8350-8285",
+"authenticated-orcid": false,
+"given": "R.",
+"family": "Span",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Thermodynamics, Ruhr University Bochum 1 , Universit\u00e4tsstra\u00dfe 150, 44801 Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-0974-0203",
+"authenticated-orcid": false,
+"given": "E. W.",
+"family": "Lemmon",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Applied Chemicals and Materials Division, National Institute of Standards and Technology 2 , 325 Broadway, Boulder, Colorado 80305, USA"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-3250-0515",
+"authenticated-orcid": false,
+"given": "M.",
+"family": "Thol",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Thermodynamics, Ruhr University Bochum 1 , Universit\u00e4tsstra\u00dfe 150, 44801 Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Physical and Chemical Reference Data"
+],
+"volume": "51",
+"page": null,
+"article-number": "043103",
+"issued": {
+"date-parts": [
+[
+2022,
+11,
+16
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1063/5.0128269": {
+"DOI": "10.1063/5.0128269",
+"title": [
+"A Reference Equation of State with an Associating Term for the Thermodynamic Properties of Ammonia"
+],
+"author": [
+{
+"ORCID": "https://orcid.org/0000-0001-5831-5556",
+"authenticated-orcid": false,
+"given": "Kehui",
+"family": "Gao",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0003-1123-4307",
+"authenticated-orcid": false,
+"given": "Jiangtao",
+"family": "Wu",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0003-1091-9080",
+"authenticated-orcid": false,
+"given": "Ian H.",
+"family": "Bell",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Applied Chemicals and Materials Division, National Institute of Standards and Technology 2 , 325 Broadway, Boulder, Colorado 80305, USA"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-0072-2332",
+"authenticated-orcid": false,
+"given": "Allan H.",
+"family": "Harvey",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Applied Chemicals and Materials Division, National Institute of Standards and Technology 2 , 325 Broadway, Boulder, Colorado 80305, USA"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-0974-0203",
+"authenticated-orcid": false,
+"given": "Eric W.",
+"family": "Lemmon",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Applied Chemicals and Materials Division, National Institute of Standards and Technology 2 , 325 Broadway, Boulder, Colorado 80305, USA"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Physical and Chemical Reference Data"
+],
+"volume": "52",
+"page": null,
+"article-number": "013102",
+"issued": {
+"date-parts": [
+[
+2023,
+2,
+15
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1021/je5010164": {
+"DOI": "10.1021/je5010164",
+"title": [
+"Speed of Sound Measurements and a Fundamental Equation of State for Cyclopentane"
+],
+"author": [
+{
+"given": "Holger",
+"family": "Gedanitz",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Thermodynamics, Ruhr-Universit\u00e4t Bochum, D-44780 Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Maria J.",
+"family": "Davila",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Thermodynamics, Ruhr-Universit\u00e4t Bochum, D-44780 Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Eric W.",
+"family": "Lemmon",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Applied\rChemicals and Materials Division, National Institute of Standards and Technology, 325 Broadway, Boulder, Colorado 80305, United States"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Chemical &amp; Engineering Data"
+],
+"volume": "60",
+"page": "1331-1337",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2015,
+4,
+22
+]
+]
+},
+"type": "journal-article",
+"publisher": "American Chemical Society (ACS)",
+"editor": null
+},
+"10.1021/je034220e": {
+"DOI": "10.1021/je034220e",
+"title": [
+"A Note on the Relationship between Organic Solid Density and Liquid Density at the Triple Point"
+],
+"author": [
+{
+"given": "Benjamin T.",
+"family": "Goodman",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Brigham Young University, Provo, Utah 84602"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "W. Vincent",
+"family": "Wilding",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Brigham Young University, Provo, Utah 84602"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "John L.",
+"family": "Oscarson",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Brigham Young University, Provo, Utah 84602"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Richard L.",
+"family": "Rowley",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Brigham Young University, Provo, Utah 84602"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Chemical &amp; Engineering Data"
+],
+"volume": "49",
+"page": "1512-1514",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2004,
+4,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "American Chemical Society (ACS)",
+"editor": null
+},
+"10.1016/0021-9614(78)90070-8": {
+"DOI": "10.1016/0021-9614(78)90070-8",
+"title": [
+"Some thermodynamic properties of ethane between its double solid-to-solid transition and its triple-point temperature"
+],
+"author": [
+{
+"given": "Franco",
+"family": "Pavese",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Chemical Thermodynamics"
+],
+"volume": "10",
+"page": "369-379",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1978,
+4
+]
+]
+},
+"type": "journal-article",
+"publisher": "Elsevier BV",
+"editor": null
+},
+"10.1017/CBO9781139164467": {
+"DOI": "10.1017/cbo9781139164467",
+"title": [
+"Introduction to the Physics of the Earth's Interior"
+],
+"author": [
+{
+"given": "Jean-Paul",
+"family": "Poirier",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [],
+"volume": null,
+"page": null,
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2000,
+3,
+2
+]
+]
+},
+"type": "monograph",
+"publisher": "Cambridge University Press",
+"editor": null
+},
+"10.1071/PH770641": {
+"DOI": "10.1071/ph770641",
+"title": [
+"A Simple Dislocation Theory of Melting"
+],
+"author": [
+{
+"given": "FD",
+"family": "Stacey",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "RD",
+"family": "Irvine",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"Australian Journal of Physics"
+],
+"volume": "30",
+"page": "641-646",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1977,
+12,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "CSIRO Publishing",
+"editor": null
+},
+"10.1016/0375-9601(73)90485-4": {
+"DOI": "10.1016/0375-9601(73)90485-4",
+"title": [
+"On the entropy of melting"
+],
+"author": [
+{
+"given": "S.M.",
+"family": "Stishov",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "I.N.",
+"family": "Makarenko",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "V.A.",
+"family": "Ivanov",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "A.M.",
+"family": "Nikolaenko",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Physics Letters A"
+],
+"volume": "45",
+"page": "18",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1973,
+8
+]
+]
+},
+"type": "journal-article",
+"publisher": "Elsevier BV",
+"editor": null
+},
+"10.1016/j.ces.2014.07.051": {
+"DOI": "10.1016/j.ces.2014.07.051",
+"title": [
+"Fundamental equation of state for ethylene oxide based on a hybrid dataset"
+],
+"author": [
+{
+"given": "Monika",
+"family": "Thol",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "G\u00e1bor",
+"family": "Rutkai",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Andreas",
+"family": "K\u00f6ster",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Mirco",
+"family": "Kortmann",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Roland",
+"family": "Span",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-7947-4051",
+"authenticated-orcid": false,
+"given": "Jadran",
+"family": "Vrabec",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Chemical Engineering Science"
+],
+"volume": "121",
+"page": "87-99",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2015,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "Elsevier BV",
+"editor": null
+},
+"10.1080/00268976.2016.1262557": {
+"DOI": "10.1080/00268976.2016.1262557",
+"title": [
+"Equation of state for 1,2-dichloroethane based on a hybrid data set"
+],
+"author": [
+{
+"given": "Monika",
+"family": "Thol",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik, Ruhr-Universit\u00e4t Bochum, Bochum, Germany"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "G\u00e1bor",
+"family": "Rutkai",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik und Energietechnik, Universit\u00e4t Paderborn, Paderborn, Germany"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Andreas",
+"family": "K\u00f6ster",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik und Energietechnik, Universit\u00e4t Paderborn, Paderborn, Germany"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Svetlana",
+"family": "Miroshnichenko",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik und Energietechnik, Universit\u00e4t Paderborn, Paderborn, Germany"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Wolfgang",
+"family": "Wagner",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik, Ruhr-Universit\u00e4t Bochum, Bochum, Germany"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Jadran",
+"family": "Vrabec",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik und Energietechnik, Universit\u00e4t Paderborn, Paderborn, Germany"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Roland",
+"family": "Span",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik, Ruhr-Universit\u00e4t Bochum, Bochum, Germany"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"Molecular Physics"
+],
+"volume": "115",
+"page": "1166-1185",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2016,
+12,
+21
+]
+]
+},
+"type": "journal-article",
+"publisher": "Informa UK Limited",
+"editor": null
+},
+"10.1021/acs.jced.7b01031": {
+"DOI": "10.1021/acs.jced.7b01031",
+"title": [
+"Speed of Sound Measurements and a Fundamental Equation of State for Hydrogen Chloride"
+],
+"author": [
+{
+"ORCID": "https://orcid.org/0000-0002-3250-0515",
+"authenticated-orcid": true,
+"given": "Monika",
+"family": "Thol",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik, Ruhr-Universit\u00e4t Bochum, Universit\u00e4tsstra\u00dfe 150, 44801 Bochum, Germany"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Frithjof H.",
+"family": "Dubberke",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik und Energietechnik, Universit\u00e4t Paderborn, Warburger Stra\u00dfe 100, 33098 Paderborn, Germany"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Elmar",
+"family": "Baumh\u00f6gger",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik und Energietechnik, Universit\u00e4t Paderborn, Warburger Stra\u00dfe 100, 33098 Paderborn, Germany"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Roland",
+"family": "Span",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik, Ruhr-Universit\u00e4t Bochum, Universit\u00e4tsstra\u00dfe 150, 44801 Bochum, Germany"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-7947-4051",
+"authenticated-orcid": true,
+"given": "Jadran",
+"family": "Vrabec",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik und Energietechnik, Universit\u00e4t Paderborn, Warburger Stra\u00dfe 100, 33098 Paderborn, Germany"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"Journal of Chemical &amp; Engineering Data"
+],
+"volume": "63",
+"page": "2533-2547",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2018,
+4,
+16
+]
+]
+},
+"type": "journal-article",
+"publisher": "American Chemical Society (ACS)",
+"editor": null
+},
+"10.1016/j.jct.2023.107152": {
+"DOI": "10.1016/j.jct.2023.107152",
+"title": [
+"The relationships between enthalpy and volume changes of aromatic compounds on melting at Tm and 298.15\u00a0K"
+],
+"author": [
+{
+"ORCID": "https://orcid.org/0000-0003-4970-4917",
+"authenticated-orcid": false,
+"given": "Mikhail I.",
+"family": "Yagofarov",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Andrey A.",
+"family": "Sokolov",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Boris N.",
+"family": "Solomonov",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Chemical Thermodynamics"
+],
+"volume": "188",
+"page": "107152",
+"article-number": "107152",
+"issued": {
+"date-parts": [
+[
+2024,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "Elsevier BV",
+"editor": null
+},
+"10.1088/0370-1328/78/6/347": {
+"DOI": "10.1088/0370-1328/78/6/347",
+"title": [
+"Thermodynamic Properties of Krypton. Vibrational and Other Properties of Solid Argon and Solid Krypton"
+],
+"author": [
+{
+"given": "R H",
+"family": "Beaumont",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "H",
+"family": "Chihara",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "J A",
+"family": "Morrison",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"Proceedings of the Physical Society"
+],
+"volume": "78",
+"page": "1462-1481",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1961,
+12,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "IOP Publishing",
+"editor": null
+},
+"10.1515/zna-1959-0905": {
+"DOI": "10.1515/zna-1959-0905",
+"title": [
+"Ergebnisse der Tieftemperaturforschung XXIV. Vergleich der Mol-, Umwandlungs- und Schmelzw\u00e4rmen sowie der Entropien der kondensierten Isotope <sup>14</sup>N<sub>2</sub> und <sup>15</sup>N<sub>2</sub>"
+],
+"author": [
+{
+"given": "K.",
+"family": "Clusius",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Aus dem Physikalisch-Chemischen Institut der Universit\u00e4t Z\u00fcrich"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "A.",
+"family": "Sperandio",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Aus dem Physikalisch-Chemischen Institut der Universit\u00e4t Z\u00fcrich"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "U.",
+"family": "Piesbergen",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Aus dem Physikalisch-Chemischen Institut der Universit\u00e4t Z\u00fcrich"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"Zeitschrift f\u00fcr Naturforschung A"
+],
+"volume": "14",
+"page": "793-801",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1959,
+9,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "Walter de Gruyter GmbH",
+"editor": null
+},
+"10.1515/zna-1960-0102": {
+"DOI": "10.1515/zna-1960-0102",
+"title": [
+"Ergebnisse der Tieftemperaturforschung XXVII. Vergleich der Atom- und Schmelzw\u00e4rmen sowie der Entropien der kondensierten Isotope <sup>20</sup>Ne und <sup>22</sup>Ne<sup>1</sup>"
+],
+"author": [
+{
+"given": "K.",
+"family": "Clusius",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Aus dem Physikalisch-Chemischen Institut der Universit\u00e4t Z\u00fcrich"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "P.",
+"family": "Flubacher",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Aus dem Physikalisch-Chemischen Institut der Universit\u00e4t Z\u00fcrich"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "U.",
+"family": "Piesbergen.",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Aus dem Physikalisch-Chemischen Institut der Universit\u00e4t Z\u00fcrich"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "K.",
+"family": "Schleich",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Aus dem Physikalisch-Chemischen Institut der Universit\u00e4t Z\u00fcrich"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "A.",
+"family": "Sperandio",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Aus dem Physikalisch-Chemischen Institut der Universit\u00e4t Z\u00fcrich"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Zeitschrift f\u00fcr Naturforschung A"
+],
+"volume": "15",
+"page": "1-9",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1960,
+1,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "Walter de Gruyter GmbH",
+"editor": null
+},
+"10.1088/0370-1328/78/6/346": {
+"DOI": "10.1088/0370-1328/78/6/346",
+"title": [
+"A Low Temperature Adiabatic Calorimeter for Condensed Substances. Thermodynamic Properties of Argon"
+],
+"author": [
+{
+"given": "P",
+"family": "Flubacher",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "A J",
+"family": "Leadbetter",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "J A",
+"family": "Morrison",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"Proceedings of the Physical Society"
+],
+"volume": "78",
+"page": "1449-1461",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1961,
+12,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "IOP Publishing",
+"editor": null
+},
+"10.1002/chem.201805298": {
+"DOI": "10.1002/chem.201805298",
+"title": [
+"The Crystal Structures of \u03b1\u2010 and \u03b2\u2010F<sub>2</sub> Revisited"
+],
+"author": [
+{
+"given": "Sergei I.",
+"family": "Ivlev",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Fachbereich Chemie Philipps-Universit\u00e4t Marburg  Hans-Meerwein-Str. 4 35032 Marburg Germany"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Antti J.",
+"family": "Karttunen",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Department of Chemistry and Materials Science Aalto University  00076 Aalto Finland"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Markus",
+"family": "Hoelzel",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Heinz Maier-Leibnitz Zentrum (MLZ) Technische Universit\u00e4t M\u00fcnchen  Lichtenbergstr. 1 85747 Garching Germany"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Matthias",
+"family": "Conrad",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Fachbereich Chemie Philipps-Universit\u00e4t Marburg  Hans-Meerwein-Str. 4 35032 Marburg Germany"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0003-4368-8418",
+"authenticated-orcid": false,
+"given": "Florian",
+"family": "Kraus",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Fachbereich Chemie Philipps-Universit\u00e4t Marburg  Hans-Meerwein-Str. 4 35032 Marburg Germany"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"Chemistry \u2013 A European Journal"
+],
+"volume": "25",
+"page": "3310-3317",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2019,
+2,
+6
+]
+]
+},
+"type": "journal-article",
+"publisher": "Wiley",
+"editor": null
+},
+"10.6028/NIST.IR.8608": {
+"DOI": "10.6028/nist.ir.8608",
+"title": [
+"NIST 2025 Reference Equation of State for Fluid Carbon Dioxide"
+],
+"author": [
+{
+"ORCID": "https://orcid.org/0000-0002-0974-0203",
+"authenticated-orcid": false,
+"given": "Eric",
+"family": "Lemmon",
+"sequence": "first",
+"affiliation": [
+{
+"id": [
+{
+"id": "https://ror.org/05xpvk416",
+"id-type": "ROR",
+"asserted-by": "publisher"
+},
+{
+"id": "https://www.isni.org/000000012158463X",
+"id-type": "ISNI",
+"asserted-by": "publisher"
+}
+],
+"name": "National Institute of Standards and Technology"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [],
+"volume": null,
+"page": null,
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2026
+]
+]
+},
+"type": "report",
+"publisher": "National Institute of Standards and Technology",
+"editor": null
+},
+"10.1063/1.555582": {
+"DOI": "10.1063/1.555582",
+"title": [
+"The molar volume (density) of solid oxygen in equilibrium with vapor"
+],
+"author": [
+{
+"given": "H. M.",
+"family": "Roder",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Center for Mechanical Engineering and Process Technology, National Engineering Laboratory, National Bureau of Standards, Boulder, Colorado 80302"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Physical and Chemical Reference Data"
+],
+"volume": "7",
+"page": "949-958",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1978,
+7,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.6028/NBS.CIRC.500": {
+"DOI": "10.6028/nbs.circ.500",
+"title": [
+"Circular of the Bureau of Standards no. 500:"
+],
+"author": [
+{
+"given": "Frederick D",
+"family": "Rossini",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Donald D",
+"family": "Wagman",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "William H",
+"family": "Evans",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Samuel",
+"family": "Levine",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Irving",
+"family": "Jaffe",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [],
+"volume": null,
+"page": null,
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1952
+]
+]
+},
+"type": "report",
+"publisher": "National Bureau of Standards",
+"editor": null
+},
+"10.1002/hlca.19600430514": {
+"DOI": "10.1002/hlca.19600430514",
+"title": [
+"Ergebnisse der Tieftemperaturforschung XXXI. Die Schmelzkurven von Kohlendioxyd und Distickstoffoxyd bis 250 Atm. und ihr Volumensprung am Schmelzpunkt"
+],
+"author": [
+{
+"given": "Klaus",
+"family": "Clusius",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Ulrich",
+"family": "Piesbergen",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Eva",
+"family": "Varde",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"Helvetica Chimica Acta"
+],
+"volume": "43",
+"page": "1290-1298",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1960,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "Wiley",
+"editor": null
+},
+"10.1063/1.1675734": {
+"DOI": "10.1063/1.1675734",
+"title": [
+"Experimental Determination of the <i>P\u2014T</i> Melting Curves of Kr, Ne, and He"
+],
+"author": [
+{
+"given": "R. K.",
+"family": "Crawford",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Department of Aerospace and Mechanical Sciences, Solid State and Materials Laboratory, Princeton University, Princeton, New Jersey 08540"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "W. B.",
+"family": "Daniels",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Department of Aerospace and Mechanical Sciences, Solid State and Materials Laboratory, Princeton University, Princeton, New Jersey 08540"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Chemical Physics"
+],
+"volume": "55",
+"page": "5651-5656",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1971,
+12,
+15
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1016/j.jct.2007.11.007": {
+"DOI": "10.1016/j.jct.2007.11.007",
+"title": [
+"The fusion curves of xenon, krypton, and argon"
+],
+"author": [
+{
+"given": "A.G.M.",
+"family": "Ferreira",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "L.Q.",
+"family": "Lobo",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Chemical Thermodynamics"
+],
+"volume": "40",
+"page": "618-624",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2008,
+4
+]
+]
+},
+"type": "journal-article",
+"publisher": "Elsevier BV",
+"editor": null
+},
+"10.1107/S2052252526007797": {
+"DOI": "10.1107/s2052252526007797",
+"title": [
+"Structure and spectroscopy of propane and propene in the solid state from neutron powder diffraction and inelastic neutron scattering"
+],
+"author": [
+{
+"ORCID": "https://orcid.org/0000-0001-5907-2285",
+"authenticated-orcid": true,
+"given": "A. Dominic",
+"family": "Fortes",
+"sequence": "first",
+"affiliation": [
+{
+"id": [
+{
+"id": "https://ror.org/03gq8fr08",
+"id-type": "ROR",
+"asserted-by": "publisher"
+}
+],
+"department": [
+"ISIS Neutron and Muon Facility"
+]
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Christopher M.",
+"family": "Howard",
+"sequence": "additional",
+"affiliation": [
+{
+"id": [
+{
+"id": "https://ror.org/03gq8fr08",
+"id-type": "ROR",
+"asserted-by": "publisher"
+}
+],
+"department": [
+"ISIS Neutron and Muon Facility"
+]
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Stewart F.",
+"family": "Parker",
+"sequence": "additional",
+"affiliation": [
+{
+"id": [
+{
+"id": "https://ror.org/03gq8fr08",
+"id-type": "ROR",
+"asserted-by": "publisher"
+}
+],
+"department": [
+"ISIS Neutron and Muon Facility"
+]
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"IUCrJ"
+],
+"volume": "13",
+"page": "689-704",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2026,
+9,
+11
+]
+]
+},
+"type": "journal-article",
+"publisher": "International Union of Crystallography (IUCr)",
+"editor": null
+},
+"10.1063/1.1667972": {
+"DOI": "10.1063/1.1667972",
+"title": [
+"Solidification of n-Pentane at High Hydrostatic Pressure"
+],
+"author": [
+{
+"given": "S. H.",
+"family": "Gelles",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Ledgemont Laboratory, Kennecott Copper Corporation, Lexington, Massachusetts"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Chemical Physics"
+],
+"volume": "48",
+"page": "526-527",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1968,
+1,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.6028/NBS.TN.684": {
+"DOI": "10.6028/nbs.tn.684",
+"title": [
+"Thermophysical properties of ethane, from 90 to 600 K at pressures to 700 bar"
+],
+"author": [
+{
+"given": "Robert D",
+"family": "Goodwin",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [],
+"volume": null,
+"page": null,
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1976
+]
+]
+},
+"type": "report",
+"publisher": "National Bureau of Standards",
+"editor": null
+},
+"10.6028/NBS.IR.79-1612": {
+"DOI": "10.6028/nbs.ir.79-1612",
+"title": [
+"Isobutane :"
+],
+"author": [
+{
+"given": "Robert D",
+"family": "Goodwin",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [],
+"volume": null,
+"page": null,
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1979
+]
+]
+},
+"type": "report",
+"publisher": "National Bureau of Standards",
+"editor": null
+},
+"10.6028/NBS.MONO.170": {
+"DOI": "10.6028/nbs.mono.170",
+"title": [
+"Thermophysical properties of propane from 85 to 700 K at pressures to 70 MPa"
+],
+"author": [
+{
+"given": "Robert D",
+"family": "Goodwin",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "William M",
+"family": "Haynes",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [],
+"volume": null,
+"page": null,
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1982
+]
+]
+},
+"type": "report",
+"publisher": "National Bureau of Standards",
+"editor": null
+},
+"10.1063/1.555742": {
+"DOI": "10.1063/1.555742",
+"title": [
+"Carbon Monoxide Thermophysical Properties from 68 to 1000 K at Pressures to 100 MPa"
+],
+"author": [
+{
+"given": "Robert D.",
+"family": "Goodwin",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Chemical Engineering Science Division, National Engineering Laboratory, National Bureau of Standards, Boulder, Colorado 80303"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"Journal of Physical and Chemical Reference Data"
+],
+"volume": "14",
+"page": "849-932",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1985,
+10,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1103/PhysRev.105.1140": {
+"DOI": "10.1103/physrev.105.1140",
+"title": [
+"Volume Change on Melting of<mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mml:mrow><mml:msub><mml:mrow><mml:mi mathvariant=\"normal\">N</mml:mi></mml:mrow><mml:mrow><mml:mn>2</mml:mn></mml:mrow></mml:msub></mml:mrow></mml:math>up to 3500 kg/<mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mml:mrow><mml:msup><mml:mrow><mml:mi mathvariant=\"normal\">cm</mml:mi></mml:mrow><mml:mrow><mml:mn>2</mml:mn></mml:mrow></mml:msup></mml:mrow></mml:math>"
+],
+"author": [
+{
+"given": "E. R.",
+"family": "Grilly",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "R. L.",
+"family": "Mills",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"Physical Review"
+],
+"volume": "105",
+"page": "1140-1145",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1957,
+2,
+15
+]
+]
+},
+"type": "journal-article",
+"publisher": "American Physical Society (APS)",
+"editor": null
+},
+"10.1063/1.1674931": {
+"DOI": "10.1063/1.1674931",
+"title": [
+"Experimental Determination of the P\u2013T Melting Curve of Argon"
+],
+"author": [
+{
+"suffix": "II",
+"given": "W. H.",
+"family": "Hardy",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Department of Aerospace and Mechanical Sciences, Solid State and Materials Laboratory, Princeton University, Princeton, New Jersey 08540"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "R. K.",
+"family": "Crawford",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Department of Aerospace and Mechanical Sciences, Solid State and Materials Laboratory, Princeton University, Princeton, New Jersey 08540"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "W. B.",
+"family": "Daniels",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Department of Aerospace and Mechanical Sciences, Solid State and Materials Laboratory, Princeton University, Princeton, New Jersey 08540"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Chemical Physics"
+],
+"volume": "54",
+"page": "1005-1010",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1971,
+2,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.6028/NBS.MONO.169": {
+"DOI": "10.6028/nbs.mono.169",
+"title": [
+"Thermophysical properties of normal butane from 135 to 700 K at pressures to 70 MPa"
+],
+"author": [
+{
+"given": "William M",
+"family": "Haynes",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Robert D",
+"family": "Goodwin",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [],
+"volume": null,
+"page": null,
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1982
+]
+]
+},
+"type": "report",
+"publisher": "National Bureau of Standards",
+"editor": null
+},
+"10.1063/1.555753": {
+"DOI": "10.1063/1.555753",
+"title": [
+"Thermodynamic Properties of Ethylene from the Freezing Line to 450 K at Pressures to 260 MPa"
+],
+"author": [
+{
+"given": "Majid",
+"family": "Jahangiri",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Center for Applied Thermodynamic Studies, College of Engineering, University of Idaho, Moscow, Idaho 83843"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Richard T",
+"family": "Jacobsen",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Center for Applied Thermodynamic Studies, College of Engineering, University of Idaho, Moscow, Idaho 83843"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Richard B.",
+"family": "Stewart",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Center for Applied Thermodynamic Studies, College of Engineering, University of Idaho, Moscow, Idaho 83843"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Robert D.",
+"family": "McCarty",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Chemical Engineering Science Division, National Engineering Laboratory, National Bureau of Standards, Boulder, Colorado 80303"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"Journal of Physical and Chemical Reference Data"
+],
+"volume": "15",
+"page": "593-734",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1986,
+4,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1016/S0021-9614(72)80016-8": {
+"DOI": "10.1016/s0021-9614(72)80016-8",
+"title": [
+"Experimental melting and vapor pressures of methane"
+],
+"author": [
+{
+"given": "Rolf",
+"family": "Prydz",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Robert D.",
+"family": "Goodwin",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Chemical Thermodynamics"
+],
+"volume": "4",
+"page": "127-133",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1972,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "Elsevier BV",
+"editor": null
+},
+"10.6028/NBS.TN.392": {
+"DOI": "10.6028/nbs.tn.392",
+"title": [
+"The thermodynamic properties of compressed gaseous and liquid fluorine"
+],
+"author": [
+{
+"given": "Rolf",
+"family": "Prydz",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [],
+"volume": null,
+"page": null,
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1970
+]
+]
+},
+"type": "report",
+"publisher": "National Bureau of Standards",
+"editor": null
+},
+"10.1016/j.energy.2022.123789": {
+"DOI": "10.1016/j.energy.2022.123789",
+"title": [
+"Prediction of solid formation conditions in mixed refrigerants with iso-pentane and methane at high pressures and cryogenic temperatures"
+],
+"author": [
+{
+"given": "Mirhadi S.",
+"family": "Sadaghiani",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Arman",
+"family": "Siahvashi",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Bruce W.E.",
+"family": "Norris",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Saif Z.S.",
+"family": "Al Ghafri",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Arash",
+"family": "Arami-Niya",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Eric F.",
+"family": "May",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Energy"
+],
+"volume": "250",
+"page": "123789",
+"article-number": "123789",
+"issued": {
+"date-parts": [
+[
+2022,
+7
+]
+]
+},
+"type": "journal-article",
+"publisher": "Elsevier BV",
+"editor": null
+},
+"10.1021/acs.jced.7b00171": {
+"DOI": "10.1021/acs.jced.7b00171",
+"title": [
+"Visual Measurements of Solid\u2013Liquid Equilibria and Induction Times for Cyclohexane + Octadecane Mixtures at Pressures to 5 MPa"
+],
+"author": [
+{
+"given": "Arman",
+"family": "Siahvashi",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Fluid Science and Resources Division, School of Mechanical & Chemical Engineering, University of Western Australia, Crawley, Western Australia 6009, Australia"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Saif Z. S.",
+"family": "Al-Ghafri",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Fluid Science and Resources Division, School of Mechanical & Chemical Engineering, University of Western Australia, Crawley, Western Australia 6009, Australia"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Jordan H.",
+"family": "Oakley",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Fluid Science and Resources Division, School of Mechanical & Chemical Engineering, University of Western Australia, Crawley, Western Australia 6009, Australia"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Thomas J.",
+"family": "Hughes",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Fluid Science and Resources Division, School of Mechanical & Chemical Engineering, University of Western Australia, Crawley, Western Australia 6009, Australia"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Brendan F.",
+"family": "Graham",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Fluid Science and Resources Division, School of Mechanical & Chemical Engineering, University of Western Australia, Crawley, Western Australia 6009, Australia"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0001-5472-6921",
+"authenticated-orcid": true,
+"given": "Eric F.",
+"family": "May",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Fluid Science and Resources Division, School of Mechanical & Chemical Engineering, University of Western Australia, Crawley, Western Australia 6009, Australia"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Chemical &amp; Engineering Data"
+],
+"volume": "62",
+"page": "2896-2910",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2017,
+7,
+26
+]
+]
+},
+"type": "journal-article",
+"publisher": "American Chemical Society (ACS)",
+"editor": null
+},
+"10.1063/1.432236": {
+"DOI": "10.1063/1.432236",
+"title": [
+"Phase transition and melting pressures of solid ethane"
+],
+"author": [
+{
+"given": "G. C.",
+"family": "Straty",
+"sequence": "first",
+"affiliation": [
+{
+"name": "National Bureau of Standards, Institute for Basic Standards, Cryogenics Division, Boulder, Colorado 80302"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "R.",
+"family": "Tsumura",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "National Bureau of Standards, Institute for Basic Standards, Cryogenics Division, Boulder, Colorado 80302"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Chemical Physics"
+],
+"volume": "64",
+"page": "859-861",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1976,
+1,
+15
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.6028/jres.074A.011": {
+"DOI": "10.6028/jres.074a.011",
+"title": [
+"P-V-T, thermodynamic and related properties of oxygen from the triple point to 300 K at pressures to 33 MN/m2"
+],
+"author": [
+{
+"given": "L.A.",
+"family": "Weber",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Research of the National Bureau of Standards Section A: Physics and Chemistry"
+],
+"volume": "74A",
+"page": "93",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1970,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "National Institute of Standards and Technology (NIST)",
+"editor": null
+}
+}

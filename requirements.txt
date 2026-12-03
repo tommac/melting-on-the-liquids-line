@@ -1,0 +1,6 @@
+# Environment used for every number in the paper (Python 3.13)
+CoolProp==8.1.0
+chemicals==1.5.2
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2

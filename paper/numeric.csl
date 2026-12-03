@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-GB">
+  <info>
+    <title>Numeric, physics-journal flavour (written for this manuscript)</title>
+    <id>https://example.invalid/numeric-physics</id>
+    <updated>2026-12-02T00:00:00+00:00</updated>
+  </info>
+  <macro name="author">
+    <names variable="author">
+      <name initialize-with=". " delimiter=", " and="text" delimiter-precedes-last="never"/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="publisher"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="year">
+    <date variable="issued"><date-part name="year"/></date>
+  </macro>
+  <macro name="access">
+    <choose>
+      <if variable="DOI">
+        <text variable="DOI" prefix="https://doi.org/"/>
+      </if>
+      <else-if variable="URL">
+        <text variable="URL"/>
+      </else-if>
+    </choose>
+  </macro>
+  <citation collapse="citation-number">
+    <sort><key variable="citation-number"/></sort>
+    <layout prefix="[" suffix="]" delimiter=", ">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+  <bibliography entry-spacing="0" second-field-align="flush">
+    <layout suffix=".">
+      <text variable="citation-number" suffix=". "/>
+      <text macro="author" suffix=", "/>
+      <choose>
+        <if type="article-journal">
+          <text variable="title" quotes="true" suffix=", "/>
+          <text variable="container-title" font-style="italic" form="short" suffix=" "/>
+          <text variable="volume" font-weight="bold"/>
+          <text variable="page-first" prefix=", "/>
+          <text macro="year" prefix=" (" suffix=")"/>
+        </if>
+        <else-if type="book report" match="any">
+          <text variable="title" font-style="italic"/>
+          <text variable="edition" prefix=", " suffix=" ed."/>
+          <text variable="number" prefix=", "/>
+          <text variable="publisher" prefix=" (" suffix=""/>
+          <text variable="publisher-place" prefix=", "/>
+          <text macro="year" prefix=", " suffix=")"/>
+        </else-if>
+        <else-if type="chapter paper-conference" match="any">
+          <text variable="title" quotes="true" suffix=", in "/>
+          <text variable="container-title" font-style="italic"/>
+          <text variable="volume" prefix=" " font-weight="bold"/>
+          <text variable="page-first" prefix=", "/>
+          <text variable="publisher" prefix=" (" />
+          <text macro="year" prefix=", " suffix=")"/>
+        </else-if>
+        <else>
+          <text variable="title" font-style="italic"/>
+          <text variable="version" prefix=", version "/>
+          <text variable="publisher" prefix=", "/>
+          <text macro="year" prefix=" (" suffix=")"/>
+        </else>
+      </choose>
+      <text variable="note" prefix="; "/>
+      <text macro="access" prefix="; "/>
+    </layout>
+  </bibliography>
+</style>
