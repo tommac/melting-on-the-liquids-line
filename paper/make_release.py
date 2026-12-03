@@ -43,6 +43,7 @@ INCLUDE = [
     "paper/references.bib", "paper/paper.bib", "paper/bib_extra.json", "paper/bib_manual_extra.bib",
     "paper/crossref_cache.json", "paper/README_head.template.md", "paper/submission.json", "paper/LICENSE-CC-BY-4.0.txt",
     "paper/numbers.json", "paper/paper.md", "paper/paper.html", "paper/paper.tex", "paper/paper.pdf",
+    "paper/make_form.py", "paper/certxiv_form.json",
     "paper/figures", "paper/web",
     "archive/v1",
 ]
