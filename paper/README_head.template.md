@@ -5,7 +5,7 @@ dependence of the melting point, tested on reference equations of state for real
 
 **Read the paper (version 2):** [paper/paper.pdf](paper/paper.pdf), [paper/paper.md](paper/paper.md) (Markdown),
 [paper/paper.html](paper/paper.html) (open in a browser) or [paper/paper.tex](paper/paper.tex) (LaTeX source).
-Version 1 is kept unchanged in [archive/v1/](archive/v1/).
+Version 1 is kept in [archive/v1/](archive/v1/).
 
 ## The claim in one paragraph
 

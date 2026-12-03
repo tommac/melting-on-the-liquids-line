@@ -48,6 +48,10 @@ DEFAULT_AI = (
     "cited papers, not by a specialist in the field. *The author's statement of what a person has verified, and of who takes "
     "responsibility for the content, is to be added by the author before submission.*")
 AFFIL = SUB.get("affiliation", "")
+LABEL = SUB.get("preprint_label", "")                    # e.g. "Preprint, not peer reviewed", printed under the version line
+if SUB.get("funding"):                                   # funding and competing interests, stated by the author
+    assert src.count("\n## References\n") == 1
+    src = src.replace("\n## References\n", "\n## Funding and competing interests\n\n" + SUB["funding"] + "\n\n## References\n")
 src = src.replace("@@AUTHOR@@", SUB.get("author_line", "Author list to be completed"))
 src = src.replace("@@AVAILABILITY@@", SUB.get("availability", DEFAULT_AVAILABILITY).replace("{FILES}", FILES_TEXT))
 src = src.replace("@@AI_STATEMENT@@", SUB.get("ai_statement", DEFAULT_AI))
@@ -135,7 +139,7 @@ open(os.path.join(HERE, "paper.bib"), "w", encoding="utf-8").write(
     "% References cited in the manuscript, in order of first citation (subset of references.bib).\n\n" + "\n\n".join(entries[k] for k in cited) + "\n")
 
 # ---- 1. complete Markdown manuscript --------------------------------------------------------------------------
-head_md = f"# {meta['title']}\n\n**{meta['subtitle']}**\n\n{meta['author']}{', ' + AFFIL if AFFIL else ''}\n\n{meta.get('version', '')}\n\n"
+head_md = f"# {meta['title']}\n\n**{meta['subtitle']}**\n\n{meta['author']}{', ' + AFFIL if AFFIL else ''}\n\n{meta.get('version', '')}\n\n{LABEL + chr(10) + chr(10) if LABEL else ''}"
 md = pandoc(head_md + body_md, *CITE, "-t", "gfm+tex_math_dollars-raw_html", "--wrap=none")
 open(os.path.join(HERE, "paper.md"), "w", encoding="utf-8").write(md)
 
@@ -237,7 +241,7 @@ HEAD = f"""<title>{meta["title"]}</title>
 """
 c, k = S["slope"]["screened"]["closure"], S["curves"]["screened"]
 MAST = f"""<header class="masthead">
-<p class="kicker">{meta.get("version", "")} · not peer reviewed · physical chemistry of phase change</p>
+<p class="kicker">{meta.get("version", "")} · {LABEL.lower() if LABEL else "not peer reviewed"} · physical chemistry of phase change</p>
 <h1>{meta["title"]}</h1>
 <p class="subtitle">{meta["subtitle"]}</p>
 <p class="byline">{meta["author"]}{" · " + AFFIL if AFFIL else ""}</p>
@@ -278,6 +282,10 @@ tex_md = (f"---\ntitle: \"{meta['title']}\"\nsubtitle: \"{meta['subtitle']}\"\na
 tex = pandoc(tex_md, *CITE, "-t", "latex", "-s", "--columns=100000", "-H", os.path.join(HERE, "_preamble.tex"), "-V", "colorlinks=true", "-V", "linkcolor=black",
              "-V", "urlcolor=blue!45!black", "-V", "citecolor=black")
 os.remove(os.path.join(HERE, "_preamble.tex"))
+if LABEL:
+    date_tex = "\\date{" + meta.get("version", "") + "}"
+    assert tex.count(date_tex) == 1, "date line not found in the LaTeX output"
+    tex = tex.replace(date_tex, "\\date{" + meta.get("version", "") + "\\\\[3pt] {\\normalsize " + LABEL + "}}")
 if AFFIL:                                                # affiliation under the name; the PDF metadata keeps the bare name
     author_tex = "\\author{" + meta["author"] + "}"
     assert tex.count(author_tex) == 1, "author line not found in the LaTeX output"

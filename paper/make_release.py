@@ -244,7 +244,7 @@ def main():
     if sub.get("authors"):
         src_md = open(os.path.join(HERE, "paper_src.md"), encoding="utf-8").read()
         head = dict(ln.split(": ", 1) for ln in src_md.split("---")[1].strip().split("\n") if ": " in ln)
-        title = head["title"].strip('"') + ": " + head["subtitle"].strip('"')[0].lower() + head["subtitle"].strip('"')[1:]
+        title = head["title"].strip('"') + ": " + head["subtitle"].strip('"')
         write("CITATION.cff", citation_cff(sub, title))
     else:
         pending.append("CITATION.cff (paper/submission.json: authors)")

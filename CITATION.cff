@@ -1,14 +1,15 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite the paper."
-title: "Melting on the Liquid's Line: a parameter-free link between the heat, the volume and the pressure dependence of melting, tested on reference equations of state"
+title: "Melting on the Liquid's Line: A parameter-free link between the heat, the volume and the pressure dependence of melting, tested on reference equations of state"
 version: "2.0.0"
-date-released: "2026-12-02"
+date-released: "2026-12-03"
 repository-code: "https://github.com/tommac/melting-on-the-liquids-line"
 license: CC-BY-4.0
 authors:
   - family-names: "Maciejewski"
     given-names: "Tom"
     affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0004-5702-5302"
 keywords:
   - "melting curve"
   - "Clausius-Clapeyron equation"
@@ -21,10 +22,11 @@ keywords:
   - "Simon-Glatzel equation"
 preferred-citation:
   type: generic
-  title: "Melting on the Liquid's Line: a parameter-free link between the heat, the volume and the pressure dependence of melting, tested on reference equations of state"
+  title: "Melting on the Liquid's Line: A parameter-free link between the heat, the volume and the pressure dependence of melting, tested on reference equations of state"
   authors:
     - family-names: "Maciejewski"
       given-names: "Tom"
       affiliation: "Independent Researcher"
+      orcid: "https://orcid.org/0009-0004-5702-5302"
   year: 2026
   notes: "Preprint"

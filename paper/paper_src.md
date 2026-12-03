@@ -2,7 +2,7 @@
 title: "Melting on the Liquid's Line"
 subtitle: "A parameter-free link between the heat, the volume and the pressure dependence of melting, tested on reference equations of state"
 author: "@@AUTHOR@@"
-version: "Version 2, 2 December 2026"
+version: "Version 2, 3 December 2026"
 lang: en
 ---
 
