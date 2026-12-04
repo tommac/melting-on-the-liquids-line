@@ -242,16 +242,17 @@ HEAD = f"""<title>{meta["title"]}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <style>{STYLE}</style>
 """
-c, k = S["slope"]["screened"]["closure"], S["curves"]["screened"]
+# Version 3: the key figures are those of the primary cohorts, as in the abstract (Versions 1-2 showed the screened subset)
+c, k = S["slope"]["all"]["closure"], S["curves"]["all"]
 MAST = f"""<header class="masthead">
 <p class="kicker">{meta.get("version", "")} · {LABEL.lower() if LABEL else "not peer reviewed"} · physical chemistry of phase change</p>
 <h1>{meta["title"]}</h1>
 <p class="subtitle">{meta["subtitle"]}</p>
 <p class="byline">{meta["author"]}{" · " + AFFIL if AFFIL else ""}</p>
 <dl class="keys">
-<div><dt>{c["n"]}</dt><dd>substances whose measured melting slope passes a consistency screen, neon to ethanol; one more fails it and disagrees by a factor of two</dd></div>
-<div><dt>{c["gm"]:.2f}</dt><dd>geometric-mean ratio of predicted to measured melting-line slope; r.m.s. logarithmic deviation {c["rms_log"]:.2f}; {c["within15"]} of {c["n"]} within ±15&nbsp;%</dd></div>
-<div><dt>{k["closure_median_abs_pct"]:.0f}&nbsp;%</dt><dd>median error in the rise of the melting point up to 1&nbsp;GPa ({k["n"]} substances), against {k["adiabat_median_abs_pct"]:.0f}&nbsp;% for the liquid-only rule</dd></div>
+<div><dt>{c["n"]}</dt><dd>substances tested, neon to ethanol: of {S["disposition"]["n"]} pure fluids with the data the test needs, hydrogen and water fail an applicability test and fluorine has no solution</dd></div>
+<div><dt>{c["gm"]:.2f}</dt><dd>geometric-mean ratio of predicted to measured melting-line slope (95&nbsp;% interval {c["gm_ci"][0]:.2f}–{c["gm_ci"][1]:.2f}); r.m.s. logarithmic deviation {c["rms_log"]:.2f}; {c["within15"]} of {c["n"]} within ±15&nbsp;%</dd></div>
+<div><dt>{k["closure_median_abs_pct"]:.0f}&nbsp;%</dt><dd>median error in the rise of the melting point ({k["n"]} substances, up to {k["Pcap_min_MPa"]:.0f}–{k["Pcap_max_MPa"]:.0f}&nbsp;MPa), against {k["adiabat_median_abs_pct"]:.0f}&nbsp;% for the liquid-only rule</dd></div>
 </dl>
 </header>
 """
