@@ -322,6 +322,12 @@ def retable(mt):
 # a table = optional caption paragraph ("Table N. ...") + pandoc's longtable (inside its \LTcaptype group)
 tex = re.sub(r"(\\textbf\{Table (\d)\.\}[^\n]*\n\n)?(\{\\def\\LTcaptype\{none\}[^\n]*\n)?\\begin\{longtable\}\[\]\{@\{\}([lcr]+)@\{\}\}(.*?)\\end\{longtable\}(\n\})?",
              retable, tex, flags=re.S)
+# Reference labels: the BibTeX keys themselves, not pandoc's "ref-<key>". certXiv's reference check reads the \bibitem
+# list of the source as well as paper.bib; it merges an item with the BibTeX entry of the same key and takes the title from
+# there, but it reads an unmerged item's italic journal name as its title (checked with certxiv.org/api/v1/audit on
+# 4 December 2026). Nothing in the text points to these labels, so the PDF's text and layout are unchanged.
+tex, n_items = re.subn(r"(\\bibitem\[\\citeproctext\]\{)ref-", r"\1", tex)
+assert n_items and "{ref-" not in tex, "unexpected reference labels in the LaTeX output"
 open(os.path.join(HERE, "paper.tex"), "w", encoding="utf-8").write(tex)
 
 pdf_ok = False
