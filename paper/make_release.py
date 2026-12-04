@@ -147,9 +147,14 @@ def citation_cff(sub, title):
         cff.append(f'doi: {quote(sub["doi"])}')
     if sub.get("keywords"):
         cff += ["keywords:"] + [f"  - {quote(k)}" for k in sub["keywords"]]
-    cff += ["preferred-citation:", "  type: generic", f"  title: {quote(title)}", "  authors:"] + people("    ")
-    cff += [f'  year: {sub.get("year", "2026")}', f'  notes: {quote(sub.get("citation_note", "Preprint"))}']
-    if sub.get("article_url"):
+    pub = sub.get("published")                       # where the paper appeared: venue, id, url, date
+    cff += ["preferred-citation:", "  type: " + ("article" if pub else "generic"), f"  title: {quote(title)}", "  authors:"]
+    cff += people("    ") + [f'  year: {sub.get("year", "2026")}', f'  notes: {quote(sub.get("citation_note", "Preprint"))}']
+    if pub:
+        cff += [f'  journal: {quote(pub["venue"])}', f'  date-published: {quote(pub["date"])}', f'  url: {quote(pub["url"])}',
+                "  identifiers:", "    - type: url", f'      value: {quote(pub["url"])}',
+                f'      description: {quote(pub["venue"] + " article " + pub["id"])}']
+    elif sub.get("article_url"):
         cff.append(f'  url: {quote(sub["article_url"])}')
     if sub.get("doi"):
         cff.append(f'  doi: {quote(sub["doi"])}')

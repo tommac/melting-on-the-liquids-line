@@ -7,6 +7,9 @@ dependence of the melting point, tested on reference equations of state for real
 [paper/paper.html](paper/paper.html) (open in a browser) or [paper/paper.tex](paper/paper.tex) (LaTeX source).
 Version 1 is kept in [archive/v1/](archive/v1/).
 
+**Published** in certXiv on 4 December 2026 as [certxiv:2612.00020](https://certxiv.org/abs/certxiv:2612.00020)
+(not peer reviewed). The tag `v2.0.0` marks the files as submitted.
+
 ## The claim in one paragraph
 
 At a given density, a liquid's virial `W = P/ρ − RT` and its potential energy `U` lie on a nearly straight

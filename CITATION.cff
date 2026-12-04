@@ -21,7 +21,7 @@ keywords:
   - "equation of state"
   - "Simon-Glatzel equation"
 preferred-citation:
-  type: generic
+  type: article
   title: "Melting on the Liquid's Line: A parameter-free link between the heat, the volume and the pressure dependence of melting, tested on reference equations of state"
   authors:
     - family-names: "Maciejewski"
@@ -29,4 +29,11 @@ preferred-citation:
       affiliation: "Independent Researcher"
       orcid: "https://orcid.org/0009-0004-5702-5302"
   year: 2026
-  notes: "Preprint"
+  notes: "Not peer reviewed"
+  journal: "certXiv"
+  date-published: "2026-12-04"
+  url: "https://certxiv.org/abs/certxiv:2612.00020"
+  identifiers:
+    - type: url
+      value: "https://certxiv.org/abs/certxiv:2612.00020"
+      description: "certXiv article certxiv:2612.00020"
