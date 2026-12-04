@@ -3,12 +3,13 @@
 A parameter-free link between the heat of fusion, the volume change on melting and the pressure
 dependence of the melting point, tested on reference equations of state for real substances.
 
-**Read the paper (version 2):** [paper/paper.pdf](paper/paper.pdf), [paper/paper.md](paper/paper.md) (Markdown),
+**Read the paper (version 3):** [paper/paper.pdf](paper/paper.pdf), [paper/paper.md](paper/paper.md) (Markdown),
 [paper/paper.html](paper/paper.html) (open in a browser) or [paper/paper.tex](paper/paper.tex) (LaTeX source).
 Version 1 is kept in [archive/v1/](archive/v1/).
 
-**Published** in certXiv on 4 December 2026 as [certxiv:2612.00020](https://certxiv.org/abs/certxiv:2612.00020)
-(not peer reviewed). The tag `v2.0.0` marks the files as submitted.
+**Version 2** was published in certXiv on 4 December 2026 as [certxiv:2612.00020](https://certxiv.org/abs/certxiv:2612.00020)
+(certXiv v1, not peer reviewed); the tag `v2.0.0` marks its files. **Version 3** revises it in response to certXiv's
+review of that version and is prepared as certXiv v2; the tag `v3.0.0` marks its files.
 
 ## The claim in one paragraph
 
@@ -23,16 +24,15 @@ functions, the whole melting curve. Nothing is fitted.
 
 | Test | Result |
 |---|---|
-| Initial slope of the melting line, {{slope.screened.closure.n}} substances whose measured slope passes a consistency screen | geometric-mean ratio predicted/measured {{slope.screened.closure.gm|.2f}} (95 % interval {{slope.screened.closure.gm_ci.0|.2f}}–{{slope.screened.closure.gm_ci.1|.2f}}); r.m.s. log deviation {{slope.screened.closure.rms_log|.2f}} ({{slope.screened.closure.rms_log_ci.0|.2f}}–{{slope.screened.closure.rms_log_ci.1|.2f}}); {{slope.screened.closure.within15}} of {{slope.screened.closure.n}} within ±15 % |
-| Same, including isobutane, whose published melting correlation fails the screen | {{slope.all.closure.gm|.2f}}; {{slope.all.closure.rms_log|.2f}}; {{slope.all.closure.within15}} of {{slope.all.closure.n}} (isobutane alone: ratio {{sub.IsoButane.ratio|.2f}}) |
-| Same, {{slope.class_A.closure.n}} substances whose measured slope rests on data at the triple point (class A) | {{slope.class_A.closure.gm|.2f}}; {{slope.class_A.closure.rms_log|.2f}}; {{slope.class_A.closure.within15}} of {{slope.class_A.closure.n}} |
-| Same, {{slope.class_B.closure.n}} C3–C5 hydrocarbons whose measured slope is extrapolated from high pressure (class B) | {{slope.class_B.closure.gm|.2f}}; {{slope.class_B.closure.rms_log|.2f}}; {{slope.class_B.closure.within15}} of {{slope.class_B.closure.n}} |
-| Liquid-only "adiabat rule" (first order; known), screened set | {{slope.screened.adiabat_rule.gm|.2f}}; {{slope.screened.adiabat_rule.rms_log|.2f}}; {{slope.screened.adiabat_rule.within15}} of {{slope.screened.adiabat_rule.n}} |
-| Null model: the same relative volume change for every substance | r.m.s. log deviation {{null_constant_volume_change.class_AB.rms_log_leave_one_out|.2f}} |
-| Melting curves to 1 GPa, {{curves.screened.n}} substances, no melting-curve input | median error of the predicted melting-point rise {{curves.screened.closure_median_abs_pct|.0f}} % (interval {{curves.screened.closure_median_abs_pct_ci.0|.0f}}–{{curves.screened.closure_median_abs_pct_ci.1|.0f}} %); adiabat rule {{curves.screened.adiabat_median_abs_pct|.0f}} % |
+| Initial slope of the melting line, all {{slope.all.closure.n}} solved substances (primary cohort) | geometric-mean ratio predicted/measured {{slope.all.closure.gm|.2f}} (95 % interval {{slope.all.closure.gm_ci.0|.2f}}–{{slope.all.closure.gm_ci.1|.2f}}); r.m.s. log deviation {{slope.all.closure.rms_log|.2f}} ({{slope.all.closure.rms_log_ci.0|.2f}}–{{slope.all.closure.rms_log_ci.1|.2f}}); {{slope.all.closure.within15}} of {{slope.all.closure.n}} within ±15 % |
+| Same without isobutane, whose published melting correlation fails a consistency screen (isobutane alone: ratio {{sub.IsoButane.ratio|.2f}}) | {{slope.screened.closure.gm|.2f}}; {{slope.screened.closure.rms_log|.2f}}; {{slope.screened.closure.within15}} of {{slope.screened.closure.n}} |
+| Same, {{slope.class_A.closure.n}} substances whose measured slope rests on data near the triple point (class A) | {{slope.class_A.closure.gm|.2f}}; {{slope.class_A.closure.rms_log|.2f}}; {{slope.class_A.closure.within15}} of {{slope.class_A.closure.n}} |
+| Liquid-only "adiabat rule" (first order; known), primary cohort | {{slope.all.adiabat_rule.gm|.2f}}; {{slope.all.adiabat_rule.rms_log|.2f}}; {{slope.all.adiabat_rule.within15}} of {{slope.all.adiabat_rule.n}} |
+| Melting curves, {{curves.all.n}} substances (primary cohort), endpoint pressures {{curves.all.Pcap_min_MPa|.0f}}–{{curves.all.Pcap_max_MPa|.0f}} MPa, no melting-curve input | median error of the predicted melting-point rise {{curves.all.closure_median_abs_pct|.0f}} % (interval {{curves.all.closure_median_abs_pct_ci.0|.0f}}–{{curves.all.closure_median_abs_pct_ci.1|.0f}} %); adiabat rule {{curves.all.adiabat_median_abs_pct|.0f}} %; the adiabat's shape scaled to the closure's initial slope {{curves.all.scaled_cap_median_abs_pct|.0f}} %, so most of the gain is the initial slope |
+| Independent crystal volumes (Table 10 of the paper) | {{volume_evidence.crystal.n_substances}} substances, median difference {{volume_evidence.crystal.median_abs_pct|.1f}} % at the state of the measurement; for argon and carbon dioxide the measured crystal volumes side with the measured slopes (predicted crystal {{volume_evidence.crystal.argon.closure_excess_pct|.1f}} and {{volume_evidence.crystal.co2.closure_excess_min_pct|.0f}}–{{volume_evidence.crystal.co2.closure_excess_max_pct|.0f}} % too large); propane's values fall into two groups {{volume_evidence.propane.groups_differ_pct|.0f}} % apart; none found for isobutane |
 | Out-of-sample: benzene 25 °C, toluene 0 and 25 °C (Osugi et al. 1968) | predicted rise of the melting point too large by {{blind.rise_min|.0f}}–{{blind.rise_max|.0f}} % at 69–843 MPa (melting temperature high by {{blind.errT_min|.1f}}–{{blind.errT_max|.1f}} %) |
-| Propagated input uncertainty of a predicted slope | median {{budget.u_pred_median_pct|.0f}} % (range {{budget.u_pred_range_pct.0|.0f}}–{{budget.u_pred_range_pct.1|.0f}} %); a second published equation of state changes the slope by {{eos_alternatives._summary.min_abs_pct|.1f}}–{{eos_alternatives._summary.max_abs_pct|.0f}} % (3 fluids) |
-| Hydrogen, water | outside the domain of the theory (γ < 0 at the triple point); rejected before any comparison |
+| Propagated input uncertainty of a predicted slope | median {{budget.u_pred_median_pct|.0f}} % with the assumed input uncertainties and no correlation between them; {{budget_correlations.u_pred_median_min_pct|.0f}}–{{budget_correlations.u_pred_median_max_pct|.0f}} % for any correlations between them (−1 to +1); a second published equation of state changes the slope by {{eos_alternatives._summary.min_abs_pct|.1f}}–{{eos_alternatives._summary.max_abs_pct|.0f}} % (3 fluids) |
+| Hydrogen, water; fluorine | outside the domain of the theory (γ < 0 at the triple point), rejected before any comparison; fluorine: no solution |
 | C4–C5 alkanes | slopes underestimated (ratios {{sub.n-Butane.ratio|.2f}}, {{sub.Isopentane.ratio|.2f}}, {{sub.n-Pentane.ratio|.2f}}); rise at high pressure overestimated (up to {{sub.n-Pentane.rise_pct|+.0f}} %) |
 
 ## What this is and is not
@@ -51,7 +51,30 @@ functions, the whole melting curve. Nothing is fitted.
 - Typical accuracy is about 10 % in the initial slope for small rigid molecules. It is worse for chain molecules and
   does not apply to hydrogen or water.
 
-## What changed from version 1
+## What changed in version 3
+
+Version 3 answers certXiv's review of version 2. One change corrects an error; the others report more of what the
+analysis already computed. The paper's Section 3.9 lists them; in short:
+
+1. **Measured slopes corrected.** Both implementations now differentiate the segment of the melting correlation that
+   belongs to the crystal coexisting with the liquid at the triple point, at the triple point. Versions 1–2 took a
+   forward difference on the first segment, which gave water (ice VI instead of ice Ih) the wrong sign and methanol a
+   slope {{benchmark.methanol.change_pct|.1f}} % too high. Old and new slopes are in Tables 7–8 of the paper; the replay checks ice Ih and methanol.
+2. **Primary cohorts** are all {{slope.all.closure.n}} solved substances and all {{curves.all.n}} eligible curves; the subsets are sensitivity analyses.
+3. **Every root** of the closure equation, with residuals, bulk moduli and the limits of the equations of state; the
+   predicted coexistence branches are followed beyond the compared range.
+4. **Independent volume evidence** in one table, with what each value rests on (`analysis/volume_evidence.py`): crystal volumes of
+   {{volume_evidence.crystal.n_substances}} substances, {{volume_evidence.crystal.n_compiled}} of them as compiled for the project's second paper,
+   [The Solid in the Liquid](https://github.com/tommac/the-solid-in-the-liquid) (tag v1.0.1). For argon and carbon dioxide they show
+   the residual of the slope to be the closure's error.
+5. **Curvature tested**: two curves with the closure's initial slope, errors at common pressures, and the effect of the
+   crystal's degrees of freedom.
+6. **Uncertainty** propagated jointly, with its sensitivity to correlations, to a second equation of state and to
+   leaving out one family or source.
+7. **Provenance**: certXiv version, manuscript version, code revision and replay tied together; what the replay
+   recomputes is listed claim by claim.
+
+## What changed in version 2 (from version 1)
 
 1. **Inputs audited.** v1 called `chemicals.Hfus` / `chemicals.Tm` without naming a source. For {{inputs.n_joback}} fluids that
    silently returned a Joback group-contribution *estimate* of the enthalpy of fusion, and for most fluids the melting
@@ -85,7 +108,7 @@ functions, the whole melting curve. Nothing is fitted.
 
 ## Reproduce
 
-Quick check with no dependencies (about 6 s):
+Quick check with no dependencies (about 12 s):
 
 ```bash
 python3 anc/verify.py
@@ -100,6 +123,7 @@ uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python analysis/nist_webbook_fetch.py                       # NIST WebBook extract (network); not redistributed in the public repository
 .venv/bin/python analysis/build_inputs.py                             # audited calorimetric inputs and substance selection
 PYTHONPATH=analysis .venv/bin/python analysis/run_all.py              # closure, sensitivities, melting curves
+PYTHONPATH=analysis .venv/bin/python analysis/volume_evidence.py      # closure against independent crystal volumes (Table 10)
 PYTHONPATH=analysis .venv/bin/python analysis/blind_aromatics.py      # benzene / toluene out-of-sample points
 PYTHONPATH=analysis .venv/bin/python analysis/consistency.py          # Clausius-Clapeyron check, second-order formula
 .venv/bin/python analysis/export_eos.py                               # coefficients for the dependency-free replay
@@ -116,8 +140,9 @@ PYTHONPATH=analysis .venv/bin/python analysis/make_figures.py         # paper/fi
 |---|---|
 | `analysis/hsi.py` | The model: liquid wrapper, configurational adiabat, closure Eq. (7), crystal free energy Eq. (11), melting-curve solver |
 | `analysis/build_inputs.py` | Selection rule, phase rule and audit of the enthalpies of fusion → `data/fusion_inputs.csv` |
-| `analysis/run_all.py` | Applies the closure to every selected fluid → `results/triple_point.csv`, `results/melting_curves.json`, `results/eos_alternatives.json` |
+| `analysis/run_all.py` | Applies the closure to every selected fluid → `results/triple_point.csv`, `results/melting_curves.json`, `results/eos_alternatives.json`, and (version 3) `results/closure_roots.json`, `results/curve_diagnostics.json`, `results/common_pressures.json` |
 | `analysis/blind_aromatics.py` | Out-of-sample test against Osugi et al. (1968) |
+| `analysis/volume_evidence.py` | The closure's crystal at the states of independent volume measurements (`data/volume_evidence.csv`) → `results/volume_evidence.json` |
 | `analysis/consistency.py` | Clausius–Clapeyron self-consistency, second-order formula (replaces `checks.py` of v1) |
 | `analysis/summary_stats.py` | All statistics, confidence intervals and the uncertainty budget → `results/statistics.json` |
 | `analysis/make_tables.py`, `analysis/make_figures.py` | Tables and figures of the paper |

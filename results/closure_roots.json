@@ -1,0 +1,589 @@
+{
+ "Argon": {
+  "adiabat_end_ratio": 1.8,
+  "adiabat_end_reason": "requested end of the table",
+  "eos_pmax": 1000000000.0,
+  "eos_Tmax": 2000.0,
+  "roots": [
+   {
+    "index": 0,
+    "selected": 1,
+    "rho_ratio": 1.1275658239403434,
+    "residual": 2.34942132271972e-14,
+    "slope": 4413848.377851993,
+    "x": 0.11313381554484989,
+    "T_ref": 158.365889752884,
+    "p_ref": 309647501.3847234,
+    "gamma_ref": 4.816807152318042,
+    "p_ref_over_pmax": 0.3096475013847234,
+    "T_ref_over_Tmax": 0.079182944876442,
+    "KT_crystal": 1217173978.2709923,
+    "KT_liquid": 519095294.3512987,
+    "KT_liquid_ref": 1937851195.9190922,
+    "p_crystal_minus_pt": 1.3737007975578308e-08
+   }
+  ]
+ },
+ "CarbonDioxide": {
+  "adiabat_end_ratio": 1.8,
+  "adiabat_end_reason": "requested end of the table",
+  "eos_pmax": 800000000.0,
+  "eos_Tmax": 2000.0,
+  "roots": [
+   {
+    "index": 0,
+    "selected": 1,
+    "rho_ratio": 1.2727330170154918,
+    "residual": 0.0,
+    "slope": 5203914.4104026565,
+    "x": 0.2142892604884566,
+    "T_ref": 492.2282389807973,
+    "p_ref": 1209826420.3486967,
+    "gamma_ref": 2.7976230900193935,
+    "p_ref_over_pmax": 1.5122830254358708,
+    "T_ref_over_Tmax": 0.24611411949039866,
+    "KT_crystal": 5249623339.831878,
+    "KT_liquid": 559993651.2844272,
+    "KT_liquid_ref": 5777584178.398672,
+    "p_crystal_minus_pt": -2.788146957755089e-07
+   }
+  ]
+ },
+ "CarbonMonoxide": {
+  "adiabat_end_ratio": 1.8,
+  "adiabat_end_reason": "requested end of the table",
+  "eos_pmax": 100000000.0,
+  "eos_Tmax": 500.0,
+  "roots": [
+   {
+    "index": 0,
+    "selected": 1,
+    "rho_ratio": 1.0972633878323288,
+    "residual": 0.0,
+    "slope": 4181625.3071566126,
+    "x": 0.08864178729637098,
+    "T_ref": 109.42361772283712,
+    "p_ref": 190794867.15386748,
+    "gamma_ref": 5.3884407965675285,
+    "p_ref_over_pmax": 1.9079486715386749,
+    "T_ref_over_Tmax": 0.21884723544567425,
+    "KT_crystal": 719245868.784455,
+    "KT_liquid": 495181370.36661184,
+    "KT_liquid_ref": 1514578271.9618735,
+    "p_crystal_minus_pt": -6.242225936148316e-08
+   }
+  ]
+ },
+ "CycloHexane": {
+  "adiabat_end_ratio": 1.8000000000000003,
+  "adiabat_end_reason": "requested end of the table",
+  "eos_pmax": 250000000.0,
+  "eos_Tmax": 700.0,
+  "roots": [
+   {
+    "index": 0,
+    "selected": 1,
+    "rho_ratio": 1.0487302197758148,
+    "residual": -2.7868321632597187e-13,
+    "slope": 1940660.4664527476,
+    "x": 0.0464659250366903,
+    "T_ref": 391.22651676320845,
+    "p_ref": 216409535.85475993,
+    "gamma_ref": 6.92618175315339,
+    "p_ref_over_pmax": 0.8656381434190398,
+    "T_ref_over_Tmax": 0.5588950239474406,
+    "KT_crystal": 2351482795.177757,
+    "KT_liquid": 1031036090.8108073,
+    "KT_liquid_ref": 2265488349.1394296,
+    "p_crystal_minus_pt": 3.627792466431856e-08
+   }
+  ]
+ },
+ "Ethane": {
+  "adiabat_end_ratio": 1.8000000000000003,
+  "adiabat_end_reason": "requested end of the table",
+  "eos_pmax": 900000000.0,
+  "eos_Tmax": 675.0,
+  "roots": [
+   {
+    "index": 0,
+    "selected": 1,
+    "rho_ratio": 1.022018060579363,
+    "residual": 6.294397579977192e-14,
+    "slope": 6488553.667218768,
+    "x": 0.02154370987033385,
+    "T_ref": 103.31076234810986,
+    "p_ref": 84246634.32379186,
+    "gamma_ref": 6.099951356517872,
+    "p_ref_over_pmax": 0.09360737147087984,
+    "T_ref_over_Tmax": 0.15305298125645905,
+    "KT_crystal": 2607153141.9322357,
+    "KT_liquid": 1814189678.4477808,
+    "KT_liquid_ref": 2311273043.0906644,
+    "p_crystal_minus_pt": -3.4514362257098696e-08
+   },
+   {
+    "index": 1,
+    "selected": 0,
+    "rho_ratio": 1.6185851865465966,
+    "residual": -1.2104610730725367e-13,
+    "slope": 365766.93123163626,
+    "x": 0.3821764783764062,
+    "T_ref": 1133.436116201273,
+    "p_ref": 10245321925.717028,
+    "gamma_ref": 6.36294699344666,
+    "p_ref_over_pmax": 11.383691028574475,
+    "T_ref_over_Tmax": 1.6791646165944787,
+    "KT_crystal": -18694584582.941933,
+    "KT_liquid": 1814189678.4477808,
+    "KT_liquid_ref": 38536539319.334625,
+    "p_crystal_minus_pt": -4.7639426337120483e-07
+   }
+  ]
+ },
+ "Ethanol": {
+  "adiabat_end_ratio": 1.8,
+  "adiabat_end_reason": "requested end of the table",
+  "eos_pmax": 280000000.0,
+  "eos_Tmax": 650.0,
+  "roots": [
+   {
+    "index": 0,
+    "selected": 1,
+    "rho_ratio": 1.0809628343332915,
+    "residual": 0.0,
+    "slope": 8163895.419644262,
+    "x": 0.07489881405888225,
+    "T_ref": 213.65653511690934,
+    "p_ref": 395108266.89075243,
+    "gamma_ref": 3.2969927842291353,
+    "p_ref_over_pmax": 1.4111009531812586,
+    "T_ref_over_Tmax": 0.32870236171832207,
+    "KT_crystal": 3998057851.397953,
+    "KT_liquid": 1928104960.862115,
+    "KT_liquid_ref": 4724671792.99444,
+    "p_crystal_minus_pt": -2.5857113819982742e-08
+   },
+   {
+    "index": 1,
+    "selected": 0,
+    "rho_ratio": 1.5499294947750009,
+    "residual": 2.1451117052446713e-13,
+    "slope": 1723365.1390776925,
+    "x": 0.35480936173476235,
+    "T_ref": 2214.7820553250353,
+    "p_ref": 33775099196.42405,
+    "gamma_ref": 9.962913919968923,
+    "p_ref_over_pmax": 120.62535427294303,
+    "T_ref_over_Tmax": 3.407357008192362,
+    "KT_crystal": -124138196697.29135,
+    "KT_liquid": 1928104960.862115,
+    "KT_liquid_ref": 178270463520.68173,
+    "p_crystal_minus_pt": -1.185512250033308e-06
+   }
+  ]
+ },
+ "Ethylene": {
+  "adiabat_end_ratio": 1.8000000000000003,
+  "adiabat_end_reason": "requested end of the table",
+  "eos_pmax": 300000000.0,
+  "eos_Tmax": 450.0,
+  "roots": [
+   {
+    "index": 0,
+    "selected": 1,
+    "rho_ratio": 1.1153089640356026,
+    "residual": 2.5245696291190905e-14,
+    "slope": 7270837.053610058,
+    "x": 0.1033874628052589,
+    "T_ref": 171.54063679029824,
+    "p_ref": 452910825.6961641,
+    "gamma_ref": 4.102503851093621,
+    "p_ref_over_pmax": 1.5097027523205468,
+    "T_ref_over_Tmax": 0.38120141508955163,
+    "KT_crystal": 2203812186.222863,
+    "KT_liquid": 1363898250.36932,
+    "KT_liquid_ref": 3735994524.4484034,
+    "p_crystal_minus_pt": -1.228310395617882e-07
+   }
+  ]
+ },
+ "Fluorine": {
+  "adiabat_end_ratio": 1.0146118721461188,
+  "adiabat_end_reason": "temperature on the adiabat not found",
+  "eos_pmax": 20000000.0,
+  "eos_Tmax": 300.0,
+  "roots": [],
+  "F_over_RT_min": 0.687987112270208,
+  "F_over_RT_max": 1.1293311454822816,
+  "F_over_RT_end": 0.687987112270208
+ },
+ "IsoButane": {
+  "adiabat_end_ratio": 1.8000000000000003,
+  "adiabat_end_reason": "requested end of the table",
+  "eos_pmax": 35000000.0,
+  "eos_Tmax": 575.0,
+  "roots": [
+   {
+    "index": 0,
+    "selected": 1,
+    "rho_ratio": 1.1189837400373879,
+    "residual": 1.5389001494967943e-14,
+    "slope": 4781954.218857916,
+    "x": 0.106331965139558,
+    "T_ref": 240.87242193313446,
+    "p_ref": 749010347.4630837,
+    "gamma_ref": 7.46552315560559,
+    "p_ref_over_pmax": 21.400295641802394,
+    "T_ref_over_Tmax": 0.4189085598837121,
+    "KT_crystal": 1360787670.6423266,
+    "KT_liquid": 2058421826.5678225,
+    "KT_liquid_ref": 6267437361.382136,
+    "p_crystal_minus_pt": -9.564231764902509e-08
+   },
+   {
+    "index": 1,
+    "selected": 0,
+    "rho_ratio": 1.499649073301252,
+    "residual": 6.347963116674275e-13,
+    "slope": 1526138.018430931,
+    "x": 0.333177329414374,
+    "T_ref": 2763.34047668728,
+    "p_ref": 20900528704.670525,
+    "gamma_ref": 9.606396123194706,
+    "p_ref_over_pmax": 597.1579629905864,
+    "T_ref_over_Tmax": 4.80580952467353,
+    "KT_crystal": -35646430057.5627,
+    "KT_liquid": 2058421826.5678225,
+    "KT_liquid_ref": 106377136171.6646,
+    "p_crystal_minus_pt": -1.3085131392691352e-06
+   }
+  ]
+ },
+ "Isopentane": {
+  "adiabat_end_ratio": 1.8000000000000003,
+  "adiabat_end_reason": "requested end of the table",
+  "eos_pmax": 1000000000.0,
+  "eos_Tmax": 500.0,
+  "roots": [
+   {
+    "index": 0,
+    "selected": 1,
+    "rho_ratio": 1.0771731161502915,
+    "residual": -1.5536539192389737e-14,
+    "slope": 6978299.548601376,
+    "x": 0.07164411643144276,
+    "T_ref": 176.893693459091,
+    "p_ref": 467103490.02403927,
+    "gamma_ref": 6.122025476125377,
+    "p_ref_over_pmax": 0.4671034900240393,
+    "T_ref_over_Tmax": 0.353787386918182,
+    "KT_crystal": 4016342773.3268456,
+    "KT_liquid": 2252209184.988732,
+    "KT_liquid_ref": 5510116067.385366,
+    "p_crystal_minus_pt": -4.342007904874841e-08
+   },
+   {
+    "index": 1,
+    "selected": 0,
+    "rho_ratio": 1.6094101253548452,
+    "residual": 3.107307838477947e-14,
+    "slope": 1320344.322963289,
+    "x": 0.3786543378559157,
+    "T_ref": 3600.9542535604996,
+    "p_ref": 42092505754.10971,
+    "gamma_ref": 9.107050204692634,
+    "p_ref_over_pmax": 42.09250575410971,
+    "T_ref_over_Tmax": 7.201908507120999,
+    "KT_crystal": -36895100350.24135,
+    "KT_liquid": 2252209184.988732,
+    "KT_liquid_ref": 259917712754.49084,
+    "p_crystal_minus_pt": -2.759017681525601e-06
+   }
+  ]
+ },
+ "Krypton": {
+  "adiabat_end_ratio": 1.8,
+  "adiabat_end_reason": "requested end of the table",
+  "eos_pmax": 200000000.0,
+  "eos_Tmax": 750.0,
+  "roots": [
+   {
+    "index": 0,
+    "selected": 1,
+    "rho_ratio": 1.1464445331108761,
+    "residual": -1.5117829662457493e-14,
+    "slope": 3237954.36931302,
+    "x": 0.12773800116914427,
+    "T_ref": 269.32044173414295,
+    "p_ref": 528459421.98944837,
+    "gamma_ref": 6.231290958491373,
+    "p_ref_over_pmax": 2.6422971099472417,
+    "T_ref_over_Tmax": 0.3590939223121906,
+    "KT_crystal": 598571585.0488508,
+    "KT_liquid": 585489195.0767527,
+    "KT_liquid_ref": 3141140016.91593,
+    "p_crystal_minus_pt": -7.299240678548813e-08
+   }
+  ]
+ },
+ "Methane": {
+  "adiabat_end_ratio": 1.8,
+  "adiabat_end_reason": "requested end of the table",
+  "eos_pmax": 1000000000.0,
+  "eos_Tmax": 625.0,
+  "roots": [
+   {
+    "index": 0,
+    "selected": 1,
+    "rho_ratio": 1.079468386216421,
+    "residual": -4.824412892026881e-15,
+    "slope": 3962032.156670507,
+    "x": 0.0736180764820364,
+    "T_ref": 142.59801305636535,
+    "p_ref": 191463652.29827836,
+    "gamma_ref": 5.375962012712895,
+    "p_ref_over_pmax": 0.19146365229827836,
+    "T_ref_over_Tmax": 0.22815682089018455,
+    "KT_crystal": 1270033121.556679,
+    "KT_liquid": 687924353.0030929,
+    "KT_liquid_ref": 1588096226.5694456,
+    "p_crystal_minus_pt": 1.2720192898996174e-08
+   }
+  ]
+ },
+ "Methanol": {
+  "adiabat_end_ratio": 1.617351598173516,
+  "adiabat_end_reason": "gamma not positive",
+  "eos_pmax": 800000000.0,
+  "eos_Tmax": 620.0,
+  "roots": [
+   {
+    "index": 0,
+    "selected": 1,
+    "rho_ratio": 1.0797932665341026,
+    "residual": 0.0,
+    "slope": 6993959.043079352,
+    "x": 0.07389679951443053,
+    "T_ref": 210.5351039172231,
+    "p_ref": 284643829.5247962,
+    "gamma_ref": 2.6430398266595985,
+    "p_ref_over_pmax": 0.3558047869059952,
+    "T_ref_over_Tmax": 0.33957274825358563,
+    "KT_crystal": 2409467470.6755605,
+    "KT_liquid": 1925134442.722892,
+    "KT_liquid_ref": 3767909642.015088,
+    "p_crystal_minus_pt": -2.6187136903388364e-09
+   }
+  ]
+ },
+ "Neon": {
+  "adiabat_end_ratio": 1.8,
+  "adiabat_end_reason": "requested end of the table",
+  "eos_pmax": 1000000000.0,
+  "eos_Tmax": 725.0,
+  "roots": [
+   {
+    "index": 0,
+    "selected": 1,
+    "rho_ratio": 1.1371685890044296,
+    "residual": -2.2269362124883175e-15,
+    "slope": 6856444.049390461,
+    "x": 0.12062291407865762,
+    "T_ref": 55.42579008215206,
+    "p_ref": 187448390.0007381,
+    "gamma_ref": 5.471044564025478,
+    "p_ref_over_pmax": 0.18744839000073812,
+    "T_ref_over_Tmax": 0.07644936563055457,
+    "KT_crystal": 493576872.776894,
+    "KT_liquid": 254944401.43150708,
+    "KT_liquid_ref": 1053163224.0261021,
+    "p_crystal_minus_pt": -9.757059160619974e-09
+   }
+  ]
+ },
+ "Nitrogen": {
+  "adiabat_end_ratio": 1.8,
+  "adiabat_end_reason": "requested end of the table",
+  "eos_pmax": 2200000000.0,
+  "eos_Tmax": 2000.0,
+  "roots": [
+   {
+    "index": 0,
+    "selected": 1,
+    "rho_ratio": 1.0844693426503516,
+    "residual": 2.598211738159977e-14,
+    "slope": 4468476.153238495,
+    "x": 0.07789002356112316,
+    "T_ref": 96.56504124309357,
+    "p_ref": 148432306.67797512,
+    "gamma_ref": 5.033020518559184,
+    "p_ref_over_pmax": 0.06746923030817051,
+    "T_ref_over_Tmax": 0.04828252062154679,
+    "KT_crystal": 826121110.7176608,
+    "KT_liquid": 505177709.83535427,
+    "KT_liquid_ref": 1219541875.1925457,
+    "p_crystal_minus_pt": -3.121749614365399e-08
+   }
+  ]
+ },
+ "Oxygen": {
+  "adiabat_end_ratio": 1.252054794520548,
+  "adiabat_end_reason": "temperature on the adiabat not found",
+  "eos_pmax": 80000000.0,
+  "eos_Tmax": 2000.0,
+  "roots": [
+   {
+    "index": 0,
+    "selected": 1,
+    "rho_ratio": 1.0420085783784663,
+    "residual": 6.0367919776391725e-15,
+    "slope": 8194709.718231554,
+    "x": 0.0403150024386925,
+    "T_ref": 68.72731512317709,
+    "p_ref": 116751913.33884914,
+    "gamma_ref": 5.5568485794911995,
+    "p_ref_over_pmax": 1.4593989167356143,
+    "T_ref_over_Tmax": 0.034363657561588545,
+    "KT_crystal": 1956293892.8952556,
+    "KT_liquid": 1177560687.6091194,
+    "KT_liquid_ref": 1787827573.9218657,
+    "p_crystal_minus_pt": 2.4544704047002597e-09
+   },
+   {
+    "index": 1,
+    "selected": 0,
+    "rho_ratio": 1.2169881529809434,
+    "residual": -1.1872357556023707e-13,
+    "slope": 1852894.0724575373,
+    "x": 0.17829931413008682,
+    "T_ref": 177.0977004323447,
+    "p_ref": 1226787748.8138044,
+    "gamma_ref": 11.479525012344858,
+    "p_ref_over_pmax": 15.334846860172554,
+    "T_ref_over_Tmax": 0.08854885021617236,
+    "KT_crystal": -29625415092.703773,
+    "KT_liquid": 1177560687.6091194,
+    "KT_liquid_ref": 7335530253.067389,
+    "p_crystal_minus_pt": -4.591419155985932e-08
+   }
+  ]
+ },
+ "Propylene": {
+  "adiabat_end_ratio": 1.8000000000000003,
+  "adiabat_end_reason": "requested end of the table",
+  "eos_pmax": 1000000000.0,
+  "eos_Tmax": 575.0,
+  "roots": [
+   {
+    "index": 0,
+    "selected": 1,
+    "rho_ratio": 1.0723038826090143,
+    "residual": -1.4924372733357904e-14,
+    "slope": 9243413.253878025,
+    "x": 0.06742853754580488,
+    "T_ref": 124.7110827556763,
+    "p_ref": 355359327.91841716,
+    "gamma_ref": 5.059279607319648,
+    "p_ref_over_pmax": 0.3553593279184172,
+    "T_ref_over_Tmax": 0.21688883957508923,
+    "KT_crystal": 3118949111.914953,
+    "KT_liquid": 2237013205.364045,
+    "KT_liquid_ref": 4363794499.719133,
+    "p_crystal_minus_pt": -1.989667340878288e-08
+   }
+  ]
+ },
+ "n-Butane": {
+  "adiabat_end_ratio": 1.8,
+  "adiabat_end_reason": "requested end of the table",
+  "eos_pmax": 12000000.0,
+  "eos_Tmax": 575.0,
+  "roots": [
+   {
+    "index": 0,
+    "selected": 1,
+    "rho_ratio": 1.0968234069095704,
+    "residual": -9.730852552111108e-15,
+    "slope": 4948429.438183794,
+    "x": 0.0882762040813678,
+    "T_ref": 237.25061728622694,
+    "p_ref": 526886414.1416868,
+    "gamma_ref": 6.106818006462106,
+    "p_ref_over_pmax": 43.9072011784739,
+    "T_ref_over_Tmax": 0.41260976919343817,
+    "KT_crystal": 3087336720.637437,
+    "KT_liquid": 1792145368.991531,
+    "KT_liquid_ref": 4818987667.230365,
+    "p_crystal_minus_pt": 4.718477775167429e-08
+   },
+   {
+    "index": 1,
+    "selected": 0,
+    "rho_ratio": 1.6885291370972781,
+    "residual": -1.6542449338588883e-13,
+    "slope": 1071265.867339217,
+    "x": 0.4077685850780857,
+    "T_ref": 3333.9352734761214,
+    "p_ref": 28509468585.88012,
+    "gamma_ref": 7.341489497929925,
+    "p_ref_over_pmax": 2375.7890488233434,
+    "T_ref_over_Tmax": 5.798148301697602,
+    "KT_crystal": -42739390948.25611,
+    "KT_liquid": 1792145368.991531,
+    "KT_liquid_ref": 135778908216.36003,
+    "p_crystal_minus_pt": 5.875223670903651e-07
+   }
+  ]
+ },
+ "n-Pentane": {
+  "adiabat_end_ratio": 1.8000000000000003,
+  "adiabat_end_reason": "requested end of the table",
+  "eos_pmax": 780000000.0,
+  "eos_Tmax": 650.0,
+  "roots": [
+   {
+    "index": 0,
+    "selected": 1,
+    "rho_ratio": 1.1350361505296716,
+    "residual": -6.099511075900253e-14,
+    "slope": 5208855.348153182,
+    "x": 0.11897079266299675,
+    "T_ref": 326.06589010177754,
+    "p_ref": 936556475.8768868,
+    "gamma_ref": 6.172427484980881,
+    "p_ref_over_pmax": 1.2007134306113934,
+    "T_ref_over_Tmax": 0.5016398309258115,
+    "KT_crystal": 4148869827.6982303,
+    "KT_liquid": 1816381927.572899,
+    "KT_liquid_ref": 7088434526.786257,
+    "p_crystal_minus_pt": -6.74360973035304e-08
+   }
+  ]
+ },
+ "n-Propane": {
+  "adiabat_end_ratio": 1.8,
+  "adiabat_end_reason": "requested end of the table",
+  "eos_pmax": 1000000000.0,
+  "eos_Tmax": 650.0,
+  "roots": [
+   {
+    "index": 0,
+    "selected": 1,
+    "rho_ratio": 1.0780228899429078,
+    "residual": 5.116022040405448e-14,
+    "slope": 9400773.924001371,
+    "x": 0.07237591211726489,
+    "T_ref": 136.45274615370087,
+    "p_ref": 445254854.7544012,
+    "gamma_ref": 5.686743197017511,
+    "p_ref_over_pmax": 0.4452548547544012,
+    "T_ref_over_Tmax": 0.2099273017749244,
+    "KT_crystal": 4702969519.558751,
+    "KT_liquid": 2367053032.0532894,
+    "KT_liquid_ref": 5079308396.939009,
+    "p_crystal_minus_pt": -1.7172183453337134e-08
+   }
+  ]
+ }
+}

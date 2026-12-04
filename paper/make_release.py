@@ -33,11 +33,12 @@ NIST_EXTRACT = "data/nist_webbook_phase_change.json"
 INCLUDE = [
     "analysis/hsi.py", "analysis/build_table.py", "analysis/nist_webbook_fetch.py", "analysis/build_inputs.py",
     "analysis/run_all.py", "analysis/blind_aromatics.py", "analysis/consistency.py", "analysis/export_eos.py",
+    "analysis/volume_evidence.py",
     "analysis/summary_stats.py", "analysis/make_tables.py", "analysis/make_figures.py",
     "anc/purefluid.py", "anc/verify.py", "anc/verification-output.txt",
     "data/triple_point_table_raw.csv", NIST_EXTRACT, "data/fusion_inputs.csv",
     "data/fusion_independent.csv", "data/melting_sources.csv", "data/melting_independent.csv",
-    "data/volume_direct.csv", "data/isobutane_points.csv", "data/eos_coefficients.json",
+    "data/volume_direct.csv", "data/volume_evidence.csv", "data/isobutane_points.csv", "data/eos_coefficients.json",
     "results",
     "paper/paper_src.md", "paper/build.py", "paper/make_bib.py", "paper/make_release.py", "paper/numeric.csl",
     "paper/references.bib", "paper/paper.bib", "paper/bib_extra.json", "paper/bib_manual_extra.bib",
@@ -99,7 +100,7 @@ derived from other sources, which keep their own terms.
 | `data/eos_coefficients.json`, `data/triple_point_table_raw.csv` (liquid columns) | Coefficients and limits of the published equations of state and melting-pressure correlations, exported from CoolProp 8.1.0 (`analysis/export_eos.py`, `analysis/build_table.py`). The original publication of every equation is cited in Table 4 of the paper. | CoolProp: MIT License, Copyright (c) 2012-2018 Ian H. Bell and other CoolProp developers |
 | `data/triple_point_table_raw.csv` (`Tm`, `Hfus` columns), `data/fusion_inputs.csv` (`Tm_crc`, `Hfus_crc`) | Melting points and enthalpies of fusion of the *CRC Handbook of Chemistry and Physics*, read through the `chemicals` package, version 1.5.2. | `chemicals`: MIT License, Copyright (C) 2016-2021 Caleb Bell and contributors. The handbook is the source of the values. |
 {nist_row}
-| `data/melting_independent.csv`, `data/volume_direct.csv`, `data/isobutane_points.csv`, `data/fusion_independent.csv`, `data/melting_sources.csv` | Individual measured values transcribed from the publications named in each row (bibliography keys of `paper/references.bib`). | Facts from the cited publications. |
+| `data/melting_independent.csv`, `data/volume_direct.csv`, `data/volume_evidence.csv`, `data/isobutane_points.csv`, `data/fusion_independent.csv`, `data/melting_sources.csv` | Individual measured values transcribed from the publications named in each row (bibliography keys of `paper/references.bib`). | Facts from the cited publications. |
 | `paper/crossref_cache.json`, `paper/references.bib` | Bibliographic records from the Crossref REST API. | Crossref metadata is made available without copyright restrictions. |
 | `LICENSE`, `paper/LICENSE-CC-BY-4.0.txt` | Legal code of the Creative Commons Attribution 4.0 International licence, from creativecommons.org. | Creative Commons |
 """

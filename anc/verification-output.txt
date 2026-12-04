@@ -1,29 +1,34 @@
 A. Independent recomputation (pure Python) against the committed results of the main analysis
    substance        slope pred  committed   rel.dev slope meas   rel.dev   status
-   Argon                4.4138     4.4138   1.6e-10     3.9901   3.3e-16   ok
-   CarbonDioxide        5.2039     5.2039   8.6e-11     4.6961   0.0e+00   ok
-   CarbonMonoxide       4.1816     4.1816   2.5e-09     4.4329   1.4e-14   ok
-   CycloHexane          1.9407     1.9407   7.1e-08     1.9359   0.0e+00   ok
-   Ethane               6.4886     6.4886   3.7e-08     6.2177   2.2e-16   ok
-   Ethanol              8.1639     8.1639   1.4e-09     7.3713   0.0e+00   ok
-   Ethylene             7.2708     7.2708   3.0e-09     7.1230   0.0e+00   ok
-   Fluorine                  -          -         -    10.1943   0.0e+00   no solution (adiabat could not be followed)
-   Hydrogen                  -          -         -     3.0450   0.0e+00   rejected (gamma or residual heat capacity not positive)
-   IsoButane            4.7820     4.7820   2.0e-08     2.3260   0.0e+00   ok
-   Isopentane           6.9783     6.9783   1.1e-09     8.2347   0.0e+00   ok
-   Krypton              3.2380     3.2380   8.4e-11     3.3249   1.7e-14   ok
-   Methane              3.9620     3.9620   2.2e-09     3.8997   0.0e+00   ok
-   Methanol             6.9940     6.9940   2.4e-08     5.9962   0.0e+00   ok
-   Neon                 6.8564     6.8564   6.6e-10     6.3780   0.0e+00   ok
-   Nitrogen             4.4685     4.4685   6.1e-10     4.5492   0.0e+00   ok
-   Oxygen               8.1947     8.1947   2.2e-07     8.7099   3.4e-15   ok
-   Propylene            9.2434     9.2434   3.4e-09    10.2882   4.4e-16   ok
-   Water                     -          -         -    11.3357   0.0e+00   rejected (gamma or residual heat capacity not positive)
-   n-Butane             4.9484     4.9484   5.7e-09     5.9791   0.0e+00   ok
-   n-Pentane            5.2089     5.2089   3.4e-11     7.5957   0.0e+00   ok
-   n-Propane            9.4008     9.4008   8.3e-09    10.7771   0.0e+00   ok
+   Argon                4.4138     4.4138   1.6e-10     3.9850   2.2e-16   ok
+   CarbonDioxide        5.2039     5.2039   8.6e-11     4.6764   0.0e+00   ok
+   CarbonMonoxide       4.1816     4.1816   2.5e-09     4.4231   0.0e+00   ok
+   CycloHexane          1.9407     1.9407   7.1e-08     1.9344   0.0e+00   ok
+   Ethane               6.4886     6.4886   3.7e-08     6.2072   1.1e-16   ok
+   Ethanol              8.1639     8.1639   1.4e-09     7.3472   0.0e+00   ok
+   Ethylene             7.2708     7.2708   3.0e-09     7.1081   0.0e+00   ok
+   Fluorine                  -          -         -    10.1702   0.0e+00   no solution (adiabat could not be followed)
+   Hydrogen                  -          -         -     3.0403   0.0e+00   rejected (gamma or residual heat capacity not positive)
+   IsoButane            4.7820     4.7820   2.0e-08     2.3023   0.0e+00   ok
+   Isopentane           6.9783     6.9783   1.1e-09     8.2255   0.0e+00   ok
+   Krypton              3.2380     3.2380   8.4e-11     3.3208   0.0e+00   ok
+   Methane              3.9620     3.9620   2.2e-09     3.8942   0.0e+00   ok
+   Methanol             6.9940     6.9940   2.4e-08     5.6765   0.0e+00   ok
+   Neon                 6.8564     6.8564   6.6e-10     6.3008   0.0e+00   ok
+   Nitrogen             4.4685     4.4685   6.1e-10     4.5421   0.0e+00   ok
+   Oxygen               8.1947     8.1947   2.2e-07     8.6966   0.0e+00   ok
+   Propylene            9.2434     9.2434   3.4e-09    10.2508   0.0e+00   ok
+   Water                     -          -         -   -13.4656   0.0e+00   rejected (gamma or residual heat capacity not positive)
+   n-Butane             4.9484     4.9484   5.7e-09     5.9647   2.2e-16   ok
+   n-Pentane            5.2089     5.2089   3.4e-11     7.5858   0.0e+00   ok
+   n-Propane            9.4008     9.4008   8.3e-09    10.7710   0.0e+00   ok
    Benzene              3.0201     3.0201   2.5e-10          -         -   ok
    Toluene              5.4368     5.4368   4.5e-09          -         -   ok
+
+   regression checks of the measured initial slope
+   water: segment 0 of 4 (ice Ih), differentiated below T_t: -13.466 MPa/K; Clausius-Clapeyron with 6010 J/mol and ice Ih at 916.72 kg/m3: -13.474 MPa/K; the forward difference of Versions 1-2 gave +11.336 MPa/K (the ice VI segment)
+   methanol: 5.6765 MPa/K (= p0 a1/T0); the forward difference of Versions 1-2 gave 5.9962 MPa/K (+5.6 %)
+   bulk moduli at the selected root: 19 crystals of Eq. (11) recomputed, largest relative deviation 1.5e-05
 
    melting curves: error of the predicted rise of the melting temperature at the top of the measured range
    substance          P (MPa)  closure (%)    committed  adiabat (%)    committed
@@ -45,6 +50,8 @@ A. Independent recomputation (pure Python) against the committed results of the 
    Propylene            622.0       40.225       40.225       48.257       48.255
    n-Pentane            778.9       41.051       41.051       79.447       79.441
    n-Propane            999.2       -8.232       -8.232       20.813       20.808
+   common pressures (100 and 500 MPa): 25 predicted melting temperatures recomputed, largest relative deviation 3.9e-05
+   independent volumes (Table 10): 35 closure values recomputed, largest relative deviation 2.2e-07; 5 pressures on the predicted melting line, largest relative deviation 2.1e-08; 1 state(s) without a zero-pressure crystal confirmed; 39 crystal-volume results of Section 4.2 recomputed from them
 
    out-of-sample points (benzene, toluene): predicted melting temperature at the measured pressure
    Benzene  measured    69.3 MPa at 298.15 K: predicted T  300.70 K (committed  300.70 K)
@@ -52,18 +59,21 @@ A. Independent recomputation (pure Python) against the committed results of the 
    Toluene  measured   843.3 MPa at 298.15 K: predicted T  308.36 K (committed  308.36 K)
 
 B. Summary statistics and tables recomputed from results/triple_point.csv
-   3586 values of results/statistics.json recomputed and compared (bootstrap: 10000 resamples, seed 20261202)
+   7528 values of results/statistics.json recomputed and compared (bootstrap: 10000 resamples, seed 20261202)
    results/tables.md regenerated: identical
 
 C. Numbers injected into the manuscript
-   354 numbers re-derived from the recomputed statistics; 0 differ; 0 not found in paper/paper.md
+   542 numbers re-derived from the recomputed statistics; 0 differ; 0 not found in paper/paper.md
 
 Summary
    predicted slopes recomputed: 21, largest relative deviation 2.2e-07 (tolerance 1e-05)
-   measured slopes recomputed from the correlations: 22, largest relative deviation 1.7e-14
+   measured slopes recomputed from the correlations: 22, largest relative deviation 2.2e-16
    melting curves recomputed: 18, largest deviation of the rise error 0.0006 percentage points (adiabat rule 0.055)
    out-of-sample points recomputed: 3, largest relative deviation of the melting temperature 2.8e-07
-   headline: n = 18, geometric-mean ratio 0.971, r.m.s. log deviation 0.130, 14 within 15 %; median rise error 8.2 % (n = 17)
-   run time 5.8 s
+   bulk moduli of the crystal at the selected root: 19, largest relative deviation 1.5e-05
+   melting temperatures at 100 and 500 MPa: 25, largest relative deviation 3.9e-05
+   closure values of the independent volume evidence: 35 volumes (largest relative deviation 2.2e-07), 5 melting pressures (2.1e-08), 1 state(s) without a zero-pressure crystal, 39 results derived from them
+   headline: n = 19, geometric-mean ratio 1.016, r.m.s. log deviation 0.213, 14 within 15 %; median rise error 8.9 % (n = 18)
+   run time 7.6 s
 
-[OK] melting-on-the-liquids-line: independent pure-Python replay reproduces Table 1 (21 slopes), Table 2 (18 curves), the out-of-sample points (3), all 3586 summary statistics and every number in the manuscript.
+[OK] melting-on-the-liquids-line: independent pure-Python replay reproduces Table 1 (21 predicted and 22 measured slopes, ice Ih and methanol regression checks), Table 2 (18 curves), 19 crystal bulk moduli, 25 melting temperatures at common pressures, 35 closure values of Table 10 (and 1 state without a zero-pressure crystal) with 39 results derived from them, the out-of-sample points (3), all 7528 summary statistics and every number in the manuscript.

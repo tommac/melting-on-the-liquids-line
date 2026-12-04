@@ -160,8 +160,59 @@ class Fluid:
             return part["p_0"] * (1.0 + sum(ai * (T / part["T_0"] - 1.0) ** ti for ai, ti in zip(part["a"], part["t"])))
         raise ValueError(ml["form"])
 
+    @staticmethod
+    def _seg_p(form: str, part: dict, T: float) -> float:
+        T0, p0 = part["T_0"], part["p_0"]
+        if form == "Simon":
+            return p0 + part["a"] * ((T / T0) ** part["c"] - 1.0)
+        if form == "polynomial_in_Tr":
+            return p0 * (1.0 + sum(ai * ((T / T0) ** ti - 1.0) for ai, ti in zip(part["a"], part["t"])))
+        if form == "polynomial_in_Theta":
+            if T < T0:
+                raise ValueError("below T_0")
+            return p0 * (1.0 + sum(ai * (T / T0 - 1.0) ** ti for ai, ti in zip(part["a"], part["t"])))
+        raise ValueError(form)
+
+    @staticmethod
+    def _seg_dpdT(form: str, part: dict, T: float) -> float:
+        T0, p0 = part["T_0"], part["p_0"]
+        if form == "Simon":
+            return part["a"] * part["c"] * (T / T0) ** (part["c"] - 1.0) / T0
+        if form == "polynomial_in_Tr":
+            return p0 / T0 * sum(ai * ti * (T / T0) ** (ti - 1.0) for ai, ti in zip(part["a"], part["t"]))
+        if form == "polynomial_in_Theta":
+            if T < T0 or min(part["t"]) < 1:
+                raise ValueError("derivative undefined")
+            th = T / T0 - 1.0
+            return p0 / T0 * sum(ai * ti * (th ** (ti - 1.0) if ti != 1 else 1.0) for ai, ti in zip(part["a"], part["t"]))
+        raise ValueError(form)
+
+    def coexisting_part(self) -> tuple:
+        """(index, side) of the segment of the melting correlation that passes through the triple point: Tt inside its
+        temperature range, pressure at Tt closest to pt.  side = +1 if the segment lies above Tt, -1 if below."""
+        ml, best = self.melting, None
+        for i, prt in enumerate(ml["parts"]):
+            lo, hi = sorted((prt["T_min"], prt["T_max"]))
+            if not (lo - 1e-6 * self.Tt <= self.Tt <= hi + 1e-6 * self.Tt):
+                continue
+            try:
+                gap = abs(self._seg_p(ml["form"], prt, self.Tt) - self.pt)
+            except ValueError:
+                continue
+            if best is None or gap < best[0]:
+                best = (gap, i, 1 if self.Tt - lo <= hi - self.Tt else -1)
+        if best is None:
+            raise ArithmeticError("no segment of the melting correlation contains the triple point")
+        return best[1], best[2]
+
     def melt_slope(self) -> float:
-        """Initial slope of the measured melting line, same finite difference as the main analysis."""
+        """Initial slope of the measured melting line (Version 3): analytic derivative at Tt of the segment that passes
+        through the triple point, which is the one-sided derivative on the side where that segment is defined."""
+        i, side = self.coexisting_part()
+        return self._seg_dpdT(self.melting["form"], self.melting["parts"][i], self.Tt)
+
+    def melt_slope_forward(self) -> float:
+        """The forward difference of Versions 1 and 2 over [1.001 Tt, 1.003 Tt], kept for the comparison table."""
         d = self.Tt * 1e-3
         return (self.p_melt(self.Tt + 3 * d) - self.p_melt(self.Tt + d)) / (2 * d)
 

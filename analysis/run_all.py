@@ -4,6 +4,9 @@ Inputs   data/fusion_inputs.csv      audited calorimetric inputs and substance s
 Outputs  results/triple_point.csv    one row per selected substance: inputs, baselines, closure, sensitivities
          results/melting_curves.json predicted and measured melting curves
          results/eos_alternatives.json  closure re-solved with a second published equation of state (3 fluids)
+         results/closure_roots.json  every root of Eq. (7) with residual, bulk moduli and EOS limits (Version 3)
+         results/curve_diagnostics.json  the followed branch along each predicted curve and where it ends (Version 3)
+         results/common_pressures.json  measured, predicted and adiabat melting temperatures at common pressures (Version 3)
          results/run_info.json
 
 Nothing is fitted anywhere.  Run from the repository root:
@@ -24,7 +27,8 @@ from CoolProp.CoolProp import get_fluid_param_string
 from scipy.optimize import brentq
 
 from hsi import (Liquid, build_adiabat, close_triple_point, Crystal, melting_curve, melting_segments,
-                 adiabat_identity_error, close_triple_point_perturbed, isochoric_curvature, closure_roots)
+                 adiabat_identity_error, close_triple_point_perturbed, isochoric_curvature, closure_roots,
+                 melt_slope_report, adiabat_extent, closure_root_table, melting_curve_track, melting_branch_end, crystal_KT)
 
 warnings.filterwarnings("ignore")
 RGAS = 8.314462618
@@ -101,9 +105,10 @@ NANKEYS = ("x_pred", "slope_pred", "rho_s_pred", "T_ref", "p_ref", "gamma_ref", 
            "n_roots", "root2_ratio", "adiabat_end_ratio", "cv_over_cvres_ref", "Hfus_alt", "slope_pred_alt",
            "curve_Tcap", "curve_Pcap_exp", "curve_Pratio_cap", "curve_Terr_mean", "curve_Terr_max",
            "curve_shift_err_cap", "adiabat_Terr_mean", "adiabat_shift_err_cap", "curve_fsens", "curve_shift_err_half",
-           "adiabat_shift_err_half")
+           "adiabat_shift_err_half", "betaV_ref", "rhoR_ref", "curve_Phalf_exp", "curve_fsens_rise_half", "curve_fsens_rise_double")
+P_COMMON = (10e6, 20e6, 50e6, 100e6, 200e6, 500e6, 1000e6)     # Pa; Version 3, errors at common pressures
 
-rows, curves = [], {}
+rows, curves, roots_all, diag_all, common = [], {}, {}, {}, {}
 for name, r_in in inp.items():
     try:
         liq = Liquid(name)
@@ -130,15 +135,26 @@ for name, r_in in inp.items():
                flexible=int(name in FLEXIBLE), hbond=int(name in HBOND), melt_form=m["melt_form"],
                applicable=int(l0["gam"] > 0 and l0["cv"] > 0 and name not in QUANTUM))
     # ---- experiment -----------------------------------------------------------------------------
-    slope_exp = liq.melt_slope_exp() if liq.has_melt else float("nan")
+    # Version 3: the analytic derivative at Tt of the segment that passes through the triple point (hsi.melt_slope_report);
+    # the forward difference of Versions 1 and 2 is kept in the *_forward columns for the comparison table.
+    mr = melt_slope_report(liq) if liq.has_melt else {}
+    slope_exp = mr.get("slope", float("nan"))
+    slope_fwd = mr.get("slope_forward", float("nan"))
     row["slope_exp"] = slope_exp
     row["x_exp"] = dS / slope_exp * liq.rho0 if np.isfinite(slope_exp) else float("nan")
     row["Gamma_exp"] = l0["KT"] / (Tt * (slope_exp - l0["betaV"])) if np.isfinite(slope_exp) else float("nan")
     # Consistency screen of the MEASURED slope (independent of the closure): along the melting line
-    # d ln(rho_l)/dT = (dP/dT - beta_V)/K_T, so a slope below the liquid's thermal pressure coefficient beta_V
-    # would make the freezing liquid less dense as pressure rises.
+    # d ln(rho_l)/dP = (1 - beta_V/(dP/dT))/K_T, so beta_V/(dP/dT) >= 1 would make the freezing liquid less dense as
+    # the pressure rises.  Written this way the screen does not depend on the sign of the slope (Version 3; Versions 1
+    # and 2 used dP/dT > beta_V, which a negative slope such as that of ice Ih fails).
     row["slope_exp_over_betaV"] = slope_exp / l0["betaV"] if np.isfinite(slope_exp) else float("nan")
-    row["screen_ok"] = int(slope_exp > l0["betaV"]) if np.isfinite(slope_exp) else ""
+    row["screen_ok"] = int(l0["betaV"] / slope_exp < 1) if np.isfinite(slope_exp) else ""
+    row.update(slope_exp_forward=slope_fwd,
+               x_exp_forward=dS / slope_fwd * liq.rho0 if np.isfinite(slope_fwd) else float("nan"),
+               screen_ok_forward=int(slope_fwd > l0["betaV"]) if np.isfinite(slope_fwd) else "",
+               melt_segment=mr.get("segment", ""), melt_side=mr.get("side", ""),
+               melt_p_at_Tt=mr.get("p_seg_at_Tt", float("nan")), melt_T_star=mr.get("T_star", float("nan")),
+               slope_exp_T_star=mr.get("slope_at_T_star", float("nan")))
     # ---- baselines ------------------------------------------------------------------------------
     row["slope_L0"] = l0["betaV"] + l0["KT"] / (l0["gam"] * Tt)          # liquid-only adiabat rule
     dVt = (dS - RGAS * math.log(2)) / l0["betaV"]
@@ -158,6 +174,8 @@ for name, r_in in inp.items():
                    identity_err=adiabat_identity_error(ad))
         qref = liq.props(tc.rho_s, tc.T_ad)                # reference state of Eq. (6')
         row["cv_over_cvres_ref"] = liq.AS.cvmolar() / qref["cv"]
+        # gamma = (beta_V - rho R)/(rho cv_res): Version 3 propagates the subtraction (summary_stats.py)
+        row.update(betaV_ref=qref["betaV"], rhoR_ref=tc.rho_s * R)
         roots = closure_roots(liq, ad, Hf)
         row.update(n_roots=len(roots), root2_ratio=roots[1] if len(roots) > 1 else float("nan"),
                    adiabat_end_ratio=float(ad.rho[-1] / ad.rho[0]))
@@ -189,6 +207,23 @@ for name, r_in in inp.items():
         row["x_pred_iso"] = iso_variant(liq, Hf)
     except Exception:
         pass
+    # ---- Version 3: every root of Eq. (7), and where the adiabat table ends and why ----------------------------
+    if row["applicable"] and liq.has_melt:
+        try:
+            ext = adiabat_extent(liq, rho_max_ratio=1.8, n=220)
+        except Exception as ex:
+            ext = dict(end_ratio=float("nan"), reason="error: " + str(ex)[:80])
+        rec = dict(adiabat_end_ratio=ext["end_ratio"], adiabat_end_reason=ext["reason"], eos_pmax=liq.pmax,
+                   eos_Tmax=liq.AS.Tmax(), roots=[])
+        if tc is not None:
+            rec["roots"] = closure_root_table(liq, ad, Hf, row["f"])
+        elif ad is not None and len(ad.rho) > 3:
+            from hsi import closure_function
+            F = closure_function(liq, ad, Hf)
+            grid = np.linspace(liq.rho0 * 1.001, ad.rho[-1] * 0.999, 400)
+            vals = [F(r) / (R * Tt) for r in grid]
+            rec.update(F_over_RT_min=float(min(vals)), F_over_RT_max=float(max(vals)), F_over_RT_end=float(vals[-1]))
+        roots_all[name] = rec
     # ---- melting curve --------------------------------------------------------------------------
     if tc is not None and liq.has_melt and not row["quantum"]:
         pcap = min(liq.pmax, 1.0e9)
@@ -240,6 +275,7 @@ for name, r_in in inp.items():
                 # the same error half-way up the range (in temperature)
                 Th = Tt + 0.5 * (Tcap - Tt)
                 peh = liq.p_melt_exp(Th)
+                row["curve_Phalf_exp"] = peh
                 if Pp[0] < peh < Pp[-1]:
                     row["curve_shift_err_half"] = float((np.interp(peh, Pp, Tp) - Tt) / (Th - Tt) - 1)
                 if ad.p[0] < peh < ad.p[-1]:
@@ -255,6 +291,40 @@ for name, r_in in inp.items():
                         row["curve_fsens"] = float((max(sens) - min(sens)) / np.interp(pe_cap, Pp, Tp))
                 except Exception:
                     pass
+                # Version 3: the same sensitivity in units of the predicted rise, each direction separately, with curves
+                # long enough to reach the cap pressure for every fluid
+                fs_v3 = {}
+                try:
+                    Tq = float(np.interp(pe_cap, Pp, Tp))
+                    for lab, ff in (("half", 0.5 * row["f"]), ("double", 2.0 * row["f"])):
+                        crf = Crystal(liq, ad, tc, ff)
+                        mc3 = melting_curve(liq, crf, tc, Tt + 2.5 * (Tcap - Tt), n=150)
+                        reached = len(mc3) > 5 and mc3[0, 1] < pe_cap < mc3[-1, 1]
+                        if reached:
+                            row["curve_fsens_rise_" + lab] = float((np.interp(pe_cap, mc3[:, 1], mc3[:, 0]) - Tq) / (Tq - Tt))
+                        fs_v3[lab] = dict(f=ff, KT_crystal_Tt=crystal_KT(crf, tc.rho_s, Tt), reached_cap=int(reached))
+                        if not reached:                   # where and why the branch of this crystal ends
+                            fs_v3[lab]["end"] = melting_branch_end(liq, crf, tc, Tt + 2.5 * (Tcap - Tt))
+                except Exception:
+                    pass
+                # ---- Version 3: the followed branch along the curve, where it ends, and common pressures -------
+                try:
+                    diag_all[name] = dict(track=melting_curve_track(liq, cr, mc, n_points=8),
+                                          end=melting_branch_end(liq, cr, tc, Tt + 3.0 * (Tcap - Tt)),
+                                          p_cap=pe_cap, T_cap=Tcap, KT_crystal_Tt=crystal_KT(cr, tc.rho_s, Tt), fsens=fs_v3)
+                except Exception as ex:
+                    diag_all[name] = dict(error=str(ex)[:200])
+                cp = []
+                for P in P_COMMON:
+                    if not (liq.pt < P <= pe_cap and Pp[0] < P < Pp[-1]):
+                        continue
+                    try:
+                        Te = brentq(lambda T: liq.p_melt_exp(T) - P, Tt, Tcap, xtol=1e-9)
+                    except Exception:
+                        continue
+                    cp.append(dict(P=P, T_exp=Te, T_pred=float(np.interp(P, Pp, Tp)),
+                                   T_adiabat=float(np.interp(P, ad.p, ad.T)) if ad.p[0] < P < ad.p[-1] else float("nan")))
+                common[name] = dict(Tt=Tt, pt=liq.pt, slope_pred=tc.slope, slope_L0=row["slope_L0"], points=cp)
                 curves[name] = dict(Tt=Tt, Tcap=Tcap, T=Tp.tolist(), P=Pp.tolist(), rho_l=mc[:, 2].tolist(),
                                     rho_s=mc[:, 3].tolist(), dS_R=mc[:, 4].tolist(), x=mc[:, 5].tolist(),
                                     ad_T=ad.T.tolist(), ad_P=ad.p.tolist(),
@@ -270,6 +340,24 @@ with open("results/triple_point.csv", "w", newline="") as fh:
     w.writeheader()
     w.writerows(rows)
 json.dump(curves, open("results/melting_curves.json", "w"))
+
+
+def _clean(o):
+    """JSON-safe copy: numpy scalars to float, non-finite numbers to None."""
+    if isinstance(o, dict):
+        return {k: _clean(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_clean(v) for v in o]
+    if isinstance(o, (np.floating, float)):
+        return float(o) if math.isfinite(float(o)) else None
+    if isinstance(o, np.integer):
+        return int(o)
+    return o
+
+
+json.dump(_clean(roots_all), open("results/closure_roots.json", "w"), indent=1)
+json.dump(_clean(diag_all), open("results/curve_diagnostics.json", "w"), indent=1)
+json.dump(_clean(common), open("results/common_pressures.json", "w"), indent=1)
 
 # ---- the same closure with a second, independently published equation of state ---------------------------
 # CoolProp ships two equations of state for three fluids of the test set.  Re-solving Eq. (7) with the second one

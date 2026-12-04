@@ -1,4 +1,10 @@
-"""Markdown tables for the paper (version 2), generated from results/ and data/.
+"""Markdown tables for the paper (Version 3), generated from results/ and data/.
+
+Tables 1-6 as in Version 2 (Table 1 now also gives the disposition of every eligible substance, Table 2 the two
+curves with the closure's initial slope and the effect of the crystal's degrees of freedom); Tables 7-13 are new in
+Version 3: measured slopes of Versions 1-2 and 3 side by side (7, 8), roots of Eq. (7) and the predicted coexistence
+branches (9), independent volume evidence (10), errors at common pressures (11), and the sensitivity of the
+uncertainty budget (12, 13).
 
 Pure standard library, so that anc/verify.py can re-create the tables in a sandbox without numpy.
 Citations are written as pandoc keys ([@key]) and resolved by paper/build.py.
@@ -84,20 +90,33 @@ out = []
 # ---- Table 1: triple-point test ---------------------------------------------------------------------------
 test = [r for r in rows if fin(f(r["slope_exp"]))]
 test.sort(key=lambda r: ORDER.index(r["name"]))
+DSP = S.get("disposition", {}).get("per_substance", {})
+
+
+def cohorts(name):
+    d_ = DSP.get(name, {})
+    if d_.get("slope_primary") and d_.get("curve_primary"):
+        return "S, C"
+    return "S §" if d_.get("slope_primary") else "—"
+
+
 out.append("**Table 1.** Triple-point test, all " + str(len(test)) + " selected substances that have a melting-pressure correlation. "
            "$\\Delta S_{\\mathrm{fus}}/R$ from calorimetry; $\\gamma$: density-scaling exponent of the liquid at the triple point; "
            "$\\Delta V/V_l$: volume change on melting relative to the liquid volume ('measured' = Clausius–Clapeyron with the measured initial slope, "
            "not a direct density measurement). Slopes $dP/dT$ in MPa/K. *Closure* = Eq. (7); *adiabat* = liquid-only adiabat rule, Corollary 1; "
            "*$R\\ln2$* = Eq. (12). *Class*: provenance of the measured slope (Section 3.3). $p_{\\mathrm{ref}}/p_{\\max}$: pressure of the "
-           "reference liquid state relative to the upper pressure limit of the equation of state (values above 1 mean extrapolation).\n")
-out.append("| Substance | $T_t$ (K) | $\\Delta S_{\\mathrm{fus}}/R$ | $\\gamma$ | $\\Delta V/V_l$ measured (%) | $\\Delta V/V_l$ closure (%) | slope measured | slope closure | closure / measured | adiabat / measured | $R\\ln2$ / measured | class | $p_{\\mathrm{ref}}/p_{\\max}$ |")
-out.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+           "reference liquid state relative to the upper pressure limit of the equation of state (values above 1 mean extrapolation). "
+           "'Slope measured' is the derivative at $T_t$ of the segment of the melting correlation that coexists with the liquid at the triple point "
+           "(Version 3; Table 7 compares it with the values of Versions 1–2). *Cohorts*: S, primary slope cohort (" + str(S["disposition"]["n_slope"]) +
+           " substances); C, primary melting-curve cohort (" + str(S["disposition"]["n_curve"]) + "); a dash, excluded for the reason given in the first column.\n")
+out.append("| Substance | $T_t$ (K) | $\\Delta S_{\\mathrm{fus}}/R$ | $\\gamma$ | $\\Delta V/V_l$ measured (%) | $\\Delta V/V_l$ closure (%) | slope measured | slope closure | closure / measured | adiabat / measured | $R\\ln2$ / measured | class | $p_{\\mathrm{ref}}/p_{\\max}$ | cohorts |")
+out.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
 for r in test:
     se, sp = f(r["slope_exp"]), f(r["slope_pred"])
     ext = num(f(r["p_ref"]) / f(r["eos_pmax"]), 2) if fin(f(r["p_ref"])) else "—"
     note = ""
     if r["name"] == "Hydrogen":
-        note = " (rejected: $\\gamma<0$)"
+        note = " (rejected: quantum fluid, $\\gamma<0$)"
     if r["name"] == "Water":
         note = " (rejected: $\\gamma<0$)"
     if r["name"] == "Fluorine":
@@ -107,25 +126,54 @@ for r in test:
     if r["Hfus_source"] != "CRC Handbook":
         note += " ‡"
     out.append(f"| {d(r['name'])}{note} | {f(r['Tt']):.2f} | {f(r['dS_R']):.2f} | {f(r['gamma_l']):.2f} | {pct(f(r['x_exp']))} | {pct(f(r['x_pred']))} | "
-               f"{se/1e6:.2f} | {num(sp/1e6)} | {num(sp/se)} | {num(f(r['slope_L0'])/se)} | {num(f(r['slope_tallon'])/se)} | {(CLS.get(r['name']) or '—')} | {ext} |")
+               f"{se/1e6:.2f} | {num(sp/1e6)} | {num(sp/se)} | {num(f(r['slope_L0'])/se)} | {num(f(r['slope_tallon'])/se)} | {(CLS.get(r['name']) or '—')} | {ext} | {cohorts(r['name'])} |")
 out.append("")
-out.append("† The published correlation fails the consistency screen of Section 3.3 (its slope is below the liquid's thermal pressure coefficient). "
+out.append("† The published correlation fails the consistency screen of Section 3.3 ($\\beta_V/(dP/dT)\\ge1$: the freezing liquid would become less dense as "
+           "the pressure rises); it stays in the primary cohorts, and every statistic is also given without it. "
+           "§ " + d("n-Butane") + ": " + DSP.get("n-Butane", {}).get("excluded_curve", "") + "; the melting curve is not compared. "
            "‡ Enthalpy of fusion of the crystal phase that coexists with the liquid (phase rule, Section 3.2); with the CRC value as tabulated the ratio is "
            + ", ".join(f"{num(f(r['slope_pred_crc'])/f(r['slope_exp']))} ({d(r['name']).lower()})" for r in test if r["Hfus_source"] != "CRC Handbook" and fin(f(r["slope_pred_crc"]))) + ".")
 
 # ---- Table 2: melting curves ---------------------------------------------------------------------------------
 cur = [r for r in rows if fin(f(r["curve_shift_err_cap"]))]
 cur.sort(key=lambda r: ORDER.index(r["name"]))
+CPS = S["curves"]["all"].get("per_substance", {})
+
+
+def fs_cell(name):
+    c_ = CPS.get(name, {})
+    h_, d2 = c_.get("fsens_rise_half", float("nan")), c_.get("fsens_rise_double", float("nan"))
+    fmt = lambda v: f"{v:+.1f}" if math.isfinite(v) else "lost ¶"
+    return fmt(h_) + " / " + fmt(d2)
+
+
 out.append("\n**Table 2.** Melting curves predicted without any melting-curve input, compared with the measured correlations up to the stated cap "
            "(lowest of: 1 GPa, the pressure limit of the equation of state, the end of the first segment of the melting correlation). "
            "*Rise error*: relative error of the predicted melting-point rise $T_m(P_{\\mathrm{cap}})-T_t$. "
-           "*Mean $|\\Delta T|/T$*: mean absolute relative deviation of the predicted melting temperature over the range. " + str(len(cur)) + " substances.\n")
-out.append("| Substance | $f$ | $T_{\\mathrm{cap}}/T_t$ | $P_{\\mathrm{cap}}$ (MPa) | rise error, closure (%) | rise error, adiabat rule (%) | mean $\\lvert\\Delta T\\rvert/T$, closure (%) | class | measured curve |")
-out.append("|---|---|---|---|---|---|---|---|---|")
+           "*Same initial slope*: two curves that start with the closure's slope, Eq. (7), but take no curvature from Eq. (11): a straight line, "
+           "and the liquid's adiabat with its rise scaled to that slope (Section 4.3). *$f$ halved / doubled*: change of the predicted melting temperature "
+           "at $P_{\\mathrm{cap}}$ when the crystal's degrees of freedom are halved or doubled, in per cent of the predicted rise. *Mean $|\\Delta T|/T$*: "
+           "mean absolute relative deviation of the predicted melting temperature over the range. " + str(len(cur)) + " substances, the primary curve cohort.\n")
+out.append("| Substance | $f$ | $T_{\\mathrm{cap}}/T_t$ | $P_{\\mathrm{cap}}$ (MPa) | rise error, closure (%) | rise error, adiabat rule (%) | same initial slope, straight line (%) | "
+           "same initial slope, adiabat shape (%) | $f$ halved / doubled (% of rise) | mean $\\lvert\\Delta T\\rvert/T$, closure (%) | class | measured curve |")
+out.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
 for r in cur:
     note = " †" if r["screen_ok"] == "0" else ""
+    c_ = CPS.get(r["name"], {})
     out.append(f"| {d(r['name'])}{note} | {int(f(r['f']))} | {f(r['curve_Tcap'])/f(r['Tt']):.2f} | {f(r['curve_Pcap_exp'])/1e6:.0f} | {pct(f(r['curve_shift_err_cap']), True)} | "
-               f"{pct(f(r['adiabat_shift_err_cap']), True)} | {f(r['curve_Terr_mean'])*100:.2f} | {CLS.get(r['name']) or '—'} | {cite(r['melt_ref'])} |")
+               f"{pct(f(r['adiabat_shift_err_cap']), True)} | {pct(c_.get('tangent_cap', float('nan')) / 100, True)} | {pct(c_.get('scaled_cap', float('nan')) / 100, True)} | "
+               f"{fs_cell(r['name'])} | {f(r['curve_Terr_mean'])*100:.2f} | {CLS.get(r['name']) or '—'} | {cite(r['melt_ref'])} |")
+_lost = S.get("branches", {}).get("f_changed_lost", {})
+_ca = S["curves"]["all"]
+out.append("")
+out.append(f"Rise errors are counted from $T_t$ for both curves; counted from the temperature at which the measured correlation itself passes through $p_t$ "
+           f"(Table 7), they change by {_ca['offset_effect_max_pp']:.1f} percentage points for {_ca['offset_effect_max_name']} and by less than "
+           f"{max(_ca['offset_effect_others_max_pp'], 0.05):.1f} for every other substance."
+           + ((" ¶ With $f$ doubled the predicted coexistence branch of " + ", ".join(v["name"] for v in list(_lost.values())[:-1]) + " and "
+               + list(_lost.values())[-1]["name"] + " ends between "
+               f"{min(v['end_above_Tt_K'] for v in _lost.values()):.1f} and {max(v['end_above_Tt_K'] for v in _lost.values()):.1f} K above the triple point "
+               "(the crystal's bulk modulus falls to zero or the branch merges with a second root; Table 9), so no change at $P_{\\mathrm{cap}}$ can be given.")
+              if _lost else ""))
 
 # ---- Table 3: predictions ------------------------------------------------------------------------------------
 P = S["predictions"]
@@ -208,6 +256,292 @@ for r in solved:
     a, b = f(r["slope_pred"]) / f(r["slope_exp"]), f(r["slope_pred_quad"]) / f(r["slope_exp"])
     verdict = "—" if not fin(b) else ("closer" if abs(math.log(b)) < abs(math.log(a)) - 0.005 else ("further" if abs(math.log(b)) > abs(math.log(a)) + 0.005 else "same"))
     out.append(f"| {d(r['name'])} | {num(a)} | {num(b)} | {verdict} |")
+
+# =====================================================================================================================
+# Version 3
+# =====================================================================================================================
+BM = S["benchmark"]
+BPS = BM["per_substance"]
+
+
+def sg(v, k=1):
+    return "—" if not (isinstance(v, (int, float)) and math.isfinite(v)) else f"{v:+.{k}f}"
+
+
+def n2(v, k=2):
+    return "—" if not (isinstance(v, (int, float)) and math.isfinite(v)) else f"{v:.{k}f}"
+
+
+# ---- Table 7: measured slopes of Versions 1-2 and Version 3 -----------------------------------------------------------
+out.append("\n**Table 7.** Measured initial slopes of the melting line for all " + str(len(BPS)) + " eligible substances: Versions 1–2 (forward difference "
+           "of the first segment that contains the temperature, between $1.001\\,T_t$ and $1.003\\,T_t$) and Version 3 (analytic derivative at $T_t$ "
+           "of the segment whose pressure at $T_t$ is closest to $p_t$, i.e. of the crystal that coexists with the liquid, taken on the side of $T_t$ on "
+           "which that segment is defined). $\\Delta V/V_l$ is the volume change on melting that each slope implies through Eq. (1) with the calorimetric "
+           "enthalpy of fusion. *Closure / measured*: ratio of the closure's slope, which is the same in all versions, to each measured slope. "
+           "*Offset*: temperature at which the selected segment itself passes through $p_t$, minus $T_t$. Slopes in MPa/K.\n")
+out.append("| Substance | segments | segment used | offset (K) | slope, Versions 1–2 | slope, Version 3 | change (%) | $\\Delta V/V_l$, Versions 1–2 (%) | "
+           "$\\Delta V/V_l$, Version 3 (%) | closure / measured, Versions 1–2 | closure / measured, Version 3 |")
+out.append("|---|---|---|---|---|---|---|---|---|---|---|")
+for name in [n for n in ORDER if n in BPS]:
+    b_ = BPS[name]
+    used = f"{int(b_['segment']) + 1}, {'below' if b_['side'] < 0 else 'above'} $T_t$" + (" (ice Ih)" if name == "Water" else "")
+    off = b_["T_star_minus_Tt"]
+    out.append(f"| {d(name)} | {int(b_['n_segments'])} | {used} | {('%.3f' % off) if abs(off) >= 5e-4 else '0.000'} | {b_['slope_old']:.3f} | {b_['slope_new']:.3f} | "
+               f"{sg(b_['change_pct'])} | {n2(b_['x_old_pct'], 1)} | {n2(b_['x_new_pct'], 1)} | {n2(b_.get('ratio_old', float('nan')))} | {n2(b_.get('ratio_new', float('nan')))} |")
+_hy = BPS.get("Hydrogen", {})
+out.append("")
+out.append("Water: the forward difference of Versions 1–2 differentiated the ice VI segment, which starts at the triple point; the ice Ih segment gives a "
+           "negative slope that agrees with the Clausius–Clapeyron value from the enthalpy of fusion and the density of ice Ih within 0.1 % (regression check "
+           "of `anc/verify.py`). Methanol: the correlation is a polynomial in $T/T_0-1$ whose slope at $T_0$ is $p_0a_1/T_0$; the forward difference "
+           "included the curvature of the higher terms. "
+           + (f"Hydrogen: the correlation does not pass through the triple point of the equation of state (it gives {_hy['p_corr_at_Tt_MPa']:.1f} MPa at $T_t$); "
+              "the slope is listed for completeness, and hydrogen is outside the domain of the theory." if _hy else ""))
+
+# ---- Table 8: summary statistics, Versions 1-2 and Version 3 -------------------------------------------------------------
+COH = {"all": "primary cohort", "screened": "without isobutane", "class_A": "class A", "class_B": "class B"}
+MOD = {"closure": "closure, Eq. (7)", "adiabat_rule": "adiabat rule", "Rln2_rule": "$R\\ln2$ rule, Eq. (12)"}
+out.append("\n**Table 8.** Summary statistics of the slope test with the measured slopes of Versions 1–2 and of Version 3, for the primary cohort and "
+           "the sensitivity subsets. *Geometric mean*: of predicted / measured; *r.m.s.*: root mean square of its logarithm; *median*: median absolute "
+           "deviation in per cent; *±15 %*: number within ±15 %. $n$ of the two baselines is larger by one because they need no root of Eq. (7) and so "
+           "include fluorine. Below the table: the standard uncertainty assigned to the measured slopes and the method-of-moments estimate of the "
+           "scatter attributable to the closure (Section 4.6), with both sets of slopes.\n")
+out.append("| cohort | prediction | $n$ | geometric mean, V1–2 | geometric mean, V3 | r.m.s., V1–2 | r.m.s., V3 | median (%), V1–2 | median (%), V3 | ±15 %, V1–2 | ±15 %, V3 |")
+out.append("|---|---|---|---|---|---|---|---|---|---|---|")
+for ck, cl in COH.items():
+    if ck not in BM["stats"]:
+        continue
+    for mk, ml in MOD.items():
+        o_, n_ = BM["stats"][ck]["old"].get(mk), BM["stats"][ck]["new"].get(mk)
+        if not o_ or not n_:
+            continue
+        out.append(f"| {cl} | {ml} | {n_['n']} | {o_['gm']:.3f} | {n_['gm']:.3f} | {o_['rms_log']:.3f} | {n_['rms_log']:.3f} | "
+                   f"{o_['median_abs_pct']:.1f} | {n_['median_abs_pct']:.1f} | {o_['within15']} | {n_['within15']} |")
+out.append("")
+out.append(f"Standard uncertainty of the measured slopes, class A: {BM['u_meas_A_pct']['old']:.1f} % (V1–2), {BM['u_meas_A_pct']['new']:.1f} % (V3); class B: "
+           f"{BM['u_meas_B_pct']['old']:.1f} %, {BM['u_meas_B_pct']['new']:.1f} %. Scatter attributable to the closure, all substances: "
+           f"{BM['model_scatter_all_pct']['old']:.1f} %, {BM['model_scatter_all_pct']['new']:.1f} %; class A: {BM['model_scatter_class_A_pct']['old']:.1f} %, "
+           f"{BM['model_scatter_class_A_pct']['new']:.1f} %. Slopes that changed by more than 1 %: "
+           + ", ".join(f"{d(n).lower()} ({BPS[n]['change_pct']:+.1f} %)" for n in BM["changed_more_than_1pct"]) +
+           f", and water (sign); every other slope changed by less than {BM['max_abs_change_other_pct']:.1f} %.")
+
+# ---- Table 9: roots of Eq. (7) and the predicted coexistence branches -----------------------------------------------------
+RT_ = S["roots"]
+BR = S.get("branches", {}).get("per_substance", {})
+ROOTS = RT_.get("per_substance", {})
+ADEND = RT_.get("adiabat_end", {})
+out.append("\n**Table 9.** Roots of Eq. (7) and the coexistence branches of Eq. (11). *Roots*: every solution of Eq. (7) on the tabulated adiabat "
+           "(densities up to $1.8\\rho_l$ or the end given in the next column), as $\\rho_s/\\rho_l$ with the isothermal bulk modulus "
+           "$K_T^s=(\\partial p/\\partial\\ln\\rho)_T$ of the crystal of Eq. (11) at $T_t$ in parentheses; the first is the selected root. *Residual*: "
+           "largest $|F|/RT_t$ at the roots, where $F$ is the difference of the two sides of Eq. (7). $K_T^l$: liquid at the triple point. "
+           "$p_{\\mathrm{ref}}/p_{\\max}$, $T_{\\mathrm{ref}}/T_{\\max}$: reference state of the selected root relative to the limits of the equation of state. "
+           "*Along the branch*: smallest ratio $K_T^s/K_T^l$ of the coexisting phases over the compared range of Table 2, and where the branch was "
+           "followed to (to three times the compared temperature rise) and why it ends there.\n")
+out.append("| Substance | roots: $\\rho_s/\\rho_l$ ($K_T^s$, GPa) | residual | $K_T^l$ (GPa) | $p_{\\mathrm{ref}}/p_{\\max}$ | $T_{\\mathrm{ref}}/T_{\\max}$ | "
+           "adiabat followed to $\\rho/\\rho_l$ | along the branch: min $K_T^s/K_T^l$ | branch followed to: $P$ (MPa), $T/T_t$ |")
+out.append("|---|---|---|---|---|---|---|---|---|")
+for name in [n for n in ORDER if n in ROOTS or n in ADEND]:
+    rr = ROOTS.get(name, [])
+    ae = ADEND.get(name, {})
+    aecell = f"{ae.get('ratio', float('nan')):.3f}" + ("" if ae.get("reason") == "requested end of the table" else f" ({ae.get('reason', '')})")
+    if not rr:
+        out.append(f"| {d(name)} | no root | — | — | — | — | {aecell} | — | — |")
+        continue
+    sel = [q for q in rr if q["selected"]] + [q for q in rr if not q["selected"]]
+    rts = "; ".join(f"{q['rho_ratio']:.3f} ({q['KT_crystal_GPa']:.2f})" for q in sel)
+    resid = max(abs(q["residual"]) for q in rr)
+    b_ = BR.get(name)
+    if b_:
+        endtxt = {"continues": "continues", "end of the tabulated adiabat": "end of tabulated adiabat (numerical)"}.get(b_["end_reason"], b_["end_reason"])
+        brc = f"{b_['KT_ratio_min_in_range']:.2f}"
+        bend = f"{b_['end_p_MPa']:.0f}, {b_['end_T_over_Tt']:.2f}, {endtxt}"
+    else:
+        brc, bend = "—", "not compared"
+    q0 = sel[0]
+    rtxt = "<1e-15" if resid < 1e-15 else f"{resid:.0e}"           # an exact zero is below the arithmetic's resolution
+    out.append(f"| {d(name)} | {rts} | {rtxt} | {q0['KT_liquid_GPa']:.2f} | {q0['p_ref_over_pmax']:.2f} | {q0['T_ref_over_Tmax']:.2f} | {aecell} | {brc} | {bend} |")
+
+# ---- Table 10: independent volume evidence ---------------------------------------------------------------------------------
+VE = S.get("volume_evidence", {})
+if VE:
+    VR, PP, IB = VE["rows"], VE["propane"], VE["isobutane"]
+
+    def vcells(ids, k=2, kr=None):
+        rr = [VR[i] for i in ids]
+        kr = k if kr is None else kr
+        rep = ", ".join(f"{x['value']:.{kr}f}" + (f" ± {x['u']:.{kr}f}" if math.isfinite(f(x["u"])) else "") for x in rr)
+        clo = ", ".join("none" if x["closure"] is None else f"{x['closure']:.{k}f}" for x in rr)
+        dev = ", ".join("—" if x["closure"] is None else sg(x["closure_dev_pct"]) for x in rr)
+        return rep, clo, dev
+
+    def vrow(ids, sub, qty, meth, k=2, kr=None, eq1=None):
+        rep, clo, dev = vcells(ids, k, kr)
+        x0 = VR[ids[0]]
+        if eq1 is None:
+            eq1 = f"{x0['from_correlation']:.{k}f}" if (x0["quantity"] == "dV" or x0["state"] == "triple") else "—"
+        out.append(f"| {sub} | {qty} | {rep} | {meth} | {clo} | {dev} | {eq1} |")
+
+    co2 = VR["CO2-C60"]
+    Hco2 = f(next(r for r in rows if r["name"] == "CarbonDioxide")["Hfus"])
+    CX = VE.get("crystal", {})
+    out.append("\n**Table 10.** Independent evidence on the volume change on melting, $\\Delta v$, and on the molar volume of the crystal, $v_s$, "
+               "in cm³/mol. *Reported*: the published value, or the molar volume converted from it. *From a melting slope?*: whether the value was "
+               "itself obtained from the slope of a melting curve by Eq. (1). *Closure*: the same quantity for the closure, from Eq. (7) at the triple "
+               "point or, for a crystal volume elsewhere, for the crystal of Eq. (11) at the state of the measurement (at zero pressure, or on the "
+               "closure's own predicted melting line at the stated temperature); *none*: the crystal has no zero-pressure state at that temperature. "
+               "*Eq. (1)*: the volume change, or the crystal volume at the triple point, that the measured slope of Table 1 implies with the enthalpy "
+               "of fusion of Table 5. Values marked † were compiled for the second paper of this project [@Maciejewski2026b] from the publications "
+               "cited and are used as given there; where a cell or a fit is quoted, it reproduces the value used within its stated uncertainty. "
+               "Isobutane: no measurement was found; the last two columns give what the two explanations of its residual predict.\n")
+    out.append("| Substance | quantity, state | reported | method [source]; from a melting slope? | closure | closure vs reported (%) | Eq. (1), measured slope |")
+    out.append("|---|---|---|---|---|---|---|")
+    if "Ar-S73" in VR:
+        vrow(["Ar-S73"], "Argon", "$v_s$ at $p=0$, 83.0 K", "X-ray lattice parameter, $a$ = 5.46612 Å [@Schwalbe1973] †; no")
+        vrow(["Ar-A72-77", "Ar-A72-60", "Ar-A72-40"], "Argon", "$v_s$ at $p=0$, 77, 60 and 40 K",
+             "zero-pressure volumes of measured isotherms (piston displacement), normalised to X-ray data [@Anderson1972] †; no", 2, 3)
+        vrow(["Kr-A72-110", "Kr-A72-100", "Kr-A72-80"], "Krypton", "$v_s$ at $p=0$, 110, 100 and 80 K", "as above [@Anderson1972] †; no", 2, 3)
+    vrow(["Ne-CP"], "Neon", "$v_s$ at $T_t$", "handbook density 1.444 g/cm³, original measurement not traced; the initial slope of the correlation "
+         "was fixed from it and 335 J/mol by Eq. (1) (Table 4); the slope derives from it")
+    if "Ne-A72-19p9" in VR:
+        vrow(["Ne-A72-19p9", "Ne-A72-13p5"], "Neon", "$v_s$ at $p=0$, 19.9 and 13.5 K",
+             "zero-pressure volumes of measured isotherms (piston displacement) [@Anderson1972] †; no", 2, 3)
+    vrow(["N2-GM57"], "Nitrogen", "$\\Delta v$ at $T_t$", "dilatometry along the melting line to 79 kg/cm², extrapolated to $T_t$ "
+         "[@GrillyMills1957]; no", 3)
+    if "N2-MHB20" in VR:
+        vrow(["N2-MHB20"], "Nitrogen", "$v_s$ at $p=0$, 63.15 K", "neutron powder diffraction, 36–64 K; the authors' fit "
+             "$V_{\\rm cell}$ = 86.5 + 0.170 $T$ Å³, $Z=2$ [@MaynardCasely2020] †; no")
+        vrow(["N2-CDC75"], "Nitrogen", "$v_s$ at $T_t$", "volume of the liquid less a volume change of 2.50 cm³/mol obtained from the "
+             "melting slope [@Cheng1975] †; **yes**")
+    vrow(["O2-R78"], "Oxygen", "$\\Delta v$ at $T_t$", "X-ray molar volume of the solid, 23.69 ± 0.05 cm³/mol, extrapolated to $T_t$, with the "
+         "density of the liquid [@Roder1978]; no")
+    if "O2-R78-Vs" in VR:
+        vrow(["O2-R78-Vs"], "Oxygen", "$v_s$ at $T_t$", "the same X-ray value [@Roder1978]; no")
+    if "CH4-MHB20" in VR:
+        vrow(["CH4-MHB20"], "Methane", "$v_s$ at $p=0$, 80 K", "neutron powder diffraction, 22–80 K; the authors' fit "
+             "$V_{\\rm cell}$ = 200.2 + 0.03 $T$ + 0.0015 $T^2$ Å³, $Z=4$ [@MaynardCasely2020] †; no")
+        vrow(["CH4-CDC75"], "Methane", "$v_s$ at $T_t$", "as for nitrogen, 2.66 cm³/mol [@Cheng1975] †; **yes**")
+    vrow(["CO2-C60"], "Carbon dioxide", "$\\Delta v$ at $T_t$", "listed with the densities of both phases, 1.178 and 1.501 g/cm³, and the "
+         "authors' own initial slope; how the solid density was obtained is not stated in the abstract, and the full text was not accessible "
+         "[@Clusius1960b]; not stated", 2,
+         eq1=f"{co2['from_correlation']:.2f} ({co2['from_correlation'] * 8800.0 / Hco2:.2f} with 8.80 kJ/mol [@Lemmon2026])")
+    if "CO2-M17-195" in VR:
+        vrow(["CO2-M17-195", "CO2-M17-150"], "Carbon dioxide", "$v_s$ at $p=0$, 195 and 150 K",
+             "the authors' fit $\\rho$ = 1.72391 − 2.53×10$^{-4}T$ − 2.87×10$^{-6}T^2$ g/cm³ to their X-ray densities (80–130 K) and literature "
+             "densities, 80–195 K [@Mangan2017] †; no")
+        vrow(["C2H4-VNV79"], "Ethylene", "$v_s$ at $p=0$, 85 K", "single-crystal X-ray diffraction, $Z=2$ [@vanNes1979] †; no")
+        vrow(["CH3OH-KDB08"], "Methanol", "$v_s$ at $p=0$, 160 K", "single-crystal X-ray diffraction, high-temperature ($\\beta$) phase "
+             "[@Kirchner2008] †; no")
+        vrow(["C2H5OH-J76"], "Ethanol", "$v_s$ at $p=0$, 87 K", "single-crystal X-ray diffraction [@Jonsson1976] †; no")
+        vrow(["C6H12-BC23", "C6H12-KFAR73"], "Cyclohexane", "$v_s$ at $p=0$, 255 and 195 K", "X-ray diffraction of the plastic phase I, "
+             "$a$ = 8.712(4) Å [@Bernes2023] and 8.61(2) Å [@Kahn1973] †; no")
+    for ids, sub, qty, meth in (
+            (["C3H8-K09-88"], "Propane", "$v_s$ on the melting line at 88 K; pressure not stated (see below)",
+             "sample of known mass in a cell of known volume; 88 K is its onset of melting at constant volume [@Konstantinov2009]; no"),
+            (["C3H8-K09-94", "C3H8-K09-102"], "Propane", "$v_s$ on the melting line at 94 and 102 K", "the two denser samples, as above; no"),
+            (["C3H8-K09-76"], "Propane", "$v_s$ at $p=0$, 76 K", "the 88 K sample where the pressure in the cell falls to zero on cooling "
+             "[@Konstantinov2009]; no"),
+            (["C3H8-K09-67", "C3H8-K09-59"], "Propane", "$v_s$ at $p=0$, 67 and 59 K", "the two denser samples, as above; no"),
+            (["C3H8-K09-tp"], "Propane", "$v_s$ at $T_t$", "the authors' estimate; method not stated [@Konstantinov2009]; no"),
+            (["C3H8-SL58"], "Propane", "$v_s$ at $p\\approx0$, 77 K", "gas condensed into a calibrated flask [@StewartLaRock1958], as quoted in "
+             "Ref. [@Konstantinov2009]; no"),
+            (["C3H8-H21"], "Propane", "$v_s$ at $p=0$, 65 K", "vapour-deposited film, 0.797 ± 0.005 g/cm³; quartz-crystal microbalance and "
+             "interferometry [@Hudson2021]; no"),
+            (["C3D8-F26"], "Propane-d$_8$", "$v_s$ at $p=0$, 80 K", "neutron powder diffraction on C$_3$D$_8$, cell volume 366.015 Å³, $Z=4$ "
+             "[@Fortes2026]; no (the closure is for C$_3$H$_8$)"),
+            (["C3H8-F26"], "Propane", "$v_s$ at $T_t$", "784.62 kg/m³ from Eq. (1) with a re-digitised initial slope, "
+             "$(dT/dP)_0=9.78\\times10^{-8}$ K/Pa, and 3500 J/mol [@Fortes2026]; **yes**")):
+        vrow(ids, sub, qty, meth, 2, 2 if ids[0] == "C3H8-H21" else 1, eq1=f"{PP['V_correlation_tp']:.2f}" if VR[ids[0]]["state"] == "triple" else "—")
+    out.append(f"| Isobutane | $v_s$ at $T_t$ | none found | — | {IB['V_closure']:.2f} ({IB['rho_closure']:.3f} g/cm³) | — | "
+               f"{IB['V_correlation']:.2f} ({IB['rho_correlation']:.3f} g/cm³) |")
+    out.append(f"| Isobutane | melting pressure at $T_t+2$ K and $T_t+5$ K, MPa | none found below 114 MPa [@Goodwin1979] | — | "
+               f"{IB['p_closure_plus2K_MPa']:.1f}, {IB['p_closure_plus5K_MPa']:.1f} | — | "
+               f"{IB['p_correlation_plus2K_MPa']:.1f}, {IB['p_correlation_plus5K_MPa']:.1f} (the correlation) |")
+    out.append("")
+    out.append(f"*Propane at 88 K.* The source states no pressure for any sample. At 88 K the melting correlation gives {PP['p_corr_88_MPa']:.1f} MPa, "
+               f"a straight line with the re-digitised initial slope of Ref. [@Fortes2026] {PP['p_fortes_88_MPa']:.1f} MPa, and the closure's own melting "
+               f"line {PP['p_pred_88_MPa']:.1f} MPa; between these pressures the volume of the closure's crystal changes by {PP['V_88_pressure_effect_pct']:.2f} % "
+               f"($K_T^s={PP['KT_closure_GPa']:.1f}$ GPa), so the comparison does not depend on which is used. *Extrapolation to the triple point.* "
+               f"A straight line through the three melting onsets gives {PP['K09_melt_linear_tp']:.1f} cm³/mol, one through the three zero-pressure "
+               f"states {PP['K09_zero_linear_tp']:.1f} cm³/mol (an expansivity of ${PP['alpha_K09_zero_1e4'] / 10:.1f}\\times10^{{-3}}$ K$^{{-1}}$, against "
+               f"${PP['alpha_closure_1e4'] / 10:.2f}\\times10^{{-3}}$ K$^{{-1}}$ for the closure's crystal), and the 88 K value carried along the closure crystal's own expansion and "
+               f"compression {PP['k09_88_from_closure_tp']:.1f} cm³/mol; the authors' {VR['C3H8-K09-tp']['value']:.1f} cm³/mol lies in this range. Carried "
+               f"to the triple point in the same way, the bulk values (cell and flask) give {PP['bulk_tp_min']:.1f}–{PP['bulk_tp_max']:.1f} cm³/mol and the "
+               f"film and diffraction values {PP['film_tp_min']:.1f}–{PP['film_tp_max']:.1f} cm³/mol, against {PP['V_closure_tp']:.2f} for the closure and "
+               f"{PP['V_correlation_tp']:.2f} from Eq. (1) with the measured slope.")
+    if CX:
+        A, C, N, K, ER, M6 = CX["argon"], CX["co2"], CX["neutron"], CX["krypton"], CX["expansion_ratio"], CX["methanol_f6"]
+        out.append("")
+        out.append(f"*Argon and carbon dioxide.* Carried to the triple point along the closure crystal's own expansion, argon's X-ray volume at "
+                   f"83.0 K becomes {A['V_xray_tp']:.2f} cm³/mol, against {A['V_closure_tp']:.2f} for the closure and {A['V_correlation_tp']:.2f} from "
+                   f"Eq. (1) with the measured slope; with this crystal volume Eq. (1) gives {A['slope_ratio_with_xray_volume']:.2f} times the measured "
+                   f"slope, against {A['slope_ratio_closure']:.2f} for the closure. Carbon dioxide's density at 195 K, the upper end of the authors' fit [@Mangan2017], carried in the same way, "
+                   f"gives {C['V_xray_tp']:.2f} cm³/mol and the authors' fit continued to the triple point {C['V_xray_fit_tp']:.2f}, against "
+                   f"{C['V_closure_tp']:.2f} for the closure, {C['V_correlation_tp']:.2f} from Eq. (1) and {C['V_clusius_tp']:.2f} from the volume "
+                   f"change of Ref. [@Clusius1960b]. With the measured slope, Eq. (1) turns the three measured values into enthalpies of fusion of "
+                   f"{C['H_xray']:.2f}, {C['H_xray_fit']:.2f} and {C['H_clusius']:.2f} kJ/mol; the calorimetric value used here is "
+                   f"{C['H_calorimetric']:.2f} kJ/mol. *Neutron diffraction.* The two volumes of Ref. [@MaynardCasely2020] lie "
+                   f"{N['N2_below_dilatometry_pct']:.1f} % below the dilatometric value for nitrogen [@GrillyMills1957] and "
+                   f"{N['CH4_below_CC_pct']:.1f} % below the Clausius–Clapeyron value for methane [@Cheng1975], both carried to the triple point. "
+                   f"*Expansion of the closure's crystal.* Between the two temperatures of one source, the closure's crystal volume changes "
+                   f"{ER['Argon']:.2f} times as much as the measured one for argon, {ER['Neon']:.1f} times for neon, {ER['Krypton']:.1f} times for "
+                   f"krypton, {ER['CarbonDioxide']:.1f} times for carbon dioxide and {ER['n-Propane']:.1f} times for propane, so values carried far "
+                   f"to the triple point are reliable for argon only. Krypton's crystal has no zero-pressure state below {K['T_lowest_p0']:.0f} K: "
+                   f"at 80 K its largest pressure is −{abs(K['p_max_80_MPa']):.0f} MPa, reached at {K['rho_at_p_max_over_rho_s']:.2f} times its "
+                   f"triple-point density. For methanol, the same crystal with six degrees of freedom instead of three gives {M6['V']:.2f} cm³/mol "
+                   f"at 160 K ({sg(M6['dev_pct'])} %).")
+
+# ---- Table 11: errors at common pressures --------------------------------------------------------------------------------
+CPR = S.get("common_pressures", {})
+PK = [k for k in sorted(CPR, key=lambda k: float(k)) if CPR[k].get("n", 0) >= 3]
+if PK:
+    out.append("\n**Table 11.** Error of the predicted rise of the melting temperature at common pressures, in per cent, for every substance of the "
+               "primary curve cohort whose compared range reaches that pressure. The predicted rise is $T_m(P)-T_t$; the measured rise is counted from "
+               "the temperature at which the correlation itself passes through $p_t$ (the offset, at most "
+               + f"{max(abs(v['T_star_minus_Tt']) for k, v in BPS.items() if k in CPS):.2f}" + " K, is in Table 7; at low pressure it would otherwise dominate the "
+               "error). The last rows give the median absolute error, with the number of substances, for the closure and for the three comparisons of Table 2.\n")
+    out.append("| Substance | " + " | ".join(f"{float(k):.0f} MPa" for k in PK) + " |")
+    out.append("|---|" + "---|" * len(PK))
+    for name in [n for n in ORDER if any(n in CPR[k]["per_substance"] for k in PK)]:
+        out.append(f"| {d(name)} | " + " | ".join(sg(CPR[k]["per_substance"].get(name, {}).get("closure", float("nan")), 0) for k in PK) + " |")
+    for key, lab in (("closure", "median, closure"), ("adiabat", "median, adiabat rule"), ("tangent", "median, straight line, same initial slope"),
+                     ("scaled", "median, adiabat shape, same initial slope")):
+        out.append(f"| {lab} | " + " | ".join(f"{CPR[k][key + '_median_abs_pct']:.1f} ({CPR[k][key + '_n']})" for k in PK) + " |")
+
+# ---- Table 12: correlations between the liquid inputs --------------------------------------------------------------------
+BC = S.get("budget_correlations", {})
+if BC.get("grid"):
+    ra = sorted({g["rho_betaV_cv"] for g in BC["grid"]})
+    rb = sorted({g["rho_gamma_W"] for g in BC["grid"]})
+    gd = {(g["rho_betaV_cv"], g["rho_gamma_W"]): g for g in BC["grid"]}
+    out.append("\n**Table 12.** Sensitivity of the uncertainty budget to correlations between the errors of the liquid inputs, which the equations of state "
+               "do not publish. Rows: correlation coefficient between the errors of $\\beta_V$ and $c_v$, which enter $\\gamma$ through the difference "
+               "$\\beta_V-\\rho R$; columns: correlation between the errors of $\\gamma_{\\mathrm{ad}}$ and $W_{\\mathrm{ad}}-W_l$. Each cell gives the median "
+               "propagated standard uncertainty of the predicted slope and, after the slash, the method-of-moments estimate of the scatter attributable "
+               "to the closure for the primary cohort, both in per cent; the assumed input uncertainties are those of Section 4.6.\n")
+    out.append("| $\\rho(\\beta_V,c_v)$ | " + " | ".join(f"$\\rho(\\gamma,W)={b:+.1f}$" for b in rb) + " |")
+    out.append("|---|" + "---|" * len(rb))
+    for a in ra:
+        out.append(f"| {a:+.1f} | " + " | ".join(f"{gd[(a, b)]['u_pred_median_pct']:.1f} / {gd[(a, b)]['s_model_all_pct']:.1f}" for b in rb) + " |")
+
+# ---- Table 13: leave one family or source out ----------------------------------------------------------------------------
+LO = S.get("leave_out", {})
+if LO:
+    allc = S["slope"]["all"]["closure"]
+    out.append("\n**Table 13.** Slope statistics of the closure with one family of fluids, or the substances whose measured slopes come from one source, "
+               "left out of the primary cohort. *Scatter*: method-of-moments estimate of the scatter attributable to the closure (Section 4.6).\n")
+    out.append("| left out | $n$ | geometric mean | r.m.s. log. deviation | median (%) | within ±15 % | scatter (%) |")
+    out.append("|---|---|---|---|---|---|---|")
+    out.append(f"| none (primary cohort) | {allc['n']} | {allc['gm']:.3f} | {allc['rms_log']:.3f} | {allc['median_abs_pct']:.1f} | {allc['within15']} | "
+               f"{S['budget']['model_scatter_all']['s_model_pct']:.1f} |")
+    for grp, lab in (("family", ""), ("source", "slopes from ")):
+        for k, v in LO.get(grp, {}).items():
+            nm = ("[@" + k + "]") if grp == "source" else k
+            out.append(f"| {lab}{nm} ({', '.join(d(x).lower() for x in v['left_out'])}) | {v['n']} | {v['gm']:.3f} | {v['rms_log']:.3f} | "
+                       f"{v['median_abs_pct']:.1f} | {v['within15']} | {v['s_model_pct']:.1f} |")
+    sr = LO.get("substance_range", {})
+    if sr:
+        out.append("")
+        out.append(f"Leaving out one substance at a time gives geometric means of {sr['gm'][0]:.3f}–{sr['gm'][1]:.3f} and r.m.s. logarithmic deviations of "
+                   f"{sr['rms_log'][0]:.3f} (without {d(sr['rms_log_min_without']).lower()}) to {sr['rms_log'][1]:.3f} (without {d(sr['rms_log_max_without']).lower()}).")
 
 TEXT = "\n".join(out) + "\n"
 if __name__ == "__main__":

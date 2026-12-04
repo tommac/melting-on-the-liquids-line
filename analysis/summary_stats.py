@@ -1,6 +1,7 @@
-"""Summary statistics, confidence intervals and the uncertainty budget (version 2).
+"""Summary statistics, confidence intervals and the uncertainty budget (version 3).
 
 Reads   results/triple_point.csv, results/eos_alternatives.json, results/blind_aromatics.json,
+        results/closure_roots.json, results/curve_diagnostics.json, results/common_pressures.json,
         archive/v1/results/triple_point.csv (only to restate what version 1 reported)
 Writes  results/statistics.json     every number quoted in the text of the paper
 
@@ -25,6 +26,8 @@ U_CV = 0.015                # isochoric heat capacity of the liquid (equations o
 U_BETA = 0.01               # thermal pressure coefficient of the liquid
 U_W = 0.015                 # virial along the adiabat (density known to 0.03-0.2 %, amplified by K_T/P)
 OUTSIDE = 2.0               # factor applied to the three liquid uncertainties when the reference state lies above p_max
+RHO_BC = 0.0                # assumed correlation of the errors of beta_V and c_v (Version 3; varied in S["budget_correlations"])
+RHO_GW = 0.0                # assumed correlation of the errors of gamma_ad and W_ad (Version 3; varied likewise)
 U_MEAS = {"U": 0.06}        # measured initial slope: classes A and B are set below from the scatter of independent determinations
 
 
@@ -111,6 +114,14 @@ def describe(logs, plan=None):
     return out
 
 
+def point_stats(logs):
+    """describe() without the bootstrap, for the many subsets of the sensitivity analyses (Version 3)."""
+    if not logs:
+        return dict(n=0)
+    return dict(n=len(logs), gm=gm(logs), rms_log=rms(logs), median_abs_pct=100 * median([abs(math.exp(x) - 1) for x in logs]),
+                within15=sum(1 for x in logs if abs(math.exp(x) - 1) <= BAND))
+
+
 def wilcoxon_exact(d):
     """Two-sided exact Wilcoxon signed-rank p-value for paired differences d (zeros dropped, mid-ranks for ties)."""
     d = [x for x in d if x != 0]
@@ -147,7 +158,7 @@ by = {r["name"]: r for r in rows}
 # Provenance class of the measured slope: curated in data/melting_sources.csv from the original publications
 # (A: constrained by measurements at or near the triple point; B: two-parameter fit to high-pressure data,
 # extrapolated to the triple point).  Class C is assigned here, mechanically, to any correlation whose slope fails
-# the consistency screen dP/dT > beta_V.
+# the consistency screen beta_V/(dP/dT) < 1 (Version 3; equivalent to dP/dT > beta_V for positive slopes).
 try:
     MSRC = {r["name"]: r for r in csv.DictReader(open("data/melting_sources.csv"))}
 except FileNotFoundError:
@@ -277,6 +288,25 @@ S["exponents"] = dict(n=len(sel), Gamma_below_gamma=sum(1 for r in sel if r["Gam
                                 for r in sel if r["name"] in ("Argon", "Methane", "CarbonDioxide")})
 
 # ---- melting curves --------------------------------------------------------------------------------------
+def rise_errors(r):
+    """Errors in the rise T_m(P) - T_t at the top of the compared range (cap) and half-way up it (half), for the
+    closure (Eq. 11), the adiabat rule, and two curves that share the closure's initial slope but have no curvature of
+    their own (Version 3):  tangent         T = T_t + (P - p_t)/(dP/dT)_Eq.7
+                            scaled adiabat  T = T_t + (T_ad(P) - T_t) * slope_L0/(dP/dT)_Eq.7
+    and the change of the predicted temperature at the cap when f is halved or doubled, in units of the rise."""
+    span = r["curve_Tcap"] - r["Tt"]
+    k = r["slope_L0"] / r["slope_pred"]
+    out = dict(closure_cap=r["curve_shift_err_cap"], adiabat_cap=r["adiabat_shift_err_cap"],
+               tangent_cap=(r["curve_Pcap_exp"] - r["pt"]) / r["slope_pred"] / span - 1,
+               scaled_cap=(1 + r["adiabat_shift_err_cap"]) * k - 1,
+               closure_half=r["curve_shift_err_half"], adiabat_half=r["adiabat_shift_err_half"],
+               tangent_half=(r["curve_Phalf_exp"] - r["pt"]) / r["slope_pred"] / (0.5 * span) - 1,
+               scaled_half=(1 + r["adiabat_shift_err_half"]) * k - 1)
+    out["fsens_rise"] = abs(r["curve_fsens_rise_double"] - r["curve_fsens_rise_half"]) if ok(r["curve_fsens_rise_double"], r["curve_fsens_rise_half"]) else float("nan")
+    out["fsens_rise_half"], out["fsens_rise_double"] = r["curve_fsens_rise_half"], r["curve_fsens_rise_double"]
+    return out
+
+
 cur = [r for r in solved if ok(r["curve_shift_err_cap"])]
 S["curves"] = {}
 for sname, cond in SETS.items():
@@ -295,7 +325,32 @@ for sname, cond in SETS.items():
              Terr_mean_max_pct=100 * max(r["curve_Terr_mean"] for r in sel),
              fsens_median_pct=100 * median([r["curve_fsens"] for r in sel if ok(r["curve_fsens"])]),
              fsens_max_pct=100 * max([r["curve_fsens"] for r in sel if ok(r["curve_fsens"])] or [float("nan")]),
-             Tcap_over_Tt_max=max(r["curve_Tcap"] / r["Tt"] for r in sel))
+             Tcap_over_Tt_max=max(r["curve_Tcap"] / r["Tt"] for r in sel),
+             Pcap_min_MPa=min(r["curve_Pcap_exp"] for r in sel) / 1e6, Pcap_max_MPa=max(r["curve_Pcap_exp"] for r in sel) / 1e6,
+             Pcap_median_MPa=median([r["curve_Pcap_exp"] for r in sel]) / 1e6,
+             Pcap_min_name=min(sel, key=lambda r: r["curve_Pcap_exp"])["name"], Pcap_max_name=max(sel, key=lambda r: r["curve_Pcap_exp"])["name"])
+    rc = {r["name"]: rise_errors(r) for r in sel}
+    for key in ("tangent_cap", "scaled_cap", "closure_half", "adiabat_half", "tangent_half", "scaled_half"):
+        v = [abs(x[key]) for x in rc.values() if ok(x[key])]
+        d[key + "_median_abs_pct"] = 100 * median(v) if v else float("nan")
+        d[key + "_n"] = len(v)
+    fr = {n_: x["fsens_rise"] for n_, x in rc.items() if ok(x["fsens_rise"])}
+    if fr:
+        d.update(fsens_rise_n=len(fr), fsens_rise_median_pct=100 * median(list(fr.values())), fsens_rise_max_pct=100 * max(fr.values()),
+                 fsens_rise_max_name=max(fr, key=fr.get))
+    for side in ("half", "double"):                    # each change of f separately, |change| in units of the predicted rise
+        fv = {n_: abs(x["fsens_rise_" + side]) for n_, x in rc.items() if ok(x["fsens_rise_" + side])}
+        if fv:
+            d.update({f"fsens_{side}_n": len(fv), f"fsens_{side}_median_pct": 100 * median(list(fv.values())),
+                      f"fsens_{side}_max_pct": 100 * max(fv.values()), f"fsens_{side}_max_name": max(fv, key=fv.get)})
+    for comp in ("tangent", "scaled"):
+        both = [x for x in rc.values() if ok(x["closure_cap"], x[comp + "_cap"])]
+        if len(both) >= 5:
+            p_, nn_ = wilcoxon_exact([abs(x[comp + "_cap"]) - abs(x["closure_cap"]) for x in both])
+            d["closure_better_than_" + comp] = sum(1 for x in both if abs(x["closure_cap"]) < abs(x[comp + "_cap"]))
+            d["wilcoxon_p_" + comp], d["wilcoxon_n_" + comp] = p_, nn_
+    if sname == "all":
+        d["per_substance"] = {n_: {k_: 100 * v_ for k_, v_ in x.items()} for n_, x in rc.items()}
     if len(sel) >= 5:
         plan = boot_indices(len(sel))
         d["closure_median_abs_pct_ci"] = ci([100 * median([ec[i] for i in idx]) for idx in plan])
@@ -307,19 +362,28 @@ for sname, cond in SETS.items():
     S["curves"][sname] = d
 
 # ---- uncertainty budget -----------------------------------------------------------------------------------
+def u_pred_of(r, rho_bc=RHO_BC, rho_gw=RHO_GW):
+    """Propagated relative uncertainty of the predicted slope (Version 3).
+
+    gamma = (beta_V - rho R)/(rho cv_res) involves two subtractions of exactly known terms: the relative error of
+    beta_V is amplified by A = beta_V/(beta_V - rho R), that of cv by B = cv/cv_res, both at the reference state, and
+    the two may be correlated (rho_bc).  The errors of gamma_ad and W_ad may be correlated too (rho_gw)."""
+    k_out = 1.0 if r["p_ref"] <= r["eos_pmax"] else OUTSIDE
+    A = r["betaV_ref"] / (r["betaV_ref"] - r["rhoR_ref"])
+    B = r["cv_over_cvres_ref"]
+    ug = k_out * math.sqrt(max((A * U_BETA) ** 2 + (B * U_CV) ** 2 - 2 * rho_bc * A * B * U_BETA * U_CV, 0.0))
+    uw = k_out * U_W
+    a, g, w = abs(r["S_H"]) * U_H, r["S_gamma"] * ug, r["S_W"] * uw
+    return math.sqrt(max(a * a + g * g + w * w + 2 * rho_gw * g * w, 0.0)), dict(dH=a, gamma=abs(g), W=abs(w)), ug, A, B
+
+
 bud = {}
 for r in solved:
     inside = r["p_ref"] <= r["eos_pmax"]
-    k_out = 1.0 if inside else OUTSIDE
-    # gamma = (beta_V - rho R)/(rho cv_res): the residual heat capacity is the difference between the liquid's
-    # heat capacity and the ideal-gas one, so its relative uncertainty is that of cv times cv/cv_res.
-    ug = k_out * math.hypot(U_BETA, U_CV * r["cv_over_cvres_ref"])
-    uw = k_out * U_W
-    parts = dict(dH=abs(r["S_H"]) * U_H, gamma=abs(r["S_gamma"]) * ug, W=abs(r["S_W"]) * uw)
-    u_pred = math.sqrt(sum(v * v for v in parts.values()))
+    u_pred, parts, ug, A_sub, B_sub = u_pred_of(r)
     u_meas = U_MEAS.get(r.get("melt_class"), float("nan"))
     bud[r["name"]] = dict(S_H=r["S_H"], S_gamma=r["S_gamma"], S_W=r["S_W"], eos_inside=bool(inside), u_gamma_input=ug,
-                          cv_over_cvres=r["cv_over_cvres_ref"], u_dH=parts["dH"], u_gamma=parts["gamma"],
+                          cv_over_cvres=B_sub, betaV_over_betaV_minus_rhoR=A_sub, u_dH=parts["dH"], u_gamma=parts["gamma"],
                           u_W=parts["W"], u_pred=u_pred, u_meas=u_meas, log_ratio=math.log(r["slope_pred"] / r["slope_exp"]),
                           melt_class=r.get("melt_class", ""))
 for b_ in bud.values():
@@ -331,6 +395,7 @@ S["budget"] = dict(per_substance=bud,
                    u_gamma_input_median_pct=100 * median([b["u_gamma_input"] for b in bud.values()]),
                    u_gamma_input_range_pct=[100 * min(b["u_gamma_input"] for b in bud.values()), 100 * max(b["u_gamma_input"] for b in bud.values())],
                    cv_ratio_range=[min(b["cv_over_cvres"] for b in bud.values()), max(b["cv_over_cvres"] for b in bud.values())],
+                   betaV_ratio_range=[min(b["betaV_over_betaV_minus_rhoR"] for b in bud.values()), max(b["betaV_over_betaV_minus_rhoR"] for b in bud.values())],
                    cv_ratio_min_name=min(bud, key=lambda n: bud[n]["cv_over_cvres"]), cv_ratio_max_name=max(bud, key=lambda n: bud[n]["cv_over_cvres"]),
                    u_pred_median_pct=100 * median([b["u_pred"] for b in bud.values()]),
                    u_pred_range_pct=[100 * min(b["u_pred"] for b in bud.values()), 100 * max(b["u_pred"] for b in bud.values())])
@@ -426,6 +491,10 @@ if os.path.exists(p1):
 NAMES = {"CarbonMonoxide": "carbon monoxide", "CycloHexane": "cyclohexane", "CarbonDioxide": "carbon dioxide", "n-Propane": "propane",
          "IsoButane": "isobutane", "n-Dodecane": "n-dodecane"}
 low = lambda n: NAMES.get(n, n.lower())
+S["volume"]["density_worst_name"] = low(S["volume"]["density_worst"])
+for _d in S["curves"].values():                        # names that the text quotes, in running-text form
+    for _k in [k for k in _d if k.endswith(("_max_name", "_min_name"))]:
+        _d[_k] = low(_d[_k])
 scr = [r for r in solved if r.get("screen_ok") == 1.0]
 S["meta"]["assumed_uncertainties"].update(dH_pct=100 * U_H, cv_pct=100 * U_CV, betaV_pct=100 * U_BETA, W_pct=100 * U_W,
                                           measured_pct={k: 100 * v for k, v in U_MEAS.items()})
@@ -545,6 +614,49 @@ if os.path.exists("data/volume_direct.csv"):
         v_["Hfus_implied_kJ"] = v_["Hfus_implied"] / 1e3
         v_["xray_below_cc_pct"] = 100 * (1 - v_["direct"] / v_["from_correlation"])
     S["volume_direct"] = dv
+# Version 3: independent volume evidence in one table (Table 10), evaluated by analysis/volume_evidence.py
+if os.path.exists("results/volume_evidence.json"):
+    ve = json.load(open("results/volume_evidence.json"))
+    vrows = {x["id"]: x for x in ve["rows"]}
+    pp, ib = dict(ve["propane"]), dict(ve["isobutane"])
+    k88 = vrows["C3H8-K09-88"]
+    pp.update(bulk_min_pct=min(pp["bulk_minus_closure_pct"]), bulk_max_pct=max(pp["bulk_minus_closure_pct"]),
+              film_min_pct=min(pp["film_diffraction_minus_closure_pct"]), film_max_pct=max(pp["film_diffraction_minus_closure_pct"]),
+              film_max_abs_pct=max(abs(x) for x in pp["film_diffraction_minus_closure_pct"]),
+              bulk_tp_min=min(pp["bulk_at_tp"]), bulk_tp_max=max(pp["bulk_at_tp"]),
+              film_tp_min=min(pp["film_diffraction_at_tp"]), film_tp_max=max(pp["film_diffraction_at_tp"]),
+              p_corr_88_MPa=pp["p_corr_88"] / 1e6, p_pred_88_MPa=pp["p_pred_88"] / 1e6, p_fortes_88_MPa=pp["p_fortes_88"] / 1e6,
+              V_88_pressure_effect_pct=100 * abs(k88["closure_at_p_correlation"] / k88["closure"] - 1),
+              KT_closure_GPa=pp["KT_closure"] / 1e9, alpha_closure_1e4=pp["alpha_closure"] * 1e4, alpha_K09_zero_1e4=pp["alpha_K09_zero"] * 1e4,
+              k09_88_from_closure_tp=k88["at_triple_point_via_closure"])
+    k09 = [v["closure_dev_pct"] for k, v in vrows.items() if k.startswith("C3H8-K09") and v["state"] != "triple"]   # measured states only
+    pp.update(k09_smaller_min_pct=-max(k09), k09_smaller_max_pct=-min(k09))
+    ib.update(p_closure_plus2K_MPa=ib["p_closure_plus2K"] / 1e6, p_correlation_plus2K_MPa=ib["p_correlation_plus2K"] / 1e6,
+              p_closure_plus5K_MPa=ib["p_closure_plus5K"] / 1e6, p_correlation_plus5K_MPa=ib["p_correlation_plus5K"] / 1e6)
+    S["volume_evidence"] = dict(rows=vrows, propane=pp, isobutane=ib, n_rows=len(vrows),
+                                n2_co2_max_abs_pct=max(abs(vrows[k]["closure_dev_pct"]) for k in ("N2-GM57", "CO2-C60")),
+                                co2_from_correlation_nist=vrows["CO2-C60"]["from_correlation"] * 8800.0 / by["CarbonDioxide"]["Hfus"],
+                                from_slope=[k for k, v in vrows.items() if v["from_melting_slope"] == "yes"])
+    if "crystal" in ve:          # crystal volumes measured without a melting curve, with those compiled for the second paper
+        cx = json.loads(json.dumps(ve["crystal"]))
+        a_, c_, n_ = cx["argon"], cx["co2"], cx["neutron"]
+        a_["closure_excess_pct"] = 100 * (a_["V_closure_tp"] / a_["V_xray_tp"] - 1)
+        c_.update(closure_excess_min_pct=100 * (c_["V_closure_tp"] / c_["V_xray_fit_tp"] - 1),
+                  closure_excess_max_pct=100 * (c_["V_closure_tp"] / c_["V_xray_tp"] - 1),
+                  xray_vs_correlation_max_abs_pct=max(abs(c_["xray_minus_correlation_pct"]), abs(c_["xray_fit_minus_correlation_pct"])),
+                  clusius_vs_closure_abs_pct=abs(100 * (c_["V_clusius_tp"] / c_["V_closure_tp"] - 1)))
+        n_.update(N2_below_dilatometry_pct=-n_["N2_vs_dilatometry_pct"], CH4_below_CC_pct=-n_["CH4_vs_CC_pct"],
+                  CH4_own_below_CC_pct=100 * (1 - cx["own_expansion"]["Methane"]["V_tp"] / vrows["CH4-CDC75"]["value"]))
+        ok_ = cx["own_expansion"]["Krypton"]
+        ok_["both_within_pct"] = max(abs(ok_["closure_vs_pct"]), abs(ok_["correlation_vs_pct"]))
+        a_["xray_vs_correlation_abs_pct"] = abs(a_["xray_minus_correlation_pct"])
+        cx["min_abs_pct"], cx["max_abs_pct"] = abs(cx["min_pct"]), abs(cx["max_pct"])
+        COMPILED = ("Anderson1972", "Schwalbe1973", "MaynardCasely2020", "Cheng1975", "Mangan2017", "vanNes1979", "Kirchner2008",
+                    "Jonsson1976", "Bernes2023", "Kahn1973")
+        cx["n_compiled"] = sum(v["source"] in COMPILED for v in vrows.values())
+        cx["n_independent_rows"] = sum(v["quantity"] == "Vs" and v["from_melting_slope"] == "no" for v in vrows.values())
+        cx["kr80"] = dict(value=vrows["Kr-A72-80"]["value"])
+        S["volume_evidence"]["crystal"] = cx
 if os.path.exists("results/isobutane_points.json"):
     ip = json.load(open("results/isobutane_points.json"))
     S["isobutane_points"] = dict(points=[dict(T=p_["T"], P_MPa=p_["P"] / 1e6, T_pred=p_["T_pred"], rise_err_pct=100 * p_["rise_err"],
@@ -566,11 +678,254 @@ if os.path.exists("data/fusion_independent.csv"):
         ratio_alt={b["name"]: b["slope_pred_alt"] / b["slope_exp"] for b in alts if ok(b["slope_exp"])},
         transition_gap_K=gaps, n_no_webbook_test=sum(1 for r in test if r["name"] in {a["name"] for a in ind}))
 
+# ==== Version 3 ====================================================================================================
+# ---- what correcting the measured slopes changed: old (forward difference of Versions 1-2) and corrected, side by side
+def slope_stats(key, screen_key, cond):
+    out = {}
+    for mname in ("closure", "adiabat_rule", "Rln2_rule"):
+        fun = METHODS[mname]
+        base = appl if mname in ("adiabat_rule", "Rln2_rule") else solved
+        sel_ = [r for r in base if cond(r, screen_key) and ok(fun(r), r[key]) and fun(r) > 0 and r[key] > 0]
+        out[mname] = point_stats([math.log(fun(r) / r[key]) for r in sel_])
+        if sel_ and mname == "closure":
+            w_ = max(sel_, key=lambda r: abs(math.log(fun(r) / r[key])))
+            out[mname]["worst"] = [w_["name"], fun(w_) / w_[key]]
+    return out
+
+
+COHORT = {"all": lambda r, sk: True, "screened": lambda r, sk: r.get(sk) == 1.0,
+          "class_A": lambda r, sk: r.get("melt_class") == "A", "class_B": lambda r, sk: r.get("melt_class_provenance") == "B"}
+MEAS_DEV_OLD = {"A": [], "B": []}
+for r in rows:
+    if INDEP.get(r["name"]) and ok(r["slope_exp_forward"]) and r["melt_class_provenance"] in MEAS_DEV_OLD:
+        MEAS_DEV_OLD[r["melt_class_provenance"]] += [math.log(v["slope"] / r["slope_exp_forward"]) for v in INDEP[r["name"]]]
+U_MEAS_OLD = {"U": U_MEAS["U"], "A": max(0.02, rms_(MEAS_DEV_OLD["A"])), "B": rms_(MEAS_DEV_OLD["B"])}
+U_MEAS_OLD["C"] = U_MEAS_OLD["B"]
+bench = {}
+for r in test:
+    so, sn = r["slope_exp_forward"], r["slope_exp"]
+    dS = r["dS_R"] * 8.314462618
+    b_ = dict(slope_old=so / 1e6, slope_new=sn / 1e6, change_pct=100 * (sn / so - 1), dV_old=dS / so * 1e6, dV_new=dS / sn * 1e6,
+              x_old_pct=100 * r["x_exp_forward"], x_new_pct=100 * r["x_exp"], screen_old=int(r["screen_ok_forward"]), screen_new=int(r["screen_ok"]),
+              segment=int(r["melt_segment"]), n_segments=int(r["melt_parts"]), side=int(r["melt_side"]), applicable=int(r["applicable"]),
+              p_corr_at_Tt_MPa=r["melt_p_at_Tt"] / 1e6, T_star_minus_Tt=r["melt_T_star"] - r["Tt"],
+              slope_T_star=r["slope_exp_T_star"] / 1e6, T_star_change_pct=100 * (r["slope_exp_T_star"] / sn - 1))
+    if ok(r["slope_pred"]):
+        b_.update(ratio_old=r["slope_pred"] / so, ratio_new=r["slope_pred"] / sn)
+    bench[r["name"]] = b_
+items_old = [dict(b, log_ratio=math.log(by[n]["slope_pred"] / by[n]["slope_exp_forward"]), u_meas=U_MEAS_OLD.get(b["melt_class"], float("nan")))
+             for n, b in bud.items()]
+S["benchmark"] = dict(
+    per_substance=bench,
+    stats={k: dict(old=slope_stats("slope_exp_forward", "screen_ok_forward", c), new=slope_stats("slope_exp", "screen_ok", c)) for k, c in COHORT.items()},
+    u_meas_A_pct=dict(old=100 * U_MEAS_OLD["A"], new=100 * U_MEAS["A"]), u_meas_B_pct=dict(old=100 * U_MEAS_OLD["B"], new=100 * U_MEAS["B"]),
+    model_scatter_all_pct=dict(old=100 * model_scatter(items_old).get("s_model", float("nan")), new=S["budget"]["model_scatter_all"].get("s_model_pct")),
+    model_scatter_class_A_pct=dict(old=100 * model_scatter([b for b in items_old if b["melt_class"] == "A"]).get("s_model", float("nan")),
+                                   new=S["budget"]["model_scatter_class_A"].get("s_model_pct")),
+    changed_more_than_1pct=sorted(n for n, b in bench.items() if abs(b["change_pct"]) > 1 and b["applicable"]),
+    max_abs_change_other_pct=max(abs(b["change_pct"]) for n, b in bench.items() if b["applicable"] and abs(b["change_pct"]) <= 1.0),
+    water=dict(slope_old=bench["Water"]["slope_old"], slope_new=bench["Water"]["slope_new"], dV_new=bench["Water"]["dV_new"],
+               x_old_pct=bench["Water"]["x_old_pct"], x_new_pct=bench["Water"]["x_new_pct"], segment=bench["Water"]["segment"],
+               screen_old=bench["Water"]["screen_old"], screen_new=bench["Water"]["screen_new"]) if "Water" in bench else {},
+    methanol=dict(slope_old=bench["Methanol"]["slope_old"], slope_new=bench["Methanol"]["slope_new"], change_pct=bench["Methanol"]["change_pct"],
+                  ratio_old=bench["Methanol"]["ratio_old"], ratio_new=bench["Methanol"]["ratio_new"]) if "Methanol" in bench else {})
+for sk in S["benchmark"]["stats"].values():
+    for side in sk.values():
+        for d_ in side.values():
+            if "gm" in d_:
+                d_["bias_pct"] = 100 * (d_["gm"] - 1)
+if "Water" in by and S["benchmark"]["water"]:         # regression check: ice Ih against Clausius-Clapeyron
+    w_ = by["Water"]
+    v_ice = 18.015268e-3 / 916.72                     # molar volume of ice Ih at the triple point (Feistel and Wagner 2006), m3/mol
+    cc_ = w_["Hfus"] / w_["Tt"] / (1.0 / w_["rho_l"] - v_ice)
+    S["benchmark"]["water"].update(cc_ice_Ih=cc_ / 1e6, cc_dev_abs_pct=abs(100 * (w_["slope_exp"] / cc_ - 1)))
+offs_ = {n: abs(b["T_star_minus_Tt"]) for n, b in bench.items() if ok(b["T_star_minus_Tt"])}
+S["benchmark"]["offset_abs_K"] = offs_
+S["benchmark"]["offset_others_max_K"] = max(v for n, v in offs_.items() if n not in ("Isopentane", "Ethanol", "Hydrogen"))
+
+# ---- disposition of every substance that has a melting correlation (the 22 "eligible" substances) ------------------
+roots_j = json.load(open("results/closure_roots.json")) if os.path.exists("results/closure_roots.json") else {}
+solved_names = {r["name"] for r in solved}
+disp = {}
+for r in test:
+    n = r["name"]
+    in_slope, in_curve = n in solved_names, n in solved_names and ok(r["curve_shift_err_cap"])
+    if r["quantum"] == 1:
+        why = "quantum fluid: outside the domain of the theory (applicability test)"
+    elif r["applicable"] != 1:
+        why = "gamma not positive in the triple-point liquid (applicability test)" if r["gamma_l"] <= 0 else "residual heat capacity not positive (applicability test)"
+    elif not in_slope:
+        rj = roots_j.get(n, {})
+        why = "no root of Eq. (7): the adiabat could be traced only to %.3f times the liquid density (%s)" % (
+            rj.get("adiabat_end_ratio") or float("nan"), rj.get("adiabat_end_reason", "?"))
+    else:
+        why = ""
+    why_curve = why
+    if in_slope and not in_curve:
+        why_curve = "compared range shorter than 3 %% of T_t (equation of state limited to %.0f MPa)" % (r["eos_pmax"] / 1e6)
+    disp[n] = dict(melt_class=r["melt_class_provenance"], applicable=int(r["applicable"]), slope_primary=int(in_slope), curve_primary=int(in_curve),
+                   screen=int(r["screen_ok"]) if ok(r["screen_ok"]) else None,
+                   eos_in_range=int(r["p_ref"] <= r["eos_pmax"]) if in_slope else None,
+                   excluded_slope=why, excluded_curve=why_curve)
+S["disposition"] = dict(per_substance=disp, n=len(disp), n_slope=sum(v["slope_primary"] for v in disp.values()),
+                        n_curve=sum(v["curve_primary"] for v in disp.values()),
+                        excluded_slope=sorted(n for n, v in disp.items() if not v["slope_primary"]),
+                        excluded_curve=sorted(n for n, v in disp.items() if not v["curve_primary"]))
+
+# ---- roots of Eq. (7) and the followed branch along the curves ---------------------------------------------------
+if roots_j:
+    sel_roots = {n: rj["roots"][0] for n, rj in roots_j.items() if rj.get("roots")}
+    others = {n: rj["roots"][1:] for n, rj in roots_j.items() if len(rj.get("roots", [])) > 1}
+    S["roots"].update(
+        selected_residual_max=max(abs(v["residual"]) for v in sel_roots.values()),
+        selected_KT_ratio_min=min(v["KT_crystal"] / v["KT_liquid"] for v in sel_roots.values()),
+        selected_KT_ratio_min_name=low(min(sel_roots, key=lambda n: sel_roots[n]["KT_crystal"] / sel_roots[n]["KT_liquid"])),
+        selected_KT_ratio_max=max(v["KT_crystal"] / v["KT_liquid"] for v in sel_roots.values()),
+        selected_softer_than_liquid=sorted(low(n) for n, v in sel_roots.items() if v["KT_crystal"] < v["KT_liquid"]),
+        selected_KT_positive=sum(1 for v in sel_roots.values() if v["KT_crystal"] > 0), n_selected=len(sel_roots),
+        other_residual_max=max([abs(o["residual"]) for v in others.values() for o in v] or [float("nan")]),
+        other_KT_negative=sum(1 for v in others.values() for o in v if o["KT_crystal"] < 0),
+        n_other=sum(len(v) for v in others.values()),
+        other_p_ref_over_pmax_min=min([o["p_ref_over_pmax"] for v in others.values() for o in v] or [float("nan")]),
+        other_p_ref_over_pmax_max=max([o["p_ref_over_pmax"] for v in others.values() for o in v] or [float("nan")]),
+        per_substance={n: [dict(rho_ratio=o["rho_ratio"], residual=o["residual"], KT_crystal_GPa=o["KT_crystal"] / 1e9,
+                                KT_liquid_GPa=o["KT_liquid"] / 1e9, p_ref_over_pmax=o["p_ref_over_pmax"], T_ref_over_Tmax=o["T_ref_over_Tmax"],
+                                selected=o["selected"]) for o in rj["roots"]] for n, rj in roots_j.items() if rj.get("roots")},
+        adiabat_end={n: dict(ratio=rj["adiabat_end_ratio"], reason=rj["adiabat_end_reason"]) for n, rj in roots_j.items()})
+if os.path.exists("results/curve_diagnostics.json"):
+    cdj = json.load(open("results/curve_diagnostics.json"))
+    cd = {}
+    for n, c in cdj.items():
+        if "track" not in c:
+            continue
+        inr = [t for t in c["track"] if t["p"] <= c["p_cap"] * (1 + 1e-9)] or c["track"][:1]
+        cd[n] = dict(residual_max=max(t["residual"] for t in c["track"]), KT_crystal_min_GPa=min(t["KT_crystal"] for t in c["track"]) / 1e9,
+                     KT_ratio_min=min(t["KT_crystal"] / t["KT_liquid"] for t in c["track"]),
+                     KT_ratio_min_in_range=min(t["KT_crystal"] / t["KT_liquid"] for t in inr),
+                     table_fraction_max=max(t["rho_s_over_table_end"] for t in c["track"]),
+                     other_roots_stable=sum(1 for t in c["track"] for o in t["other_roots"] if o["KT_crystal"] > 0),
+                     other_roots_unstable=sum(1 for t in c["track"] for o in t["other_roots"] if o["KT_crystal"] <= 0),
+                     other_root_p_over_followed_min=min([o["p"] / t["p"] for t in c["track"] for o in t["other_roots"] if o["KT_crystal"] > 0] or [float("nan")]),
+                     end_reason=c["end"]["reason"], end_T_over_Tt=c["end"]["T_end"] / by[n]["Tt"], end_p_MPa=c["end"]["p_end"] / 1e6,
+                     end_p_over_cap=c["end"]["p_end"] / c["p_cap"])
+    S["branches"] = dict(per_substance=cd, n=len(cd), residual_max=max(v["residual_max"] for v in cd.values()),
+                         KT_crystal_positive_everywhere=sum(1 for v in cd.values() if v["KT_crystal_min_GPa"] > 0),
+                         continues=sorted(low(n) for n, v in cd.items() if v["end_reason"] == "continues"),
+                         table_end=sorted(low(n) for n, v in cd.items() if v["end_reason"] == "end of the tabulated adiabat"),
+                         merged=sorted(low(n) for n, v in cd.items() if v["end_reason"] == "branch merges with another root"),
+                         solver=sorted(low(n) for n, v in cd.items() if v["end_reason"] == "solver"),
+                         unstable=sorted(low(n) for n, v in cd.items() if v["end_reason"] == "crystal mechanically unstable"),
+                         end_p_over_cap_min=min(v["end_p_over_cap"] for v in cd.values()),
+                         stopped_end_p_min_MPa=min([v["end_p_MPa"] for v in cd.values() if v["end_reason"] != "continues"] or [float("nan")]),
+                         softer_than_liquid_in_range=sorted(low(n) for n, v in cd.items() if v["KT_ratio_min_in_range"] < 1),
+                         stable_second_branch_p_ratio_min=min([v["other_root_p_over_followed_min"] for v in cd.values() if ok(v["other_root_p_over_followed_min"])] or [float("nan")]))
+    S["branches"]["n_continues"] = len(S["branches"]["continues"])
+    fl = {}
+    for n, c in cdj.items():
+        for lab, v in c.get("fsens", {}).items():
+            if not v.get("reached_cap", 1):
+                e_ = v.get("end", {})
+                fl[n + "_" + lab] = dict(name=low(n), change=lab, f=v["f"], KT_crystal_Tt_GPa=v["KT_crystal_Tt"] / 1e9,
+                                         KT_crystal_Tt_default_GPa=c["KT_crystal_Tt"] / 1e9, reason=e_.get("reason", ""),
+                                         end_above_Tt_K=e_.get("T_end", float("nan")) - by[n]["Tt"], end_p_MPa=e_.get("p_end", float("nan")) / 1e6)
+    S["branches"]["f_changed_lost"] = fl
+    S["branches"]["f_changed_lost_names"] = sorted({v["name"] for v in fl.values()})
+    S["branches"]["f_changed_lost_end_above_Tt_max_K"] = max([v["end_above_Tt_K"] for v in fl.values()] or [float("nan")])
+
+# ---- errors at common pressures --------------------------------------------------------------------------------------
+if os.path.exists("results/common_pressures.json"):
+    cpj = json.load(open("results/common_pressures.json"))
+    cps = {}
+    for n, c in cpj.items():
+        if n not in solved_names:
+            continue
+        Ts = by[n].get("melt_T_star", float("nan")) if n in by else float("nan")
+        T0 = Ts if ok(Ts) else c["Tt"]            # measured rise from the correlation's own triple point (offset up to 0.7 K)
+        for q in c["points"]:
+            rise = q["T_exp"] - T0
+            Ta = q["T_adiabat"] if q["T_adiabat"] is not None else float("nan")
+            cps.setdefault(q["P"], []).append(dict(
+                name=n, closure=(q["T_pred"] - c["Tt"]) / rise - 1, adiabat=(Ta - c["Tt"]) / rise - 1,
+                tangent=(q["P"] - c["pt"]) / c["slope_pred"] / rise - 1, scaled=(Ta - c["Tt"]) * c["slope_L0"] / c["slope_pred"] / rise - 1))
+    S["common_pressures"] = {}
+    for P_, lst in sorted(cps.items()):
+        d_ = dict(P_MPa=P_ / 1e6, n=len(lst), substances=[e["name"] for e in lst])
+        for m in ("closure", "adiabat", "tangent", "scaled"):
+            v = [abs(e[m]) for e in lst if ok(e[m])]
+            d_[m + "_median_abs_pct"] = 100 * median(v) if v else float("nan")
+            d_[m + "_n"] = len(v)
+        d_["per_substance"] = {e["name"]: {m: 100 * e[m] for m in ("closure", "adiabat", "tangent", "scaled")} for e in lst}
+        S["common_pressures"]["%.0f" % (P_ / 1e6)] = d_
+
+# offset of the melting correlations from the triple point of the equation of state: effect on the rise errors at the cap
+off = [(abs((1 + r["curve_shift_err_cap"]) * (r["curve_Tcap"] - r["Tt"]) / (r["curve_Tcap"] - r["melt_T_star"]) - 1 - r["curve_shift_err_cap"]),
+        r["name"], r["melt_T_star"] - r["Tt"]) for r in cur if ok(r.get("melt_T_star", float("nan")))]
+if off:
+    mx = max(off)
+    S["curves"]["all"]["offset_effect_max_pp"] = 100 * mx[0]
+    S["curves"]["all"]["offset_effect_max_name"] = low(mx[1])
+    S["curves"]["all"]["offset_effect_max_K"] = mx[2]
+    S["curves"]["all"]["offset_effect_others_max_pp"] = 100 * max([o[0] for o in off if o[1] != mx[1]] or [0.0])
+
+# ---- uncertainty: correlations, alternative equations of state, one family or source left out ------------------------
+grid_rho = (-1.0, -0.5, 0.0, 0.5, 1.0)
+sc = []
+for rbc in grid_rho:
+    for rgw in grid_rho:
+        its = [dict(u_pred=u_pred_of(r, rbc, rgw)[0], u_meas=bud[r["name"]]["u_meas"], log_ratio=bud[r["name"]]["log_ratio"],
+                    melt_class=bud[r["name"]]["melt_class"]) for r in solved]
+        sc.append(dict(rho_betaV_cv=rbc, rho_gamma_W=rgw, u_pred_median_pct=100 * median([b["u_pred"] for b in its]),
+                       s_model_all_pct=100 * model_scatter(its).get("s_model", float("nan")),
+                       s_model_class_A_pct=100 * model_scatter([b for b in its if b["melt_class"] == "A"]).get("s_model", float("nan"))))
+v2 = [math.hypot(U_BETA, U_CV * r["cv_over_cvres_ref"]) * (1.0 if r["p_ref"] <= r["eos_pmax"] else OUTSIDE) for r in solved]
+u2 = [math.sqrt((abs(r["S_H"]) * U_H) ** 2 + (r["S_gamma"] * g_) ** 2 + (r["S_W"] * U_W * (1.0 if r["p_ref"] <= r["eos_pmax"] else OUTSIDE)) ** 2)
+      for r, g_ in zip(solved, v2)]
+S["budget_correlations"] = dict(
+    grid=sc, u_pred_median_min_pct=min(x["u_pred_median_pct"] for x in sc), u_pred_median_max_pct=max(x["u_pred_median_pct"] for x in sc),
+    s_model_all_min_pct=min(x["s_model_all_pct"] for x in sc), s_model_all_max_pct=max(x["s_model_all_pct"] for x in sc),
+    s_model_class_A_min_pct=min(x["s_model_class_A_pct"] for x in sc), s_model_class_A_max_pct=max(x["s_model_class_A_pct"] for x in sc),
+    u_pred_median_version2_pct=100 * median(u2),
+    assumed_inputs_pct=dict(dH=100 * U_H, cv=100 * U_CV, betaV=100 * U_BETA, W=100 * U_W, outside_factor=OUTSIDE))
+if "eos_alternatives" in S:
+    for k_, v_ in S["eos_alternatives"].items():
+        if k_ in bud:
+            v_["u_pred_pct"] = bud[k_]["u_pred_pct"]
+            v_["within_u_pred"] = int(abs(v_["change_pct"]) <= bud[k_]["u_pred_pct"])
+FAMILY = {"Neon": "noble gases", "Argon": "noble gases", "Krypton": "noble gases", "Nitrogen": "diatomics", "CarbonMonoxide": "diatomics",
+          "Oxygen": "diatomics", "Fluorine": "diatomics", "Methane": "methane and carbon dioxide", "CarbonDioxide": "methane and carbon dioxide",
+          "Ethane": "alkanes", "n-Propane": "alkanes", "n-Butane": "alkanes", "IsoButane": "alkanes", "Isopentane": "alkanes", "n-Pentane": "alkanes",
+          "CycloHexane": "alkanes", "Ethylene": "alkenes", "Propylene": "alkenes", "Methanol": "alcohols", "Ethanol": "alcohols"}
+REEVES_DATA = {n for n, m in MSRC.items() if "Reeves1964" in m.get("basis_sources", "") and m.get("class") == "B" and n != "IsoButane"}
+SOURCE = {r["name"]: ("Reeves1964" if r["name"] in REEVES_DATA else r["name"]) for r in solved}
+
+
+def loo(groups):
+    out = {}
+    for g in sorted(set(groups[r["name"]] for r in solved)):
+        keep = [r for r in solved if groups[r["name"]] != g]
+        d_ = point_stats([math.log(r["slope_pred"] / r["slope_exp"]) for r in keep])
+        d_["left_out"] = sorted(r["name"] for r in solved if groups[r["name"]] == g)
+        d_["s_model_pct"] = 100 * model_scatter([bud[r["name"]] for r in keep]).get("s_model", float("nan"))
+        out[g] = d_
+    return out
+
+
+S["leave_out"] = dict(family=loo(FAMILY), source={k_: v_ for k_, v_ in loo(SOURCE).items() if k_ == "Reeves1964"}, substance=loo({r["name"]: r["name"] for r in solved}))
+for kind in ("family", "substance"):
+    L = S["leave_out"][kind]
+    S["leave_out"][kind + "_range"] = dict(gm=[min(v["gm"] for v in L.values()), max(v["gm"] for v in L.values())],
+                                           rms_log=[min(v["rms_log"] for v in L.values()), max(v["rms_log"] for v in L.values())],
+                                           median_abs_pct=[min(v["median_abs_pct"] for v in L.values()), max(v["median_abs_pct"] for v in L.values())],
+                                           s_model_pct=[min(v["s_model_pct"] for v in L.values()), max(v["s_model_pct"] for v in L.values())],
+                                           rms_log_min_without=min(L, key=lambda k_: L[k_]["rms_log"]),
+                                           rms_log_max_without=max(L, key=lambda k_: L[k_]["rms_log"]))
+
 # per-substance values for the text
 S["sub"] = {}
 for r in test:
     dd = dict(gamma=r["gamma_l"], betaV=r["betaV"] / 1e6, slope_exp=r["slope_exp"] / 1e6, x_exp_pct=100 * r["x_exp"],
-              dS_R=r["dS_R"], slope_over_betaV=r["slope_exp_over_betaV"])
+              dS_R=r["dS_R"], slope_over_betaV=r["slope_exp_over_betaV"], slope_exp_forward=r["slope_exp_forward"] / 1e6,
+              slope_change_pct=100 * (r["slope_exp"] / r["slope_exp_forward"] - 1))
     if ok(r["slope_pred"]):
         dd.update(slope_pred=r["slope_pred"] / 1e6, ratio=r["slope_pred"] / r["slope_exp"], dev_pct=100 * abs(r["slope_pred"] / r["slope_exp"] - 1),
                   x_pred_pct=100 * r["x_pred"], slope_pred_crc=r["slope_pred_crc"] / 1e6, ratio_crc=r["slope_pred_crc"] / r["slope_exp"],

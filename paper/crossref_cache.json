@@ -6606,5 +6606,837 @@
 "type": "journal-article",
 "publisher": "National Institute of Standards and Technology (NIST)",
 "editor": null
+},
+"10.1063/1.2183324": {
+"DOI": "10.1063/1.2183324",
+"title": [
+"A New Equation of State for H2O Ice Ih"
+],
+"author": [
+{
+"given": "Rainer",
+"family": "Feistel",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Leibniz-Institut f\u00fcr Ostseeforschung, Universit\u00e4t Rostock, D-18119\u2009Warnem\u00fcnde, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Wolfgang",
+"family": "Wagner",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Lehrstuhl f\u00fcr Thermodynamik, Ruhr-Universit\u00e4t Bochum, D-44780\u2009Bochum, Germany"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Journal of Physical and Chemical Reference Data"
+],
+"volume": "35",
+"page": "1021-1047",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2006,
+6,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1016/j.icarus.2020.114033": {
+"DOI": "10.1016/j.icarus.2020.114033",
+"title": [
+"Infrared spectra and optical constants of astronomical ices: III. Propane, propylene, and propyne"
+],
+"author": [
+{
+"given": "Reggie L.",
+"family": "Hudson",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Perry A.",
+"family": "Gerakines",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Yukiko Y.",
+"family": "Yarnall",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Ryan T.",
+"family": "Coones",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Icarus"
+],
+"volume": "354",
+"page": "114033",
+"article-number": "114033",
+"issued": {
+"date-parts": [
+[
+2021,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "Elsevier BV",
+"editor": null
+},
+"10.1063/1.3170934": {
+"DOI": "10.1063/1.3170934",
+"title": [
+"Isochoric thermal conductivity of solid n-alkanes: propane C3H8"
+],
+"author": [
+{
+"given": "V. A.",
+"family": "Konstantinov",
+"sequence": "first",
+"affiliation": [
+{
+"name": "B. Verkin Institute for Low Temperature Physics and Engineering of the National Academy of Sciences of Ukraine , 47 Lenin Ave., Kharkov 61103, Ukraine"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "V. P.",
+"family": "Revyakin",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "B. Verkin Institute for Low Temperature Physics and Engineering of the National Academy of Sciences of Ukraine , 47 Lenin Ave., Kharkov 61103, Ukraine"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "V. V.",
+"family": "Sagan",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "B. Verkin Institute for Low Temperature Physics and Engineering of the National Academy of Sciences of Ukraine , 47 Lenin Ave., Kharkov 61103, Ukraine"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Low Temperature Physics"
+],
+"volume": "35",
+"page": "577-579",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2009,
+7,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1063/1.1744150": {
+"DOI": "10.1063/1.1744150",
+"title": [
+"Compression and Densities of Four Solidified Hydrocarbons and Carbon Tetrafluoride at 77\u00b0K"
+],
+"author": [
+{
+"given": "John W.",
+"family": "Stewart",
+"sequence": "first",
+"affiliation": [
+{
+"name": "University of Virginia, Charlottesville, Virginia"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Ralph I.",
+"family": "La Rock",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "University of Virginia, Charlottesville, Virginia"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Chemical Physics"
+],
+"volume": "28",
+"page": "425-427",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1958,
+3,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1107/S2414314623001141": {
+"DOI": "10.1107/s2414314623001141",
+"title": [
+"Cyclohexane plastic phase I: single-crystal diffraction images and new structural model"
+],
+"author": [
+{
+"ORCID": "https://orcid.org/0000-0001-9209-7580",
+"authenticated-orcid": true,
+"given": "Sylvain",
+"family": "Bern\u00e8s",
+"sequence": "first",
+"affiliation": [
+{
+"id": [
+{
+"id": "https://ror.org/03p2z7827",
+"id-type": "ROR",
+"asserted-by": "publisher"
+}
+],
+"department": [
+"Instituto de F\u00edsica Luis Rivera Terrazas"
+]
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Sebastian",
+"family": "Camargo",
+"sequence": "additional",
+"affiliation": [
+{
+"id": [
+{
+"id": "https://ror.org/03p2z7827",
+"id-type": "ROR",
+"asserted-by": "publisher"
+}
+],
+"department": [
+"Instituto de F\u00edsica Luis Rivera Terrazas"
+]
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"IUCrData"
+],
+"volume": "8",
+"page": null,
+"article-number": "x230114",
+"issued": {
+"date-parts": [
+[
+2023,
+3,
+2
+]
+]
+},
+"type": "journal-article",
+"publisher": "International Union of Crystallography (IUCr)",
+"editor": null
+},
+"10.1103/PhysRevB.11.3972": {
+"DOI": "10.1103/physrevb.11.3972",
+"title": [
+"Melting parameters of methane and nitrogen from 0 to 10 kbar"
+],
+"author": [
+{
+"given": "V. M.",
+"family": "Cheng",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "W. B.",
+"family": "Daniels",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "R. K.",
+"family": "Crawford",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"Physical Review B"
+],
+"volume": "11",
+"page": "3972-3975",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1975,
+5,
+15
+]
+]
+},
+"type": "journal-article",
+"publisher": "American Physical Society (APS)",
+"editor": null
+},
+"10.1107/S0567740876002653": {
+"DOI": "10.1107/s0567740876002653",
+"title": [
+"Hydrogen bond studies. CXIII. The crystal structure of ethanol at 87 K"
+],
+"author": [
+{
+"given": "P. G.",
+"family": "J\u00f6nsson",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Acta Crystallographica Section B Structural Crystallography and Crystal Chemistry"
+],
+"volume": "32",
+"page": "232-235",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1976,
+1,
+15
+]
+]
+},
+"type": "journal-article",
+"publisher": "International Union of Crystallography (IUCr)",
+"editor": null
+},
+"10.1107/S0567740873002074": {
+"DOI": "10.1107/s0567740873002074",
+"title": [
+"Crystal structure of cyclohexane I and II"
+],
+"author": [
+{
+"given": "R.",
+"family": "Kahn",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "R.",
+"family": "Fourme",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "D.",
+"family": "Andr\u00e9",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "M.",
+"family": "Renaud",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"Acta Crystallographica Section B Structural Crystallography and Crystal Chemistry"
+],
+"volume": "29",
+"page": "131-138",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1973,
+1,
+15
+]
+]
+},
+"type": "journal-article",
+"publisher": "International Union of Crystallography (IUCr)",
+"editor": null
+},
+"10.1021/cg0701877": {
+"DOI": "10.1021/cg0701877",
+"title": [
+"Cocrystallization with Acetylene: Molecular Complex with Methanol"
+],
+"author": [
+{
+"given": "Michael T.",
+"family": "Kirchner",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Institut f\u00fcr Anorganische Chemie der Universit\u00e4t Duisburg-Essen, 45117 Essen, Germany"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Dinabandhu",
+"family": "Das",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Institut f\u00fcr Anorganische Chemie der Universit\u00e4t Duisburg-Essen, 45117 Essen, Germany"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "Roland",
+"family": "Boese",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Institut f\u00fcr Anorganische Chemie der Universit\u00e4t Duisburg-Essen, 45117 Essen, Germany"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"Crystal Growth &amp; Design"
+],
+"volume": "8",
+"page": "763-765",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2008,
+2,
+9
+]
+]
+},
+"type": "journal-article",
+"publisher": "American Chemical Society (ACS)",
+"editor": null
+},
+"10.1016/j.icarus.2017.03.012": {
+"DOI": "10.1016/j.icarus.2017.03.012",
+"title": [
+"CO2 ice structure and density under Martian atmospheric conditions"
+],
+"author": [
+{
+"given": "T.P.",
+"family": "Mangan",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "C.G.",
+"family": "Salzmann",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "J.M.C.",
+"family": "Plane",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "B.J.",
+"family": "Murray",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Icarus"
+],
+"volume": "294",
+"page": "201-208",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2017,
+9
+]
+]
+},
+"type": "journal-article",
+"publisher": "Elsevier BV",
+"editor": null
+},
+"10.1107/S2052252520007460": {
+"DOI": "10.1107/s2052252520007460",
+"title": [
+"Re-examining the crystal structure behaviour of nitrogen and methane"
+],
+"author": [
+{
+"given": "Helen E.",
+"family": "Maynard-Casely",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "James R.",
+"family": "Hester",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Helen E. A.",
+"family": "Brand",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"IUCrJ"
+],
+"volume": "7",
+"page": "844-851",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2020,
+7,
+29
+]
+]
+},
+"type": "journal-article",
+"publisher": "International Union of Crystallography (IUCr)",
+"editor": null
+},
+"10.1063/1.1672899": {
+"DOI": "10.1063/1.1672899",
+"title": [
+"Crystal Structures of the Three Modifications of Nitrogen 14 and Nitrogen 15 at High Pressure"
+],
+"author": [
+{
+"given": "A. F.",
+"family": "Schuch",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Los Alamos Scientific Laboratory, University of California, Los Alamos, New Mexico 87544"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "R. L.",
+"family": "Mills",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Los Alamos Scientific Laboratory, University of California, Los Alamos, New Mexico 87544"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Chemical Physics"
+],
+"volume": "52",
+"page": "6000-6008",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1970,
+6,
+15
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1107/S0567740879009961": {
+"DOI": "10.1107/s0567740879009961",
+"title": [
+"Single-crystal structures and electron density distributions of ethane, ethylene and acetylene. III. Single-crystal X-ray structure determination of ethylene at 85 K"
+],
+"author": [
+{
+"given": "G. J. H.",
+"family": "Nes",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "A.",
+"family": "Vos",
+"sequence": "additional",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Acta Crystallographica Section B Structural Crystallography and Crystal Chemistry"
+],
+"volume": "35",
+"page": "2593-2601",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1979,
+11,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "International Union of Crystallography (IUCr)",
+"editor": null
 }
 }
