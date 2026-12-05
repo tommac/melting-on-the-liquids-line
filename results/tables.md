@@ -94,7 +94,7 @@ Rise errors are counted from $T_t$ for both curves; counted from the temperature
 | Isobutane | [@Buecker2006b] | 35 | [@Buecker2006b] | one term in $T/T_t$, exponent 6.12 | graphical two-constant estimate through three points at 114, 305 and 372 MPa communicated privately; Reeves et al. report a second solid form [@Goodwin1979; @Reeves1964] | B † | — |
 | Isopentane | [@Lemmon2006] | 1000 | [@Reeves1964] | Simon | Simon constants of Reeves et al. (measured to 1000 MPa); direct measurements at 0.3–13 MPa give a slope 10 % lower [@Reeves1964; @Sadaghiani2022] | B | 7.40 [@Sadaghiani2022] |
 | n-Pentane | unpublished (Thol *et al.*), as distributed with CoolProp [@Bell2014] | 780 | [@Reeves1964] | Simon | Simon constants of Reeves et al.; lowest measured point near 400 MPa [@Reeves1964; @Gelles1968] | B | — |
-| Methanol | [@deReuck1993] | 800 | [@deReuck1993] | three-term polynomial in $T/T_t-1$ | basis not established by us; the slope of this form changes by 6 % within 0.4 K of the triple point | U | — |
+| Methanol | [@deReuck1993] | 800 | [@deReuck1993] | three-term polynomial in $T/T_t-1$ | basis not established by us; the slope of this form changes by 6 % within 0.4 K of the triple point | U | 6.68 [@Sun1988] |
 | Ethanol | [@Schroeder2014] | 280 | [@Sun1988] | Simon | ultrasonic melting measurements up to 200 MPa (0.1 K, 0.8 MPa) [@Sun1988] | A | — |
 | Hydrogen | [@Leachman2009] | 2000 | [@Datchi2000] | Simon | not examined (substance outside the domain of the theory) | — | — |
 | Water | [@Wagner2002] | 1000 | [@IAPWS2011] | polynomial segments | not examined (substance outside the domain of the theory) | — | — |
@@ -198,7 +198,7 @@ Water: the forward difference of Versions 1–2 differentiated the ice VI segmen
 | class B | adiabat rule | 6 | 0.849 | 0.852 | 0.463 | 0.465 | 28.0 | 27.9 | 0 | 0 |
 | class B | $R\ln2$ rule, Eq. (12) | 6 | 0.475 | 0.477 | 0.879 | 0.878 | 59.6 | 59.5 | 0 | 0 |
 
-Standard uncertainty of the measured slopes, class A: 2.6 % (V1–2), 2.8 % (V3); class B: 27.4 %, 27.6 %. Scatter attributable to the closure, all substances: 4.1 %, 5.6 %; class A: 2.1 %, 2.5 %. Slopes that changed by more than 1 %: isobutane (-1.0 %), methanol (-5.3 %), neon (-1.2 %), and water (sign); every other slope changed by less than 0.4 %.
+Standard uncertainty of the measured slopes, class A: 2.6 % (V1–2), 2.8 % (V3); class B: 27.4 %, 27.6 %. Scatter attributable to the closure, all substances: 2.5 %, 3.3 %; class A: 2.1 %, 2.5 %. Slopes that changed by more than 1 %: isobutane (-1.0 %), methanol (-5.3 %), neon (-1.2 %), and water (sign); every other slope changed by less than 0.4 %.
 
 **Table 9.** Roots of Eq. (7) and the coexistence branches of Eq. (11). *Roots*: every solution of Eq. (7) on the tabulated adiabat (densities up to $1.8\rho_l$ or the end given in the next column), as $\rho_s/\rho_l$ with the isothermal bulk modulus $K_T^s=(\partial p/\partial\ln\rho)_T$ of the crystal of Eq. (11) at $T_t$ in parentheses; the first is the selected root. *Residual*: largest $|F|/RT_t$ at the roots, where $F$ is the difference of the two sides of Eq. (7). $K_T^l$: liquid at the triple point. $p_{\mathrm{ref}}/p_{\max}$, $T_{\mathrm{ref}}/T_{\max}$: reference state of the selected root relative to the limits of the equation of state. *Along the branch*: smallest ratio $K_T^s/K_T^l$ of the coexisting phases over the compared range of Table 2, and where the branch was followed to (to three times the compared temperature rise) and why it ends there.
 
@@ -225,39 +225,41 @@ Standard uncertainty of the measured slopes, class A: 2.6 % (V1–2), 2.8 % (V3)
 | Methanol | 1.080 (2.41) | <1e-15 | 1.93 | 0.36 | 0.34 | 1.617 (gamma not positive) | 1.25 | 6683, 2.20, continues |
 | Ethanol | 1.081 (4.00); 1.550 (-124.14) | 2e-13 | 1.93 | 1.41 | 0.33 | 1.800 | 1.05 | 909, 1.60, continues |
 
-**Table 10.** Independent evidence on the volume change on melting, $\Delta v$, and on the molar volume of the crystal, $v_s$, in cm³/mol. *Reported*: the published value, or the molar volume converted from it. *From a melting slope?*: whether the value was itself obtained from the slope of a melting curve by Eq. (1). *Closure*: the same quantity for the closure, from Eq. (7) at the triple point or, for a crystal volume elsewhere, for the crystal of Eq. (11) at the state of the measurement (at zero pressure, or on the closure's own predicted melting line at the stated temperature); *none*: the crystal has no zero-pressure state at that temperature. *Eq. (1)*: the volume change, or the crystal volume at the triple point, that the measured slope of Table 1 implies with the enthalpy of fusion of Table 5. Values marked † were compiled for the second paper of this project [@Maciejewski2026b] from the publications cited and are used as given there; where a cell or a fit is quoted, it reproduces the value used within its stated uncertainty. Isobutane: no measurement was found; the last two columns give what the two explanations of its residual predict.
+**Table 10.** Independent evidence on the volume change on melting, $\Delta v$, and on the molar volume of the crystal, $v_s$, in cm³/mol. States at $T_t$ are at the triple-point pressure unless noted. *Reported*: the published value, or the molar volume converted from it. *From a melting slope?*: whether the value was itself obtained from the slope of a melting curve by Eq. (1). *Closure*: the same quantity for the closure, from Eq. (7) at the triple point or, for a crystal volume elsewhere, for the crystal of Eq. (11) at the state of the measurement (at zero pressure, or on the closure's own predicted melting line at the stated temperature); *none*: the crystal has no zero-pressure state at that temperature. *Eq. (1)*: the volume change, or the crystal volume at the triple point, that the measured slope of Table 1 implies with the enthalpy of fusion of Table 5. Values marked † were compiled for the second paper of this project [@Maciejewski2026b] from the publications cited and are used as given there; where a cell or a fit is quoted, it reproduces the value used within its stated uncertainty. Isobutane: no measurement was found; the last two columns give what the two explanations of its residual predict.
 
-| Substance | quantity, state | reported | method [source]; from a melting slope? | closure | closure vs reported (%) | Eq. (1), measured slope |
-|---|---|---|---|---|---|---|
-| Argon | $v_s$ at $p=0$, 83.0 K | 24.59 | X-ray lattice parameter, $a$ = 5.46612 Å [@Schwalbe1973] †; no | 24.96 | +1.5 | — |
-| Argon | $v_s$ at $p=0$, 77, 60 and 40 K | 24.284, 23.627, 23.035 | zero-pressure volumes of measured isotherms (piston displacement), normalised to X-ray data [@Anderson1972] †; no | 24.65, 23.95, 23.30 | +1.5, +1.4, +1.2 | — |
-| Krypton | $v_s$ at $p=0$, 110, 100 and 80 K | 29.686, 29.283, 28.655 | as above [@Anderson1972] †; no | 29.09, 27.78, none | -2.0, -5.1, — | — |
-| Neon | $v_s$ at $T_t$ | 13.97 | handbook density 1.444 g/cm³, original measurement not traced; the initial slope of the correlation was fixed from it and 335 J/mol by Eq. (1) (Table 4); the slope derives from it | 14.20 | +1.6 | 14.03 |
-| Neon | $v_s$ at $p=0$, 19.9 and 13.5 K | 13.759, 13.490 | zero-pressure volumes of measured isotherms (piston displacement) [@Anderson1972] †; no | 13.66, 13.18 | -0.7, -2.3 | — |
-| Nitrogen | $\Delta v$ at $T_t$ | 2.525 | dilatometry along the melting line to 79 kg/cm², extrapolated to $T_t$ [@GrillyMills1957]; no | 2.516 | -0.4 | 2.475 |
-| Nitrogen | $v_s$ at $p=0$, 63.15 K | 29.28 | neutron powder diffraction, 36–64 K; the authors' fit $V_{\rm cell}$ = 86.5 + 0.170 $T$ Å³, $Z=2$ [@MaynardCasely2020] †; no | 29.79 | +1.7 | — |
-| Nitrogen | $v_s$ at $T_t$ | 29.72 | volume of the liquid less a volume change of 2.50 cm³/mol obtained from the melting slope [@Cheng1975] †; **yes** | 29.79 | +0.2 | 29.83 |
-| Oxygen | $\Delta v$ at $T_t$ | 0.80 ± 0.03 | X-ray molar volume of the solid, 23.69 ± 0.05 cm³/mol, extrapolated to $T_t$, with the density of the liquid [@Roder1978]; no | 0.99 | +23.5 | 0.93 |
-| Oxygen | $v_s$ at $T_t$ | 23.69 ± 0.05 | the same X-ray value [@Roder1978]; no | 23.51 | -0.8 | 23.57 |
-| Methane | $v_s$ at $p=0$, 80 K | 31.95 | neutron powder diffraction, 22–80 K; the authors' fit $V_{\rm cell}$ = 200.2 + 0.03 $T$ + 0.0015 $T^2$ Å³, $Z=4$ [@MaynardCasely2020] †; no | 32.36 | +1.3 | — |
-| Methane | $v_s$ at $T_t$ | 32.87 | as for nitrogen, 2.66 cm³/mol [@Cheng1975] †; **yes** | 32.92 | +0.1 | 32.87 |
-| Carbon dioxide | $\Delta v$ at $T_t$ | 8.05 | listed with the densities of both phases, 1.178 and 1.501 g/cm³, and the authors' own initial slope; how the solid density was obtained is not stated in the abstract, and the full text was not accessible [@Clusius1960b]; not stated | 8.00 | -0.6 | 8.91 (8.69 with 8.80 kJ/mol [@Lemmon2026]) |
-| Carbon dioxide | $v_s$ at $p=0$, 195 and 150 K | 28.11, 27.14 | the authors' fit $\rho$ = 1.72391 − 2.53×10$^{-4}T$ − 2.87×10$^{-6}T^2$ g/cm³ to their X-ray densities (80–130 K) and literature densities, 80–195 K [@Mangan2017] †; no | 29.08, 28.60 | +3.5, +5.4 | — |
-| Ethylene | $v_s$ at $p=0$, 85 K | 37.39 | single-crystal X-ray diffraction, $Z=2$ [@vanNes1979] †; no | 37.45 | +0.2 | — |
-| Methanol | $v_s$ at $p=0$, 160 K | 32.33 | single-crystal X-ray diffraction, high-temperature ($\beta$) phase [@Kirchner2008] †; no | 32.55 | +0.7 | — |
-| Ethanol | $v_s$ at $p=0$, 87 K | 44.96 | single-crystal X-ray diffraction [@Jonsson1976] †; no | 45.06 | +0.2 | — |
-| Cyclohexane | $v_s$ at $p=0$, 255 and 195 K | 99.53, 96.09 | X-ray diffraction of the plastic phase I, $a$ = 8.712(4) Å [@Bernes2023] and 8.61(2) Å [@Kahn1973] †; no | 100.46, 98.46 | +0.9, +2.5 | — |
-| Propane | $v_s$ on the melting line at 88 K; pressure not stated (see below) | 57.6 | sample of known mass in a cell of known volume; 88 K is its onset of melting at constant volume [@Konstantinov2009]; no | 55.60 | -3.5 | — |
-| Propane | $v_s$ on the melting line at 94 and 102 K | 57.0, 56.4 | the two denser samples, as above; no | 55.12, 54.50 | -3.3, -3.4 | — |
-| Propane | $v_s$ at $p=0$, 76 K | 57.6 | the 88 K sample where the pressure in the cell falls to zero on cooling [@Konstantinov2009]; no | 55.50 | -3.6 | — |
-| Propane | $v_s$ at $p=0$, 67 and 59 K | 57.0, 56.4 | the two denser samples, as above; no | 55.25, 55.04 | -3.1, -2.4 | — |
-| Propane | $v_s$ at $T_t$ | 58.1 | the authors' estimate; method not stated [@Konstantinov2009]; no | 55.79 | -4.0 | 56.35 |
-| Propane | $v_s$ at $p\approx0$, 77 K | 57.8 | gas condensed into a calibrated flask [@StewartLaRock1958], as quoted in Ref. [@Konstantinov2009]; no | 55.53 | -3.9 | — |
-| Propane | $v_s$ at $p=0$, 65 K | 55.33 ± 0.35 | vapour-deposited film, 0.797 ± 0.005 g/cm³; quartz-crystal microbalance and interferometry [@Hudson2021]; no | 55.19 | -0.2 | — |
-| Propane-d$_8$ | $v_s$ at $p=0$, 80 K | 55.1 | neutron powder diffraction on C$_3$D$_8$, cell volume 366.015 Å³, $Z=4$ [@Fortes2026]; no (the closure is for C$_3$H$_8$) | 55.62 | +0.9 | — |
-| Propane | $v_s$ at $T_t$ | 56.2 | 784.62 kg/m³ from Eq. (1) with a re-digitised initial slope, $(dT/dP)_0=9.78\times10^{-8}$ K/Pa, and 3500 J/mol [@Fortes2026]; **yes** | 55.79 | -0.7 | 56.35 |
-| Isobutane | $v_s$ at $T_t$ | none found | — | 70.16 (0.828 g/cm³) | — | 61.17 (0.950 g/cm³) |
-| Isobutane | melting pressure at $T_t+2$ K and $T_t+5$ K, MPa | none found below 114 MPa [@Goodwin1979] | — | 9.6, 23.9 | — | 4.8, 12.9 (the correlation) |
+*Eligibility (Version 4).* A value enters the summaries of Section 4.2 only if it passes all of the following rules, which were fixed before the summaries were recalculated and are applied mechanically to the attributes recorded for each value in `data/volume_evidence.csv`: (phase) the crystal that coexists with the liquid at the triple point; (isotopologue) natural isotopic composition; (preparation) a bulk sample (single crystal, powder or condensed bulk sample) of traceable origin, not a film; (independence) not derived from a melting slope or a melting curve, by the stated method; (state) temperature and pressure of the measured state known (zero or saturation pressure, or the triple point). The column *eligible* gives the rules a value fails. *Comparison*: *direct*, at the triple point or at zero pressure within 2 % of $T_t$; *off-anchor*, at the state of the measurement elsewhere; $\Delta v$ at $T_t$; or *no model volume*, where the crystal of Eq. (11) has no state at the measured temperature and pressure. A ± gives the uncertainty stated by the source or derived from its stated e.s.d.s (for the two neutron fits the e.s.d.s are taken as uncorrelated, an upper bound); values without one have none in our record.
+
+| Substance | quantity, state | reported | method [source]; from a melting slope? | phase; isotopologue; preparation | eligible; comparison | closure | closure vs reported (%) | Eq. (1), measured slope |
+|---|---|---|---|---|---|---|---|---|
+| Argon | $v_s$ at $p=0$, 83.0 K | 24.59 ± 0.00 | X-ray lattice parameter, $a$ = 5.46612 Å [@Schwalbe1973] †; no | fcc; natural; single crystal grown from the melt | yes; direct | 24.96 | +1.5 | — |
+| Argon | $v_s$ at $p=0$, 77, 60 and 40 K | 24.284 ± 0.012, 23.627 ± 0.020, 23.035 ± 0.011 | zero-pressure volumes of measured isotherms (piston displacement), normalised to X-ray data [@Anderson1972] †; no | fcc; natural; bulk sample in a piston-cylinder | yes; off-anchor | 24.65, 23.95, 23.30 | +1.5, +1.4, +1.2 | — |
+| Krypton | $v_s$ at $p=0$, 110, 100 and 80 K | 29.686 ± 0.012, 29.283 ± 0.020, 28.655 ± 0.020 | as above [@Anderson1972] †; no | fcc; natural; bulk sample in a piston-cylinder | yes; off-anchor, yes; no model volume | 29.09, 27.78, none | -2.0, -5.1, — | — |
+| Neon | $v_s$ at $T_t$ | 13.97 | handbook density 1.444 g/cm³, original measurement not traced; the initial slope of the correlation was fixed from it and 335 J/mol by Eq. (1) (Table 4); the slope derives from it | fcc; natural; handbook value, original measurement not traced | no (preparation, independence); direct | 14.20 | +1.6 | 14.03 |
+| Neon | $v_s$ at $p=0$, 19.9 and 13.5 K | 13.759 ± 0.005, 13.490 ± 0.005 | zero-pressure volumes of measured isotherms (piston displacement) [@Anderson1972] †; no | fcc; natural; bulk sample in a piston-cylinder | yes; off-anchor | 13.66, 13.18 | -0.7, -2.3 | — |
+| Nitrogen | $\Delta v$ at $T_t$ | 2.525 ± 0.013 | dilatometry along the melting line to 79 kg/cm², extrapolated to $T_t$ [@GrillyMills1957]; no | beta (hexagonal); natural; bulk sample in a dilatometer | yes; $\Delta v$ at $T_t$ | 2.516 | -0.4 | 2.475 |
+| Nitrogen | $v_s$ at $p=0$, 63.15 K | 29.28 ± 0.15 | neutron powder diffraction, 36–64 K; the authors' fit $V_{\rm cell}$ = 86.5 + 0.170 $T$ Å³, $Z=2$ [@MaynardCasely2020] †; no | beta (hexagonal); natural; powder | yes; direct | 29.79 | +1.7 | — |
+| Nitrogen | $v_s$ at $T_t$ | 29.72 | volume of the liquid less a volume change of 2.50 cm³/mol obtained from the melting slope [@Cheng1975] †; **yes** | beta (hexagonal); natural; derived from a melting slope | no (preparation, independence); direct | 29.79 | +0.2 | 29.83 |
+| Oxygen | $\Delta v$ at $T_t$ | 0.80 ± 0.03 | X-ray molar volume of the solid, 23.69 ± 0.05 cm³/mol, extrapolated to $T_t$, with the density of the liquid [@Roder1978]; no | gamma (cubic); natural; polycrystalline sample (the X-ray data used by the source) | yes; $\Delta v$ at $T_t$ | 0.99 | +23.5 | 0.93 |
+| Oxygen | $v_s$ at $T_t$ | 23.69 ± 0.05 | the same X-ray value [@Roder1978]; no | gamma (cubic); natural; polycrystalline sample (the X-ray data used by the source) | yes; direct | 23.51 | -0.8 | 23.57 |
+| Methane | $v_s$ at $p=0$, 80 K | 31.95 ± 0.32 | neutron powder diffraction, 22–80 K; the authors' fit $V_{\rm cell}$ = 200.2 + 0.03 $T$ + 0.0015 $T^2$ Å³, $Z=4$ [@MaynardCasely2020] †; no | phase I (fcc, orientationally disordered); natural; powder | yes; off-anchor | 32.36 | +1.3 | — |
+| Methane | $v_s$ at $T_t$ | 32.87 | as for nitrogen, 2.66 cm³/mol [@Cheng1975] †; **yes** | phase I (fcc, orientationally disordered); natural; derived from a melting slope | no (preparation, independence); direct | 32.92 | +0.1 | 32.87 |
+| Carbon dioxide | $\Delta v$ at $T_t$ | 8.05 | listed with the densities of both phases, 1.178 and 1.501 g/cm³, and the authors' own initial slope; how the solid density was obtained is not stated in the abstract, and the full text was not accessible [@Clusius1960b]; not stated | the only solid phase below 0.5 GPa; natural; not stated | no (preparation, independence); $\Delta v$ at $T_t$ | 8.00 | -0.6 | 8.91 (8.69 with 8.80 kJ/mol [@Lemmon2026]) |
+| Carbon dioxide | $v_s$ at $p=0$, 195 and 150 K | 28.11, 27.14 | the authors' fit $\rho$ = 1.72391 − 2.53×10$^{-4}T$ − 2.87×10$^{-6}T^2$ g/cm³ to their X-ray densities (80–130 K) and literature densities, 80–195 K [@Mangan2017] †; no | the only solid phase below 0.5 GPa (cubic); natural; bulk densities from the literature above 138 K, through the authors' fit | yes; off-anchor | 29.08, 28.60 | +3.5, +5.4 | — |
+| Ethylene | $v_s$ at $p=0$, 85 K | 37.39 ± 0.02 | single-crystal X-ray diffraction, $Z=2$ [@vanNes1979] †; no | the stable crystal (monoclinic); natural; single crystal grown in situ | yes; off-anchor | 37.45 | +0.2 | — |
+| Methanol | $v_s$ at $p=0$, 160 K | 32.33 ± 0.02 | single-crystal X-ray diffraction, high-temperature ($\beta$) phase [@Kirchner2008] †; no | beta (orthorhombic); natural; single crystal grown by zone melting in a sealed capillary | yes; off-anchor | 32.55 | +0.7 | — |
+| Ethanol | $v_s$ at $p=0$, 87 K | 44.96 ± 0.06 | single-crystal X-ray diffraction [@Jonsson1976] †; no | the stable crystal (monoclinic); natural; single crystal grown near the melting point in a sealed capillary | yes; off-anchor | 45.06 | +0.2 | — |
+| Cyclohexane | $v_s$ at $p=0$, 255 and 195 K | 99.53 ± 0.14, 96.09 ± 0.67 | X-ray diffraction of the plastic phase I, $a$ = 8.712(4) Å [@Bernes2023] and 8.61(2) Å [@Kahn1973] †; no | phase I (plastic, cubic); natural; single crystal grown in situ in a sealed capillary, single crystal (zone-melted) | yes; off-anchor | 100.46, 98.46 | +0.9, +2.5 | — |
+| Propane | $v_s$ on the melting line at 88 K; pressure not stated (see below) | 57.6 | sample of known mass in a cell of known volume; 88 K is its onset of melting at constant volume [@Konstantinov2009]; no | the stable crystal (monoclinic); natural; bulk sample grown in a constant-volume cell | no (state); off-anchor | 55.60 | -3.5 | — |
+| Propane | $v_s$ on the melting line at 94 and 102 K | 57.0, 56.4 | the two denser samples, as above; no | the stable crystal (monoclinic); natural; bulk sample grown in a constant-volume cell | no (state); off-anchor | 55.12, 54.50 | -3.3, -3.4 | — |
+| Propane | $v_s$ at $p=0$, 76 K | 57.6 | the 88 K sample where the pressure in the cell falls to zero on cooling [@Konstantinov2009]; no | the stable crystal (monoclinic); natural; bulk sample grown in a constant-volume cell | yes; off-anchor | 55.50 | -3.6 | — |
+| Propane | $v_s$ at $p=0$, 67 and 59 K | 57.0, 56.4 | the two denser samples, as above; no | the stable crystal (monoclinic); natural; bulk sample grown in a constant-volume cell | yes; off-anchor | 55.25, 55.04 | -3.1, -2.4 | — |
+| Propane | $v_s$ at $T_t$ | 58.1 | the authors' estimate; method not stated [@Konstantinov2009]; no | the stable crystal (monoclinic); natural; estimate (method not stated) | no (preparation, independence); direct | 55.79 | -4.0 | 56.35 |
+| Propane | $v_s$ at $p\approx0$, 77 K | 57.8 ± 0.3 | gas condensed into a calibrated flask [@StewartLaRock1958], as quoted in Ref. [@Konstantinov2009]; no | not identified (frozen from the liquid in bulk); natural; bulk sample condensed into a calibrated flask and frozen (pycnometry) | yes; off-anchor | 55.53 | -3.9 | — |
+| Propane | $v_s$ at $p=0$, 65 K | 55.33 ± 0.35 | vapour-deposited film, 0.797 ± 0.005 g/cm³; quartz-crystal microbalance and interferometry [@Hudson2021]; no | the stable crystal (monoclinic); natural; vapour-deposited film | no (preparation); off-anchor | 55.19 | -0.2 | — |
+| Propane-d$_8$ | $v_s$ at $p=0$, 80 K | 55.1 | neutron powder diffraction on C$_3$D$_8$, cell volume 366.015 Å³, $Z=4$ [@Fortes2026]; no (the closure is for C$_3$H$_8$) | the stable crystal (monoclinic); C3D8; powder | no (isotopologue); off-anchor | 55.62 | +0.9 | — |
+| Propane | $v_s$ at $T_t$ | 56.2 | 784.62 kg/m³ from Eq. (1) with a re-digitised initial slope, $(dT/dP)_0=9.78\times10^{-8}$ K/Pa, and 3500 J/mol [@Fortes2026]; **yes** | the stable crystal (monoclinic); natural; derived from a melting slope | no (preparation, independence); direct | 55.79 | -0.7 | 56.35 |
+| Isobutane | $v_s$ at $T_t$ | none found | — | — | — | 70.16 (0.828 g/cm³) | — | 61.17 (0.950 g/cm³) |
+| Isobutane | melting pressure at $T_t+2$ K and $T_t+5$ K, MPa | none found below 114 MPa [@Goodwin1979] | — | — | — | 9.6, 23.9 | — | 4.8, 12.9 (the correlation) |
 
 *Propane at 88 K.* The source states no pressure for any sample. At 88 K the melting correlation gives 26.8 MPa, a straight line with the re-digitised initial slope of Ref. [@Fortes2026] 25.3 MPa, and the closure's own melting line 23.6 MPa; between these pressures the volume of the closure's crystal changes by 0.06 % ($K_T^s=4.7$ GPa), so the comparison does not depend on which is used. *Extrapolation to the triple point.* A straight line through the three melting onsets gives 57.8 cm³/mol, one through the three zero-pressure states 58.3 cm³/mol (an expansivity of $1.2\times10^{-3}$ K$^{-1}$, against $0.57\times10^{-3}$ K$^{-1}$ for the closure's crystal), and the 88 K value carried along the closure crystal's own expansion and compression 57.8 cm³/mol; the authors' 58.1 cm³/mol lies in this range. Carried to the triple point in the same way, the bulk values (cell and flask) give 57.8–58.1 cm³/mol and the film and diffraction values 55.3–55.9 cm³/mol, against 55.79 for the closure and 56.35 from Eq. (1) with the measured slope.
 
@@ -294,23 +296,141 @@ Standard uncertainty of the measured slopes, class A: 2.6 % (V1–2), 2.8 % (V3)
 
 | $\rho(\beta_V,c_v)$ | $\rho(\gamma,W)=-1.0$ | $\rho(\gamma,W)=-0.5$ | $\rho(\gamma,W)=+0.0$ | $\rho(\gamma,W)=+0.5$ | $\rho(\gamma,W)=+1.0$ |
 |---|---|---|---|---|---|
-| -1.0 | 8.4 / 0.0 | 7.8 / 2.8 | 7.2 / 4.1 | 6.5 / 5.2 | 5.7 / 6.1 |
-| -0.5 | 7.8 / 2.7 | 7.2 / 3.9 | 6.6 / 4.9 | 5.9 / 5.8 | 5.0 / 6.6 |
-| +0.0 | 7.1 / 4.0 | 6.6 / 4.8 | 5.9 / 5.6 | 5.2 / 6.4 | 4.1 / 7.1 |
-| +0.5 | 6.4 / 5.0 | 5.8 / 5.7 | 5.2 / 6.3 | 4.5 / 6.9 | 3.1 / 7.5 |
-| +1.0 | 5.5 / 5.9 | 5.0 / 6.4 | 4.4 / 6.9 | 3.7 / 7.4 | 2.1 / 7.9 |
+| -1.0 | 8.4 / 0.0 | 7.8 / 0.0 | 7.2 / 0.0 | 6.5 / 2.5 | 5.7 / 4.0 |
+| -0.5 | 7.8 / 0.0 | 7.2 / 0.0 | 6.6 / 2.1 | 5.9 / 3.5 | 5.0 / 4.7 |
+| +0.0 | 7.1 / 0.0 | 6.6 / 2.0 | 5.9 / 3.3 | 5.2 / 4.4 | 4.1 / 5.3 |
+| +0.5 | 6.4 / 2.4 | 5.8 / 3.4 | 5.2 / 4.3 | 4.5 / 5.1 | 3.1 / 5.9 |
+| +1.0 | 5.5 / 3.9 | 5.0 / 4.5 | 4.4 / 5.2 | 3.7 / 5.8 | 2.1 / 6.4 |
 
 **Table 13.** Slope statistics of the closure with one family of fluids, or the substances whose measured slopes come from one source, left out of the primary cohort. *Scatter*: method-of-moments estimate of the scatter attributable to the closure (Section 4.6).
 
 | left out | $n$ | geometric mean | r.m.s. log. deviation | median (%) | within ±15 % | scatter (%) |
 |---|---|---|---|---|---|---|
-| none (primary cohort) | 19 | 1.016 | 0.213 | 9.8 | 14 | 5.6 |
+| none (primary cohort) | 19 | 1.016 | 0.213 | 9.8 | 14 | 3.3 |
 | alcohols (ethanol, methanol) | 17 | 0.999 | 0.218 | 8.8 | 13 | 2.6 |
-| alkanes (cyclohexane, ethane, isobutane, isopentane, n-butane, n-pentane, propane) | 12 | 1.033 | 0.093 | 7.3 | 11 | 5.6 |
-| alkenes (ethylene, propylene) | 17 | 1.023 | 0.224 | 10.8 | 12 | 6.6 |
-| diatomics (carbon monoxide, nitrogen, oxygen) | 16 | 1.028 | 0.231 | 10.9 | 11 | 7.0 |
-| methane and carbon dioxide (carbon dioxide, methane) | 17 | 1.011 | 0.223 | 9.8 | 12 | 5.9 |
-| noble gases (argon, krypton, neon) | 16 | 1.009 | 0.229 | 10.5 | 11 | 5.4 |
-| slopes from [@Reeves1964] (isopentane, propylene, n-butane, n-pentane, propane) | 14 | 1.095 | 0.212 | 5.6 | 12 | 7.2 |
+| alkanes (cyclohexane, ethane, isobutane, isopentane, n-butane, n-pentane, propane) | 12 | 1.033 | 0.093 | 7.3 | 11 | 3.1 |
+| alkenes (ethylene, propylene) | 17 | 1.023 | 0.224 | 10.8 | 12 | 4.4 |
+| diatomics (carbon monoxide, nitrogen, oxygen) | 16 | 1.028 | 0.231 | 10.9 | 11 | 4.7 |
+| methane and carbon dioxide (carbon dioxide, methane) | 17 | 1.011 | 0.223 | 9.8 | 12 | 3.2 |
+| noble gases (argon, krypton, neon) | 16 | 1.009 | 0.229 | 10.5 | 11 | 0.0 |
+| slopes from [@Reeves1964] (isopentane, propylene, n-butane, n-pentane, propane) | 14 | 1.095 | 0.212 | 5.6 | 12 | 4.9 |
 
 Leaving out one substance at a time gives geometric means of 0.976–1.038 and r.m.s. logarithmic deviations of 0.135 (without isobutane) to 0.219 (without cyclohexane).
+
+**Table 15.** The crystal of Eq. (11) at the selected root of Eq. (7) (Proposition 3). $f$: the assigned number of quadratic degrees of freedom. $K_T^s$: isothermal bulk modulus of the crystal at $(\rho_s,T_t)$ from Eq. (11a), with the relative difference from a central difference of the pressure in $\ln\rho$ in parentheses. $dK_T^s/df$: its derivative with $c_1$ and $c_0$ refitted to the anchor for each $f$, from Eq. (11b), with the relative difference from a central difference in $f$ ($f\pm0.25$, each crystal refitted) in parentheses. $f^*$: the $f$ at which $K_T^s$ vanishes, Eq. (11c). $K_T^s$ for $f/2$ and $2f$. $K_T^l$: the liquid at the triple point. *Other states*: further densities at which the crystal with the assigned $f$ has the pressure $p_t$ at $T_t$, searched on the whole tabulated adiabat, given as $\rho/\rho_l$ (with $K_T^s$ in GPa; chemical potential relative to the anchor, $\Delta\mu/RT_t$).
+
+| Substance | $f$ | $K_T^s$ (GPa) | $dK_T^s/df$ (MPa) | $f^*$ | $f^*/f$ | $K_T^s$ for $f/2$, $2f$ (GPa) | $K_T^l$ (GPa) | other states at $(T_t,p_t)$ |
+|---|---|---|---|---|---|---|---|---|
+| Neon | 3 | 0.494 (-8e-10) | -215.2 (-4e-10) | 5.29 | 1.76 | 0.816, -0.152 | 0.255 | none |
+| Argon | 3 | 1.217 (-4e-10) | -323.3 (-7e-10) | 6.77 | 2.26 | 1.702, 0.247 | 0.519 | none |
+| Krypton | 3 | 0.599 (9e-10) | -625.5 (-2e-09) | 3.96 | 1.32 | 1.537, -1.278 | 0.585 | 1.503 (-3; +0.50) |
+| Nitrogen | 3 | 0.826 (-2e-09) | -223.3 (-7e-10) | 6.70 | 2.23 | 1.161, 0.156 | 0.505 | none |
+| Carbon monoxide | 3 | 0.719 (-3e-10) | -273.8 (-2e-09) | 5.63 | 1.88 | 1.130, -0.102 | 0.495 | none |
+| Oxygen | 3 | 1.956 (2e-09) | -296.8 (-4e-09) | 9.59 | 3.20 | 2.401, 1.066 | 1.178 | 1.212 (-24; +1.09) |
+| Methane | 3 | 1.270 (3e-11) | -331.0 (-4e-10) | 6.84 | 2.28 | 1.767, 0.277 | 0.688 | none |
+| Carbon dioxide | 5 | 5.250 (-2e-10) | -240.2 (-4e-11) | 26.86 | 5.37 | 5.850, 4.049 | 0.560 | none |
+| Cyclohexane | 3 | 2.351 (-6e-10) | -549.6 (-4e-09) | 7.28 | 2.43 | 3.176, 0.703 | 1.031 | none |
+| Ethylene | 6 | 2.204 (9e-10) | -189.4 (-3e-09) | 17.64 | 2.94 | 2.772, 1.068 | 1.364 | 1.751 (-13; +4.26) |
+| Ethane | 3 | 2.607 (-1e-08) | -309.6 (3e-09) | 11.42 | 3.81 | 3.071, 1.678 | 1.814 | none |
+| Propane | 6 | 4.703 (5e-11) | -206.1 (9e-10) | 28.82 | 4.80 | 5.321, 3.466 | 2.367 | none |
+| Propylene | 6 | 3.119 (-2e-09) | -183.2 (-2e-09) | 23.02 | 3.84 | 3.669, 2.020 | 2.237 | none |
+| n-Butane | 6 | 3.087 (-7e-10) | -290.1 (6e-10) | 16.64 | 2.77 | 3.958, 1.347 | 1.792 | none |
+| Isobutane | 6 | 1.361 (-8e-09) | -375.6 (-6e-11) | 9.62 | 1.60 | 2.488, -0.893 | 2.058 | 1.520 (-45; +10.75) |
+| Isopentane | 6 | 4.016 (-8e-10) | -206.8 (-2e-09) | 25.43 | 4.24 | 4.637, 2.776 | 2.252 | none |
+| n-Pentane | 6 | 4.149 (-1e-09) | -273.0 (-8e-10) | 21.20 | 3.53 | 4.968, 2.511 | 1.816 | none |
+| Methanol | 3 | 2.409 (-1e-08) | -155.5 (3e-09) | 18.50 | 6.17 | 2.643, 1.943 | 1.925 | none |
+| Ethanol | 6 | 3.998 (8e-10) | -153.3 (-8e-09) | 32.07 | 5.35 | 4.458, 3.078 | 1.928 | 1.606 (-223; +21.27) |
+
+**Table 16.** The search for roots of Eq. (7) at the triple point and the ends of the predicted coexistence branches. *Searched*: the interval of $\rho/\rho_l$ (from 1.001 to the end of the adiabat table, or 1.8) and the grid spacing, with 400 grid points on a table of 220 adiabat states and, in parentheses, 1600 points on 440 states. Every sign change was refined by bisection; every local extremum of the residual $F$ was refined by a bounded minimisation, so that a pair of roots closer than the grid spacing would show as an extremum of the wrong sign; the two gaps between the grid and the ends of the interval were scanned separately. *Roots*: number found with the base and the finer search. *Extrema*: smallest $|F|/RT_t$ at a refined extremum (— where $F$ is monotonic). *Below $\rho_l$*: the lowest density reached on the liquid's adiabat continued below $\rho_l$, and why it stops there (no root was found in any case). *Branch ends*, for $f/2$, $f$ and $2f$: the label of the end and $T-T_t$ and $P$ there; *reaches the requested temperature*: the branch was followed to 2.5 (for $f$, 3) times the compared temperature rise of Table 2 without ending. A repeat with ten times smaller temperature steps and a four times finer density scan gives the same label in every case (23 repeats; largest change of the end temperature 0.001 K).
+
+| Substance | searched: $\rho/\rho_l$; spacing | roots | extrema: min $|F|/RT_t$ | below $\rho_l$: to $\rho/\rho_l$; end | branch end, $f/2$ | branch end, $f$ | branch end, $2f$ |
+|---|---|---|---|---|---|---|---|
+| Neon | 1.001–1.798; 2.0e-03 (5.0e-04) | 1 (1) | — | 0.935; liquid mechanically unstable (spinodal) | search limit: end of the adiabat table, 195.8 K, 3187 MPa | search limit: end of the adiabat table, 207.5 K, 3355 MPa | unstable at $T_t$; $K_T^s\le0$, 0.70 K, 5.0 MPa |
+| Argon | 1.001–1.798; 2.0e-03 (5.0e-04) | 1 (1) | — | 0.958; liquid mechanically unstable (spinodal) | reaches the requested temperature | reaches the requested temperature | fold, 3.86 K, 17.1 MPa |
+| Krypton | 1.001–1.798; 2.0e-03 (5.0e-04) | 1 (1) | 2.67 | 0.947; liquid mechanically unstable (spinodal) | reaches the requested temperature | reaches the requested temperature | unstable at $T_t$; reaches the requested temperature |
+| Nitrogen | 1.001–1.798; 2.0e-03 (5.0e-04) | 1 (1) | — | 0.958; liquid mechanically unstable (spinodal) | reaches the requested temperature | reaches the requested temperature | reaches the requested temperature |
+| Carbon monoxide | 1.001–1.798; 2.0e-03 (5.0e-04) | 1 (1) | 3.32 | 0.939; liquid mechanically unstable (spinodal) | reaches the requested temperature | reaches the requested temperature | unstable at $T_t$; reaches the requested temperature |
+| Oxygen | 1.001–1.251; 6.3e-04 (1.6e-04) | 2 (2) | 2.34 | 0.941; gamma or residual heat capacity not positive | reaches the requested temperature | reaches the requested temperature | reaches the requested temperature |
+| Fluorine | 1.001–1.014; 3.2e-05 (9.0e-06); table ends at 1.0146 with $F/RT_t=0.645$ | 0 (0) | — | 0.992; gamma or residual heat capacity not positive | not compared | not compared | not compared |
+| Methane | 1.001–1.798; 2.0e-03 (5.0e-04) | 1 (1) | — | 0.945; liquid mechanically unstable (spinodal) | reaches the requested temperature | reaches the requested temperature | fold, 5.22 K, 20.7 MPa |
+| Carbon dioxide | 1.001–1.798; 2.0e-03 (5.0e-04) | 1 (1) | — | 0.964; temperature on the adiabat not found | reaches the requested temperature | search limit: end of the adiabat table, 297.4 K, 5430 MPa | reaches the requested temperature |
+| Cyclohexane | 1.001–1.798; 2.0e-03 (5.0e-04) | 1 (1) | 17.02 | 0.939; liquid mechanically unstable (spinodal) | reaches the requested temperature | reaches the requested temperature | reaches the requested temperature |
+| Ethylene | 1.001–1.798; 2.0e-03 (5.0e-04) | 1 (1) | 4.85 | 0.939; gamma or residual heat capacity not positive | reaches the requested temperature | reaches the requested temperature | reaches the requested temperature |
+| Ethane | 1.001–1.798; 2.0e-03 (5.0e-04) | 2 (2) | 10.68 | 0.981; gamma or residual heat capacity not positive | reaches the requested temperature | reaches the requested temperature | reaches the requested temperature |
+| Propane | 1.001–1.798; 2.0e-03 (5.0e-04) | 1 (1) | — | 0.958; temperature on the adiabat not found | reaches the requested temperature | reaches the requested temperature | reaches the requested temperature |
+| Propylene | 1.001–1.798; 2.0e-03 (5.0e-04) | 1 (1) | — | 0.851; gamma or residual heat capacity not positive | reaches the requested temperature | reaches the requested temperature | reaches the requested temperature |
+| n-Butane | 1.001–1.798; 2.0e-03 (5.0e-04) | 2 (2) | 13.38 | 0.973; temperature on the adiabat not found | not compared | not compared | not compared |
+| Isobutane | 1.001–1.798; 2.0e-03 (5.0e-04) | 2 (2) | 6.93 | 0.952; gamma or residual heat capacity not positive | reaches the requested temperature | reaches the requested temperature | unstable at $T_t$; reaches the requested temperature |
+| Isopentane | 1.001–1.798; 2.0e-03 (5.0e-04) | 2 (2) | 13.54 | 0.933; liquid mechanically unstable (spinodal) | reaches the requested temperature | reaches the requested temperature | reaches the requested temperature |
+| n-Pentane | 1.001–1.798; 2.0e-03 (5.0e-04) | 1 (1) | — | 0.905; liquid mechanically unstable (spinodal) | reaches the requested temperature | reaches the requested temperature | reaches the requested temperature |
+| Methanol | 1.001–1.616; 1.5e-03 (3.8e-04) | 1 (1) | — | 0.971; temperature on the adiabat not found | reaches the requested temperature | reaches the requested temperature | reaches the requested temperature |
+| Ethanol | 1.001–1.798; 2.0e-03 (5.0e-04) | 2 (2) | 10.02 | 0.989; temperature on the adiabat not found | reaches the requested temperature | reaches the requested temperature | fold, 49.39 K, 455.5 MPa |
+
+**Table 17.** The eligible crystal volume nearest the triple point for each substance (Table 10), carried to $T_t$ along the closure crystal's own expansion and compression, and what its uncertainty does to the volume change on melting. *u, transport*: the transport correction times the relative error of the closure's expansion, measured where one source gives two temperatures (Table 10: argon, krypton, neon, carbon dioxide, propane) and otherwise taken as the median of those errors, 61 %. *u, measurement*: as recorded in Table 10 (— none recorded, so that the total is a lower bound). $\Delta v=v_l-v_s$ with $v_l$ from the equation of state; the relative uncertainty of $v_s$ is amplified by $v_s/\Delta v$ in $\Delta v$ and hence in the slope of Eq. (1). *Eq. (1)/measured*: the slope that Eq. (1) gives with the carried volume and the enthalpy of fusion of Table 5, divided by the measured initial slope, ± its propagated uncertainty. *Closure/measured*: the closure's predicted slope over the measured one (Table 1). *Closure vs carried*: the closure's crystal volume at the triple point relative to the carried one.
+
+| Substance | state used | reported $v_s$ | carried to $T_t$ | $u$: transport; measurement | $\Delta v$ | $v_s/\Delta v$ | $u(\Delta v)/\Delta v$ (%) | Eq. (1)/measured | closure/measured | closure vs carried (%) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Neon | Ne-A72-19p9, 19.9 K | 13.76 | 14.30 | 0.43; 0.005 | 1.85 | 7.7 | 23 | 1.15 ± 0.27 | 1.09 | -0.70 |
+| Argon | Ar-S73, 83.0 K | 24.59 | 24.63 | 0.0037; 0.0003 | 3.56 | 6.9 | 0.1 | 0.99 ± 0.001 | 1.11 | +1.52 |
+| Krypton | Kr-A72-110, 110.0 K | 29.69 | 30.47 | 1.8; 0.012 | 3.78 | 8.1 | 47 | 1.13 ± 0.53 | 0.98 | -1.96 |
+| Nitrogen | N2-MHB20, 63.1 K | 29.28 | 29.28 | 0.00022; 0.15 | 3.02 | 9.7 | 5.1 | 0.82 ± 0.042 | 0.98 | +1.74 |
+| Oxygen | O2-R78-Vs, 54.4 K | 23.69 | 23.69 | 0; 0.05 | 0.81 | 29.2 | 6.2 | 1.15 ± 0.071 | 0.94 | -0.75 |
+| Methane | CH4-MHB20, 80.0 K | 31.95 | 32.51 | 0.34; 0.32 | 3.03 | 10.7 | 16 | 0.88 ± 0.14 | 1.02 | +1.27 |
+| Carbon dioxide | CO2-M17-195, 195.0 K | 28.11 | 28.37 | 0.13; — | 8.97 | 3.2 | 1.4 (lower bound) | 0.99 ± 0.014 | 1.11 | +3.42 |
+| Cyclohexane | C6H12-BC23, 255.0 K | 99.53 | 100.47 | 0.58; 0.14 | 5.87 | 17.1 | 10 | 0.84 ± 0.085 | 1.00 | +0.93 |
+| Ethylene | C2H4-VNV79, 85.0 K | 37.39 | 38.37 | 0.6; 0.023 | 4.49 | 8.6 | 13 | 1.01 ± 0.13 | 1.02 | +0.15 |
+| Propane | C3H8-SL58, 77.0 K | 57.80 | 58.06 | 0.16; 0.3 | 2.09 | 27.8 | 16 | 1.82 ± 0.3 | 0.87 | -3.91 |
+| Propylene | C3H6-SL58, 77.0 K | 52.20 | 52.66 | 0.28; 0.2 | 2.12 | 24.8 | 16 | 1.57 ± 0.26 | 0.90 | -2.99 |
+| n-Pentane | C5H12-NM64, 128.2 K | 82.05 | 82.63 | 0.35; 0.45 | 11.85 | 7.0 | 4.8 | 0.65 ± 0.031 | 0.69 | +0.74 |
+| Methanol | CH3OH-KDB08, 160.0 K | 32.33 | 32.59 | 0.15; 0.018 | 2.84 | 11.5 | 5.5 | 1.14 ± 0.062 | 1.23 | +0.67 |
+| Ethanol | C2H5OH-J76, 87.0 K | 44.96 | 46.78 | 1.1; 0.06 | 3.91 | 12.0 | 29 | 1.08 ± 0.31 | 1.11 | +0.23 |
+
+**Table 18.** The liquid states that the crystal of Eq. (11) uses along each compared curve. The crystal at density $\rho_s$ takes its reference energy, virial and temperature from the liquid's adiabat at the same density, so that a melting curve evaluated to the top of its compared range (Table 2) uses liquid states up to the largest reference pressure $p_{\mathrm{ref}}$ and temperature $T_{\mathrm{ref}}$ given here. $p_{\max}$, $T_{\max}$: the limits that CoolProp sets for the equation of state (a software cap). *Data*: documented marginal pressure and temperature bounds of the $p\rho T$ observations in the original EOS publication (Table 4), where established (provenance in `data/eos_coverage.csv`). *Supported to*: the melting pressure up to which the liquid on the melting line and every reference state used so far lie within the respective limits (0: already the anchor's reference state lies outside).
+
+| Substance | $p_{\mathrm{ref}}$, max (MPa) | $p_{\mathrm{ref}}/p_{\max}$ | $T_{\mathrm{ref}}$, max (K) | CoolProp limits: $p_{\max}$ (MPa), $T_{\max}$ (K) | data: $p$ (MPa), $T$ (K) | supported to (MPa): CoolProp limits; data |
+|---|---|---|---|---|---|---|
+| Neon | 1568 | 1.57 | 196.3 | 1000, 725 | not established | 589; — |
+| Argon | 1647 | 1.65 | 371.0 | 1000, 2000 | 1050, 673 | 511; 548 |
+| Krypton | 889 | 4.44 | 354.6 | 200, 750 | not established | 0; — |
+| Nitrogen | 1387 | 0.63 | 282.4 | 2200, 2000 | 2200, 1074 | 998; 998 |
+| Carbon monoxide | 367 | 3.67 | 141.5 | 100, 500 | not established | 0; — |
+| Oxygen | 203 | 2.54 | 78.1 | 80, 2000 | not established | 0; — |
+| Methane | 1377 | 1.38 | 354.2 | 1000, 625 | 1000, 623 | 680; 680 |
+| Carbon dioxide | 2113 | 2.64 | 614.7 | 800, 2000 | 800, 1076 | 0; 0 |
+| Cyclohexane | 545 | 2.18 | 534.8 | 250, 700 | not established | 26; — |
+| Ethylene | 528 | 1.76 | 180.9 | 300, 450 | not established | 0; — |
+| Ethane | 1039 | 1.15 | 215.1 | 900, 675 | 900, 675 | 770; 770 |
+| Propane | 1588 | 1.59 | 229.7 | 1000, 650 | 1070, 623 | 482; 543 |
+| Propylene | 1253 | 1.25 | 200.2 | 1000, 575 | not established | 440; — |
+| Isobutane | 860 | 24.56 | 258.4 | 35, 575 | not established | 0; — |
+| Isopentane | 2116 | 2.12 | 352.7 | 1000, 500 | not established | 331; — |
+| n-Pentane | 2323 | 2.98 | 537.8 | 780, 650 | not established | 0; — |
+| Methanol | 1170 | 1.46 | 282.3 | 800, 620 | not established | 440; — |
+| Ethanol | 864 | 3.09 | 256.9 | 280, 650 | not established | 0; — |
+
+**Table 19.** The comparison of Table 11 restricted, pressure by pressure, to the substances whose compared curve is supported up to that pressure (Table 18), with the closure and the two comparison curves evaluated on the same substances. *n*: substances compared in Table 11, and those remaining. *Median*: median absolute error of the predicted temperature rise, per cent, for the closure, the adiabat rule and the adiabat shape with the closure's initial slope (*scaled*). *Closure better*: number of the remaining substances for which the closure's error is smaller than that of the adiabat rule, and than that of the scaled adiabat.
+
+| limits | $P$ (MPa) | $n$: compared; remaining | median: closure; adiabat rule; scaled (%) | closure better than adiabat rule; than scaled |
+|---|---|---|---|---|
+| CoolProp limits | 10 | 18; 10 | 7.1; 20.1; 7.1 | 8; 3 |
+| CoolProp limits | 20 | 18; 10 | 6.9; 20.4; 7.0 | 8; 4 |
+| CoolProp limits | 50 | 16; 9 | 6.6; 21.9; 10.8 | 7; 4 |
+| CoolProp limits | 100 | 14; 9 | 4.2; 22.0; 11.4 | 9; 2 |
+| CoolProp limits | 200 | 13; 9 | 6.4; 22.1; 9.3 | 9; 4 |
+| CoolProp limits | 500 | 11; 5 | 4.1; 22.9; 7.5 | 5; 2 |
+| original EOS data bounds | 10 | 18; 5 | 4.0; 20.1; 4.2 | 4; 1 |
+| original EOS data bounds | 20 | 18; 5 | 3.5; 19.9; 3.8 | 4; 2 |
+| original EOS data bounds | 50 | 16; 5 | 2.9; 19.1; 2.9 | 4; 2 |
+| original EOS data bounds | 100 | 14; 5 | 4.2; 18.9; 1.6 | 5; 1 |
+| original EOS data bounds | 200 | 13; 5 | 6.4; 20.6; 2.6 | 5; 3 |
+| original EOS data bounds | 500 | 11; 5 | 4.1; 22.9; 7.5 | 5; 3 |
+
+**Table 20.** The geometric mean of the ratio of predicted to measured initial slope, and the r.m.s. logarithmic deviation, for the primary cohort ($n=19$), with 95 % bootstrap intervals that resample substances, the experiments behind the measured slopes, or families of fluids. Each bootstrap sample draws clusters with replacement and pools all substances of the drawn clusters. The experiment behind each slope is recorded in `data/melting_sources.csv` and listed below the table.
+
+| resampled unit | clusters | largest cluster | geometric mean [95 % interval] | r.m.s. log. deviation [95 % interval] |
+|---|---|---|---|---|
+| substance | 19 | 1 | 1.016 [0.933, 1.127] | 0.213 [0.093, 0.325] |
+| experiment | 9 | 6 | 1.016 [0.984, 1.090] | 0.213 [0.059, 0.306] |
+| family of fluids | 6 | 7 | 1.016 [0.980, 1.079] | 0.213 [0.067, 0.290] |
+
+*Experiments.* Reeves, Scott and Babb (Oklahoma): isobutane, isopentane, n-butane, n-pentane, propane, propylene (0.961); NBS Boulder melting apparatus: carbon monoxide, ethane, ethylene, methane, oxygen (0.994); Hardy, Crawford and Daniels (Harvard): argon, krypton (1.039); Clusius (Zurich) and later data: carbon dioxide (1.113); Mills and Grilly (Los Alamos): nitrogen (0.984); Sun, Schouten, Trappeniers and Biswas (Amsterdam): ethanol (1.111); cyclohexane: basis not established: cyclohexane (1.003); methanol: basis not established: methanol (1.232); neon: Clausius-Clapeyron from a handbook solid density: neon (1.088).

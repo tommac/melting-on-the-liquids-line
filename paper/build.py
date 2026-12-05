@@ -1,4 +1,4 @@
-"""Assemble the manuscript (Version 3).
+"""Assemble the manuscript (Version 4).
 
   paper_src.md  +  results/statistics.json  +  results/tables.md  +  references.bib
         ->  paper.md                              complete Markdown manuscript, numbers and references resolved
@@ -35,13 +35,17 @@ FILES_TEXT = (
     "phase rules and writes the calorimetric inputs; `analysis/hsi.py` is the model; `analysis/run_all.py` treats all substances; "
     "`analysis/blind_aromatics.py` and `analysis/consistency.py` produce the out-of-sample and consistency tests; "
     "`analysis/volume_evidence.py` computes the closure's values for the independent volumes of Table 10, which are transcribed "
-    "in `data/volume_evidence.csv`; `analysis/summary_stats.py` computes every statistic quoted in the text; `analysis/make_tables.py`, `analysis/make_figures.py` "
+    "with their attributes in `data/volume_evidence.csv`; `analysis/revision4.py` computes the checks added in Version 4 (Tables 15, 16 and 18); "
+    "`analysis/summary_stats.py` computes every statistic quoted in the text; `analysis/make_tables.py`, `analysis/make_figures.py` "
     "and `paper/build.py` assemble the manuscript, in which no number is typed by hand. Inputs are in `data/`, outputs in `results/`, "
     "and the software environment is recorded in `requirements.txt`. `anc/verify.py` is an independent implementation that needs "
     "only the Python standard library: it evaluates the equations of state term by term from the coefficients in "
-    "`data/eos_coefficients.json`, recomputes Tables 1 and 2, the bulk moduli at the selected roots, the melting temperatures at 100 and 500 MPa, "
-    "the out-of-sample points and the closure's crystal volumes and melting pressures of Table 10 with the results derived from them, re-runs the statistics code on the per-substance results and checks every number quoted in this text; "
-    "Table 14 lists what it recomputes independently and what it does not. The first version of the paper, its code and its results are kept "
+    "`data/eos_coefficients.json`, recomputes Tables 1 and 2, the bulk moduli at the selected roots and their derivative with respect to $f$, "
+    "the roots of Eq. (7), the melting temperatures at 100 and 500 MPa, the out-of-sample points and the closure's crystal volumes and melting "
+    "pressures of Table 10 with the results derived from them, recomputes the headline statistics with its own arithmetic, re-runs the statistics "
+    "code on the per-substance results, checks every number quoted in this text and the sentence-level claims listed in `anc/claims.json`, and "
+    "compares the submission text with the manuscript. `anc/manifest.json` lists the files of this revision with their hashes and the checks the "
+    "replay must run; a skipped check fails it. Table 14 lists what it recomputes independently and what it does not. The first version of the paper, its code and its results are kept "
     "in `archive/v1/`.")
 DEFAULT_AVAILABILITY = FILES_TEXT + " *The code is not yet public; the address of the repository will be given here at submission.*"
 DEFAULT_AI = (
@@ -306,11 +310,16 @@ LAYOUT = {
     7: ([0.13, 0.06, 0.12, 0.06, 0.08, 0.08, 0.07, 0.09, 0.09, 0.11, 0.11], True),
     8: ([0.12, 0.15, 0.04, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.07, 0.07], True),
     9: ([0.11, 0.19, 0.06, 0.06, 0.07, 0.07, 0.14, 0.09, 0.21], True),
-    10: ([0.10, 0.17, 0.10, 0.33, 0.10, 0.07, 0.13], True),
+    10: ([0.09, 0.12, 0.095, 0.22, 0.17, 0.09, 0.08, 0.07, 0.065], True),
     11:([0.31, 0.115, 0.115, 0.115, 0.115, 0.115, 0.115], False),
     12: ([0.14, 0.172, 0.172, 0.172, 0.172, 0.172], False),
     13: ([0.42, 0.05, 0.1, 0.1, 0.09, 0.09, 0.09], False),
     14: ([0.19, 0.22, 0.2, 0.17, 0.22], True),
+    15: ([0.16, 0.10, 0.12, 0.12, 0.12, 0.13, 0.12, 0.12], True),
+    16: ([0.14, 0.15, 0.24, 0.15, 0.15, 0.17], True),
+    17: ([0.12, 0.14, 0.07, 0.07, 0.13, 0.06, 0.07, 0.08, 0.09, 0.08, 0.09], True),
+    18: ([0.15, 0.13, 0.12, 0.13, 0.16, 0.14, 0.17], True),
+    19: ([0.22, 0.12, 0.18, 0.25, 0.23], False),
     0: ([0.16, 0.13, 0.12, 0.11, 0.18, 0.14, 0.16], False),          # blind test (unnumbered)
 }
 
@@ -325,6 +334,8 @@ def retable(mt):
     caption, group, cols, body, close = mt.group(1) or "", mt.group(3) or "", mt.group(4), mt.group(5), mt.group(6) or ""
     number = int(mt.group(2)) if mt.group(2) else 0
     fr, land = LAYOUT.get(number, LAYOUT[0])
+    if number == 0 and "phase; isotopologue; preparation" in body:
+        fr, land = LAYOUT[10]
     if len(cols) != len(fr):
         fr = [1.0 / len(cols)] * len(cols)
     block = caption + group + r"\begin{longtable}[]{" + spec(fr) + "}" + body + r"\end{longtable}" + close
@@ -340,6 +351,10 @@ tex = re.sub(r"(\\textbf\{Table (\d+)\.\}[^\n]*\n\n)?(\{\\def\\LTcaptype\{none\}
 # 4 December 2026). Nothing in the text points to these labels, so the PDF's text and layout are unchanged.
 tex, n_items = re.subn(r"(\\bibitem\[\\citeproctext\]\{)ref-", r"\1", tex)
 assert n_items and "{ref-" not in tex, "unexpected reference labels in the LaTeX output"
+# The legacy SICI DOI contains angle brackets that LaTeX escapes. Use the index link in the
+# rendered reference and keep the full DOI in the accompanying BibTeX record.
+legacy_doi = r"https://doi.org/10.1002/(SICI)1521-3773(19990401)38:7\textless988::AID-ANIE988\textgreater3.0.CO;2-0"
+tex = tex.replace(legacy_doi, r"\href{https://pubmed.ncbi.nlm.nih.gov/29711877/}{PubMed 29711877}")
 # The text font has no glyph for U+2032 (the prime of "Eq. (6′)"); Versions 1-2 lost it in the PDF. Set it as a math prime.
 tex = tex.replace("′", "\\ensuremath{'}")
 open(os.path.join(HERE, "paper.tex"), "w", encoding="utf-8").write(tex)

@@ -25,14 +25,14 @@ functions, the whole melting curve. Nothing is fitted.
 | Test | Result |
 |---|---|
 | Initial slope of the melting line, all {{slope.all.closure.n}} solved substances (primary cohort) | geometric-mean ratio predicted/measured {{slope.all.closure.gm|.2f}} (95 % interval {{slope.all.closure.gm_ci.0|.2f}}–{{slope.all.closure.gm_ci.1|.2f}}); r.m.s. log deviation {{slope.all.closure.rms_log|.2f}} ({{slope.all.closure.rms_log_ci.0|.2f}}–{{slope.all.closure.rms_log_ci.1|.2f}}); {{slope.all.closure.within15}} of {{slope.all.closure.n}} within ±15 % |
-| Same without isobutane, whose published melting correlation fails a consistency screen (isobutane alone: ratio {{sub.IsoButane.ratio|.2f}}) | {{slope.screened.closure.gm|.2f}}; {{slope.screened.closure.rms_log|.2f}}; {{slope.screened.closure.within15}} of {{slope.screened.closure.n}} |
+| Same without isobutane, whose published melting correlation implies a decrease in liquid density along coexistence (isobutane alone: ratio {{sub.IsoButane.ratio|.2f}}) | {{slope.screened.closure.gm|.2f}}; {{slope.screened.closure.rms_log|.2f}}; {{slope.screened.closure.within15}} of {{slope.screened.closure.n}} |
 | Same, {{slope.class_A.closure.n}} substances whose measured slope rests on data near the triple point (class A) | {{slope.class_A.closure.gm|.2f}}; {{slope.class_A.closure.rms_log|.2f}}; {{slope.class_A.closure.within15}} of {{slope.class_A.closure.n}} |
 | Liquid-only "adiabat rule" (first order; known), primary cohort | {{slope.all.adiabat_rule.gm|.2f}}; {{slope.all.adiabat_rule.rms_log|.2f}}; {{slope.all.adiabat_rule.within15}} of {{slope.all.adiabat_rule.n}} |
 | Melting curves, {{curves.all.n}} substances (primary cohort), endpoint pressures {{curves.all.Pcap_min_MPa|.0f}}–{{curves.all.Pcap_max_MPa|.0f}} MPa, no melting-curve input | median error of the predicted melting-point rise {{curves.all.closure_median_abs_pct|.0f}} % (interval {{curves.all.closure_median_abs_pct_ci.0|.0f}}–{{curves.all.closure_median_abs_pct_ci.1|.0f}} %); adiabat rule {{curves.all.adiabat_median_abs_pct|.0f}} %; the adiabat's shape scaled to the closure's initial slope {{curves.all.scaled_cap_median_abs_pct|.0f}} %, so most of the gain is the initial slope |
 | Independent crystal volumes (Table 10 of the paper) | {{volume_evidence.crystal.n_substances}} substances, median difference {{volume_evidence.crystal.median_abs_pct|.1f}} % at the state of the measurement; for argon and carbon dioxide the measured crystal volumes side with the measured slopes (predicted crystal {{volume_evidence.crystal.argon.closure_excess_pct|.1f}} and {{volume_evidence.crystal.co2.closure_excess_min_pct|.0f}}–{{volume_evidence.crystal.co2.closure_excess_max_pct|.0f}} % too large); propane's values fall into two groups {{volume_evidence.propane.groups_differ_pct|.0f}} % apart; none found for isobutane |
 | Out-of-sample: benzene 25 °C, toluene 0 and 25 °C (Osugi et al. 1968) | predicted rise of the melting point too large by {{blind.rise_min|.0f}}–{{blind.rise_max|.0f}} % at 69–843 MPa (melting temperature high by {{blind.errT_min|.1f}}–{{blind.errT_max|.1f}} %) |
 | Propagated input uncertainty of a predicted slope | median {{budget.u_pred_median_pct|.0f}} % with the assumed input uncertainties and no correlation between them; {{budget_correlations.u_pred_median_min_pct|.0f}}–{{budget_correlations.u_pred_median_max_pct|.0f}} % for any correlations between them (−1 to +1); a second published equation of state changes the slope by {{eos_alternatives._summary.min_abs_pct|.1f}}–{{eos_alternatives._summary.max_abs_pct|.0f}} % (3 fluids) |
-| Hydrogen, water; fluorine | outside the domain of the theory (γ < 0 at the triple point), rejected before any comparison; fluorine: no solution |
+| Hydrogen, water; fluorine | fail the liquid-derivative screen (γ < 0 at the triple point); no fluorine root found over the searched interval |
 | C4–C5 alkanes | slopes underestimated (ratios {{sub.n-Butane.ratio|.2f}}, {{sub.Isopentane.ratio|.2f}}, {{sub.n-Pentane.ratio|.2f}}); rise at high pressure overestimated (up to {{sub.n-Pentane.rise_pct|+.0f}} %) |
 
 ## What this is and is not
@@ -50,6 +50,10 @@ functions, the whole melting curve. Nothing is fitted.
 - It does **not** predict melting points or heats of fusion. It takes both as input.
 - Typical accuracy is about 10 % in the initial slope for small rigid molecules. It is worse for chain molecules and
   does not apply to hydrogen or water.
+
+## What changed in version 4
+
+This revision addresses the certXiv v2 referee report. The primary benchmarks retain 19 initial slopes and 18 melting curves. The revision corrects the derivation of the solid bulk modulus, checks the derivative at each selected anchor, and reports the finite density and temperature searches used to assess the branches. It adds the 120 K isobutane liquid-state comparison, the methanol comparison with the secondary compilation of the ultrasonic data, and the eligible n-pentane and propylene crystal-volume measurements. Tables 18 and 19 give the per-fluid reference-adiabat limits and paired comparisons within the documented coverage. The manifest and recorded replay identify the exact files and checks for this revision.
 
 ## What changed in version 3
 

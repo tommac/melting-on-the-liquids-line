@@ -665,3 +665,360 @@ def melting_curve_track(liq: Liquid, cr: Crystal, mc, n_points: int = 8) -> list
                         KT_crystal=crystal_KT(cr, rs, T), KT_liquid=float(l["KT"]), rho_s_over_table_end=rs / cr.ad.rho[-1],
                         p_over_pmax=p / liq.pmax, T_over_Tmax=T / liq.AS.Tmax(), other_roots=others))
     return out
+
+
+# ================================================================================================
+# Additions for Version 4.  They call the functions above and change none of them.
+#   - the bulk modulus of the crystal of Eq. (11) analytically, and its derivative with respect to f (Proposition 3);
+#   - what is imposed and what is not at the anchor; the coexistence Jacobian;
+#   - a documented search for the roots of Eq. (7): both ends of the interval, refined extrema of the residual, finer
+#     grids, and densities below the liquid's;
+#   - the end of a predicted branch with explicit labels, and the two solutions at a fold.
+# ================================================================================================
+
+_AS_LIQUID = {}
+
+
+def liquid_props_1phase(liq: Liquid, rho: float, T: float) -> dict:
+    """Liquid.props() with the phase imposed (CoolProp iphase_liquid), i.e. the Helmholtz function itself.  Without it
+    CoolProp's phase determination returns saturation values for a density below the saturated liquid's at T, and below
+    the triple-point temperature it does so along an extrapolated saturation curve: a step to lower density from the
+    triple-point liquid (a central difference there, or the adiabat traced downward) would read the saturation pressure.
+    At the states used by the functions above (rho >= the saturated liquid's density, T >= Tt) the two agree."""
+    AS = _AS_LIQUID.get(liq.name)
+    if AS is None:
+        AS = CP.AbstractState("HEOS", liq.name)
+        AS.specify_phase(CP.iphase_liquid)
+        _AS_LIQUID[liq.name] = AS
+    R = liq.R
+    AS.update(CP.DmolarT_INPUTS, rho, T)
+    a = R * T * AS.alphar()
+    u = R * T * AS.tau() * AS.dalphar_dTau()
+    p = AS.p()
+    W = p / rho - R * T
+    cv = AS.cvmolar() - (AS.cp0molar() - R)
+    dpdT = AS.first_partial_deriv(CP.iP, CP.iT, CP.iDmolar)
+    KT = rho * AS.first_partial_deriv(CP.iP, CP.iDmolar, CP.iT)
+    gam = (dpdT - rho * R) / (rho * cv)
+    return dict(a=a, u=u, W=W, p=p, s=(u - a) / T, cv=cv, gam=gam, betaV=dpdT, KT=KT, mu=a + W)
+
+
+def adiabat_derivatives(ad: AdiabatTable, rho: float) -> dict:
+    """The adiabat functions at rho and their derivatives with respect to ln(rho), from the splines of AdiabatTable:
+    h = T_ad, psi = dln h/dln rho (equal to gamma on an exact adiabat, Eq. 4), g = U_ad, W = W_ad, k1 = dW_ad/dln rho,
+    gam = gamma_ad, gp = dgamma_ad/dln rho."""
+    x = math.log(rho)
+    return dict(h=float(ad.h(rho)), psi=float(ad._h(x, 1)), g=float(ad.g(rho)), W=float(ad.W_ad(rho)),
+                k1=float(ad._W(x, 1)), gam=float(ad.gamma(rho)), gp=float(ad._gam(x, 1)))
+
+
+def crystal_KT_analytic(cr: Crystal, rho: float, T: float) -> float:
+    """K_T = (dp/dln rho)_T of the crystal of Eq. (11), differentiated analytically through the splines' own derivatives:
+        p   = rho [R T + W_ad + gamma B],          B = c1 h + f R T/2
+        K_T = p + rho [k1 + gamma' B + gamma c1 psi h]
+    (k1 = dW_ad/dln rho, gamma' = dgamma/dln rho, psi = dln h/dln rho).  crystal_KT() is the central difference of the
+    same pressure."""
+    d = adiabat_derivatives(cr.ad, rho)
+    R = cr.liq.R
+    B = cr.c1 * d["h"] + 0.5 * cr.f * R * T
+    p = rho * (R * T + d["W"] + d["gam"] * B)
+    return float(p + rho * (d["k1"] + d["gp"] * B + d["gam"] * cr.c1 * d["psi"] * d["h"]))
+
+
+def crystal_KT_df(cr: Crystal, rho: float, T: float, rho_s: float) -> float:
+    """dK_T/df of the crystal of Eq. (11) at fixed (rho, T) when c1 and c0 are refitted for each f at the anchor
+    (rho_s, Tt), as Crystal() does: c1 h_s = U_s* - g_s - f R Tt/2, so dc1/df = -R Tt/(2 h_s) and
+        dK_T/df = (rho R/2) [ (gamma + gamma') (T - Tt h/h_s) - gamma psi Tt h/h_s ].
+    At the anchor (rho_s, Tt) the first term vanishes and dK_T/df = -rho_s gamma_s psi_s R Tt/2, which is
+    -rho_s gamma_s^2 R Tt/2 on an exact adiabat (psi = gamma).  K_T is affine in f: K_T(f) = K_T(0) + f dK_T/df."""
+    d = adiabat_derivatives(cr.ad, rho)
+    R, Tt = cr.liq.R, cr.liq.Tt
+    q = d["h"] / float(cr.ad.h(rho_s))
+    return float(0.5 * rho * R * ((d["gam"] + d["gp"]) * (T - Tt * q) - d["gam"] * d["psi"] * Tt * q))
+
+
+def coexistence_jacobian(liq: Liquid, cr: Crystal, rl: float, rs: float, T: float, h: float = 1e-6) -> dict:
+    """Jacobian of the coexistence equations  F1 = p_l(rho_l) - p_s(rho_s),  F2 = mu_l(rho_l) - mu_s(rho_s)  (molar
+    chemical potentials, ideal parts included) with respect to (ln rho_l, ln rho_s) at temperature T, by central
+    differences, and its value for free energies that obey Gibbs-Duhem, (dmu/dln rho)_T = (dp/dln rho)_T / rho:
+        det J = -K_l K_s/rho_s + K_s K_l/rho_l = K_l K_s (1/rho_l - 1/rho_s).
+    It vanishes only where a bulk modulus vanishes or the two densities are equal: a fold of the coexistence branch
+    (two solutions meeting as T varies) therefore requires K_s = 0 when K_l > 0 and rho_s > rho_l.  The liquid is
+    evaluated with its phase imposed (liquid_props_1phase), since at the triple point a step to lower density enters
+    the saturation dome."""
+    R = liq.R
+
+    def pl(r):
+        return liquid_props_1phase(liq, r, T)["p"]
+
+    def mul(r):
+        return R * T * math.log(r) + liquid_props_1phase(liq, r, T)["mu"]
+
+    def ps(r):
+        return float(cr.p(r, T))
+
+    def mus(r):
+        return R * T * math.log(r) + float(cr.mu(r, T))
+    e = math.exp(h)
+    J11 = (pl(rl * e) - pl(rl / e)) / (2 * h)
+    J21 = (mul(rl * e) - mul(rl / e)) / (2 * h)
+    J12 = -(ps(rs * e) - ps(rs / e)) / (2 * h)
+    J22 = -(mus(rs * e) - mus(rs / e)) / (2 * h)
+    Kl, Ks = float(liq.props(rl, T)["KT"]), crystal_KT_analytic(cr, rs, T)
+    det_an = Kl * Ks * (1 / rl - 1 / rs)
+    det_num = J11 * J22 - J12 * J21
+    return dict(det_numeric=float(det_num), det_analytic=float(det_an), K_liquid=Kl, K_crystal=Ks,
+                gibbs_duhem_liquid=float(J21 * rl / J11 - 1), gibbs_duhem_crystal=float(J22 * rs / J12 - 1))
+
+
+def anchor_report(liq: Liquid, ad: AdiabatTable, tc: TripleClosure, f: float, delta: float = 0.25) -> dict:
+    """What holds at the anchor (rho_s, Tt) for the crystal of Eq. (11) built on the root tc.rho_s (Proposition 3).
+
+    Imposed by the construction, for every f: the crystal's pressure there is pt (p_res, from Eq. 7 through c1), its
+    chemical potential equals the liquid's (mu_res, from c0), and therefore its entropy of fusion is Hfus/Tt (dS_res) and
+    the Clapeyron slope of any coexistence line through the anchor is Hfus/(Tt dV).  Not imposed: mechanical stability.
+    K_T of the crystal by central difference (crystal_KT) and analytically (crystal_KT_analytic); dK_T/df analytically
+    (crystal_KT_df) and by a central difference in f of crystal_KT with c1 and c0 refitted (Crystal(f +- delta)); K_T
+    at f = 0 and f_star = -K_T(0)/(dK_T/df), the f above which the anchor crystal is mechanically unstable.  Also every
+    other crystal density in the tabulated range at which the crystal's pressure on the isotherm Tt is pt, with its
+    chemical potential relative to the anchor's (negative would mean a crystal state of lower Gibbs energy at the triple
+    point), and the coexistence Jacobian at the anchor."""
+    R, Tt, rl, rs = liq.R, liq.Tt, liq.rho0, tc.rho_s
+    l0 = liq.props(rl, Tt)
+    Hfus = l0["u"] - tc.u_s + liq.pt * tc.dV
+    cr = Crystal(liq, ad, tc, f)
+    p_res = (float(cr.p(rs, Tt)) - liq.pt) / (rs * R * Tt)
+    mu_res = (R * Tt * math.log(rl / rs) + l0["mu"] - float(cr.mu(rs, Tt))) / (R * Tt)
+    dS = (l0["s"] - float(cr.s(rs, Tt))) + R * math.log(rs / rl)
+    K_fd, K_an = crystal_KT(cr, rs, Tt), crystal_KT_analytic(cr, rs, Tt)
+    dKdf_an = crystal_KT_df(cr, rs, Tt, rs)
+    dKdf_fd = (crystal_KT(Crystal(liq, ad, tc, f + delta), rs, Tt) - crystal_KT(Crystal(liq, ad, tc, f - delta), rs, Tt)) / (2 * delta)
+    d = adiabat_derivatives(ad, rs)
+    dKdf_ideal = -0.5 * rs * d["gam"] ** 2 * R * Tt
+    K0 = crystal_KT(Crystal(liq, ad, tc, 0.0), rs, Tt)
+    # other crystal states at (Tt, pt)
+    grid = np.linspace(rl * 1.0005, ad.rho[-1] * 0.995, 800)
+    pv = np.array([float(cr.p(r, Tt)) - liq.pt for r in grid])
+    others = []
+    mu_anchor = R * Tt * math.log(rs) + float(cr.mu(rs, Tt))
+    for i in np.where(np.sign(pv[:-1]) * np.sign(pv[1:]) < 0)[0]:
+        r = brentq(lambda z: float(cr.p(z, Tt)) - liq.pt, grid[i], grid[i + 1], xtol=1e-12 * rl)
+        if abs(r / rs - 1) < 1e-6:
+            continue
+        others.append(dict(rho_ratio=r / rl, KT_crystal=crystal_KT_analytic(cr, r, Tt),
+                           dmu_vs_anchor=(R * Tt * math.log(r) + float(cr.mu(r, Tt)) - mu_anchor) / (R * Tt)))
+    jac = coexistence_jacobian(liq, cr, rl, rs, Tt)
+    return dict(f=f, p_res=p_res, mu_res=mu_res, dS_model_R=dS / R, dS_res=(dS - Hfus / Tt) / R,
+                KT_fd=K_fd, KT_analytic=K_an, KT_rel_diff=K_an / K_fd - 1,
+                dKdf_analytic=dKdf_an, dKdf_fd=dKdf_fd, dKdf_rel_diff=dKdf_an / dKdf_fd - 1, dKdf_ideal=dKdf_ideal,
+                psi_over_gamma=d["psi"] / d["gam"] - 1, KT_f0=K0, f_star=-K0 / dKdf_an, f_star_over_f=-K0 / dKdf_an / f,
+                gamma_s=d["gam"], gamma_prime_s=d["gp"], k1_s=d["k1"], Us_minus_g=tc.u_s - d["g"],
+                KT_liquid=float(l0["KT"]), other_states_at_pt=others, jacobian=jac)
+
+
+def closure_root_search(liq: Liquid, ad: AdiabatTable, Hfus: float, n_grid: int = 400, lo: float = 1.001,
+                        hi: float = 0.999, n_edge: int = 200) -> dict:
+    """The search of close_triple_point() and closure_roots() made explicit.  Interval [lo rho_l, hi rho_end] (rho_end:
+    last density of the adiabat table) and its grid spacing; F/(R Tt) at rho_l (= Hfus/(R Tt) exactly), at both ends of
+    the interval and at rho_end; sign changes in the two gaps [rho_l, lo rho_l] and [hi rho_end, rho_end] (n_edge points
+    each); every sign change on the grid refined by brentq; every interior local extremum of F on the grid refined by
+    bounded minimisation (of F at a minimum, of -F at a maximum), with F there: two roots closer together than the grid
+    spacing would show as a refined minimum below zero (or maximum above zero) between grid points of equal sign."""
+    from scipy.optimize import minimize_scalar
+    F = closure_function(liq, ad, Hfus)
+    RT, rl, re = liq.R * liq.Tt, liq.rho0, float(ad.rho[-1])
+    grid = np.linspace(rl * lo, re * hi, n_grid)
+    v = np.array([F(r) for r in grid])
+    roots = [float(brentq(F, grid[i], grid[i + 1], xtol=1e-12 * rl) / rl)
+             for i in np.where(np.sign(v[:-1]) * np.sign(v[1:]) < 0)[0]]
+    extrema = []
+    for i in range(1, n_grid - 1):
+        if (v[i] - v[i - 1]) * (v[i + 1] - v[i]) >= 0:
+            continue
+        kind = "min" if v[i] < v[i - 1] else "max"
+        s = 1.0 if kind == "min" else -1.0
+        m = minimize_scalar(lambda r: s * F(r), bounds=(grid[i - 1], grid[i + 1]), method="bounded",
+                            options=dict(xatol=1e-10 * rl))
+        Fm = s * float(m.fun)
+        extrema.append(dict(rho_ratio=float(m.x / rl), kind=kind, F_grid=float(v[i] / RT), F_refined=Fm / RT,
+                            hidden_pair=int(np.sign(Fm) != np.sign(v[i]) and np.sign(v[i - 1]) == np.sign(v[i + 1]))))
+
+    def edge(a, b):
+        e = np.array([F(r) for r in np.linspace(a, b, n_edge)])
+        return int(np.sum(np.sign(e[:-1]) * np.sign(e[1:]) < 0)), float(np.min(np.abs(e)) / RT)
+    lo_changes, lo_min = edge(rl * (1 + 1e-9), rl * lo)
+    hi_changes, hi_min = edge(re * hi, re * (1 - 1e-9))
+    return dict(n_grid=n_grid, interval=[lo, re * hi / rl], spacing=float((grid[1] - grid[0]) / rl), rho_end_ratio=re / rl,
+                n_table=len(ad.rho), F_at_rho_l=F(rl * (1 + 1e-12)) / RT, Hfus_over_RT=Hfus / RT, F_lo=float(v[0] / RT),
+                F_hi=float(v[-1] / RT), F_end=F(re * (1 - 1e-12)) / RT, roots=roots, extrema=extrema,
+                n_hidden_pairs=sum(e["hidden_pair"] for e in extrema),
+                min_abs_F_extrema=min([abs(e["F_refined"]) for e in extrema], default=None),
+                gap_lo_sign_changes=lo_changes, gap_lo_min_abs_F=lo_min, gap_hi_sign_changes=hi_changes,
+                gap_hi_min_abs_F=hi_min)
+
+
+def build_adiabat_down(liq: Liquid, rho_min_ratio: float = 0.75, n: int = 120) -> tuple:
+    """The configurational adiabat through the triple-point liquid traced towards LOWER density (expanded, supercooled
+    liquid), with the stopping rules of build_adiabat() and a mechanical one: the liquid's K_T must stay positive.  The
+    liquid is evaluated with its phase imposed (liquid_props_1phase): these states lie below the triple-point
+    temperature, where CoolProp's phase determination would return values on an extrapolated saturation curve.
+    Returns (AdiabatTable in increasing density ending at the triple-point liquid, lowest density ratio reached, reason)."""
+    l0 = liquid_props_1phase(liq, liq.rho0, liq.Tt)
+    s0 = l0["s"]
+    rows = [(liq.rho0, liq.Tt, l0["u"], l0["W"], l0["gam"], l0["p"])]
+    Tprev, reason = liq.Tt, "requested end"
+    for rho in np.linspace(liq.rho0, liq.rho0 * rho_min_ratio, n)[1:]:
+        try:
+            T = brentq(lambda t: liquid_props_1phase(liq, rho, t)["s"] - s0, Tprev * 0.95, Tprev * 1.001,
+                       xtol=1e-9, rtol=1e-12)
+            q = liquid_props_1phase(liq, rho, T)
+        except Exception:
+            reason = "temperature on the adiabat not found"
+            break
+        if not all(np.isfinite([q["u"], q["W"], q["gam"], q["KT"]])):
+            reason = "non-finite liquid properties"
+            break
+        if q["gam"] <= 0 or q["cv"] <= 0:
+            reason = "gamma or residual heat capacity not positive"
+            break
+        if q["KT"] <= 0:
+            reason = "liquid mechanically unstable (spinodal)"
+            break
+        rows.append((rho, T, q["u"], q["W"], q["gam"], q["p"]))
+        Tprev = T
+    rows = rows[::-1]
+    if len(rows) < 5:                                    # too short to tabulate
+        return None, rows[0][0] / liq.rho0, reason
+    return AdiabatTable(*map(np.array, zip(*rows))), rows[0][0] / liq.rho0, reason
+
+
+def closure_roots_below(liq: Liquid, Hfus: float, rho_min_ratio: float = 0.75, n: int = 120, n_grid: int = 400) -> dict:
+    """Roots of Eq. (7) at densities BELOW the triple-point liquid's (a crystal less dense than its liquid), which the
+    search of close_triple_point() excludes: Eq. (7) on the adiabat traced downward (build_adiabat_down), on n_grid
+    points between the lowest density reached and 0.999 rho_l.  Returns the range searched, why it ends, the sign
+    changes found and the smallest F/(R Tt) on the grid."""
+    ad, rmin, reason = build_adiabat_down(liq, rho_min_ratio, n)
+    out = dict(rho_min_ratio=rmin, end_reason=reason, n_table=0 if ad is None else len(ad.rho))
+    if ad is None:
+        out.update(roots=[], F_min=None)
+        return out
+    F = closure_function(liq, ad, Hfus)
+    grid = np.linspace(ad.rho[0] * 1.001, liq.rho0 * 0.999, n_grid)
+    v = np.array([F(r) for r in grid]) / (liq.R * liq.Tt)
+    idx = np.where(np.sign(v[:-1]) * np.sign(v[1:]) < 0)[0]
+    out.update(roots=[float(brentq(F, grid[i], grid[i + 1]) / liq.rho0) for i in idx], F_min=float(np.min(v)),
+               F_min_at=float(grid[int(np.argmin(v))] / liq.rho0), p_min=float(np.min(ad.p)), T_min=float(np.min(ad.T)))
+    return out
+
+
+BRANCH_LABELS = {
+    "continues": "reaches the requested temperature",
+    "end of the tabulated adiabat": "search limit: crystal density reaches the end of the adiabat table",
+    "branch merges with another root": "fold: merges with a second solution",
+    "crystal mechanically unstable": "crystal mechanically unstable (K_T <= 0)",
+    "solver": "unresolved solver failure",
+}
+
+
+def melting_branch_end_v4(liq: Liquid, cr: Crystal, tc: TripleClosure, T_lim: float, dT_min: float = 1e-3,
+                          n_scan: int = 90, step0: float = 1 / 100, step_max: float = 1 / 50) -> dict:
+    """melting_branch_end() with its steps as options (step0 and step_max as fractions of T_lim - Tt, dT_min in K,
+    n_scan points in the scan of coexistence states), the crystal's analytic K_T and the coexistence Jacobian at the
+    last converged state, and the explicit label of BRANCH_LABELS.  With the defaults it follows the same path."""
+    R = liq.R
+    rho_cap = cr.ad.rho[-1] * 0.995
+
+    def solve(T, guess):
+        def eqs(z):
+            rl, rs = z
+            if rs >= rho_cap or rl <= 0 or rs <= rl:
+                return [1e3, 1e3]
+            l = liq.props(rl, T)
+            return [(l["p"] - cr.p(rs, T)) / (rl * R * T), (R * T * math.log(rl / rs) + l["mu"] - cr.mu(rs, T)) / (R * T)]
+        try:
+            sol, info, ier, _ = fsolve(eqs, guess, full_output=True, xtol=1e-11)
+        except Exception:
+            return None
+        if ier != 1 or max(abs(v) for v in info["fvec"]) > 1e-7:
+            return None
+        return sol
+
+    T, z = liq.Tt, np.array([liq.rho0, tc.rho_s])
+    step = (T_lim - liq.Tt) * step0
+    path = [(T, liq.pt, z[0], z[1])]
+    while T < T_lim:
+        Tn = min(T + step, T_lim)
+        sol = solve(Tn, z)
+        if sol is None:
+            step /= 2
+            if step < dT_min:
+                break
+            continue
+        T, z = Tn, sol
+        path.append((T, float(liq.props(z[0], T)["p"]), z[0], z[1]))
+        step = min(step * 1.5, (T_lim - liq.Tt) * step_max)
+    T_last, p_last, rl_last, rs_last = path[-1]
+    jac = coexistence_jacobian(liq, cr, rl_last, rs_last, T_last)
+    out = dict(T_end=T_last, p_end=p_last, rho_s_end_ratio=rs_last / liq.rho0, rho_l_end_ratio=rl_last / liq.rho0,
+               rho_s_over_table_end=rs_last / cr.ad.rho[-1], KT_crystal_end=jac["K_crystal"], KT_liquid_end=jac["K_liquid"], det_J_end=jac["det_numeric"],
+               det_J_end_analytic=jac["det_analytic"], p_end_over_pmax=p_last / liq.pmax, n_steps=len(path),
+               min_KT_crystal_path=min(crystal_KT_analytic(cr, r[3], r[0]) for r in path[:: max(1, len(path) // 40)] + [path[-1]]))
+    if T_last >= T_lim:
+        reason = "continues"
+    elif rs_last >= 0.98 * rho_cap:
+        reason = "end of the tabulated adiabat"
+    elif out["KT_crystal_end"] <= 0:
+        reason = "crystal mechanically unstable"
+    else:
+        Tn = T_last + max(4 * dT_min, 1e-4 * T_last)
+        roots = coexistence_roots(liq, cr, Tn, n=n_scan, extra=(rs_last * 0.999, rs_last * 1.001))
+        near = [r for r in roots if abs(r["rho_s"] / rs_last - 1) < 0.02]
+        out["roots_beyond"] = [r["rho_s"] / liq.rho0 for r in roots]
+        reason = "solver" if near else "branch merges with another root"
+    out["reason"], out["label"] = reason, BRANCH_LABELS[reason]
+    return out
+
+
+def branch_fold_report(liq: Liquid, cr: Crystal, end: dict, window: float = 0.02, n_fine: int = 4000) -> dict:
+    """For a branch end classified as a fold ('branch merges with another root'), the fold itself and both solutions
+    near it.  (i) The fold point: the coexistence equations together with K_s = 0, solved for (rho_l, rho_s, T) from
+    the last converged state of melting_branch_end_v4(); by coexistence_jacobian() a fold of the coexistence branch, where
+    det J = 0, requires K_s = 0 when K_l > 0 and rho_s > rho_l.  (ii) At temperatures 1e-2, 1e-3 and 1e-4 of (T_fold -
+    Tt) below it, every coexistence state within +-window of the fold's crystal density (coexistence_roots on n_fine
+    extra points in that window, spacing 2 window/n_fine), each with densities, bulk moduli and the Jacobian numerically
+    and analytically: the followed branch and its partner, with K_s of opposite signs.  (iii) The same scan 1e-3 (T_fold
+    - Tt) above it, where no state is expected."""
+    R, rl0 = liq.R, liq.rho0
+    rho_cap = cr.ad.rho[-1] * 0.995
+
+    def eqs(z):
+        lrl, lrs, T = z
+        rl, rs = math.exp(lrl), math.exp(lrs)
+        if rs >= rho_cap or rs <= rl:
+            return [1e3, 1e3, 1e3]
+        l = liq.props(rl, T)
+        return [(l["p"] - float(cr.p(rs, T))) / (rl * R * T), (R * T * math.log(rl / rs) + l["mu"] - float(cr.mu(rs, T))) / (R * T),
+                crystal_KT_analytic(cr, rs, T) / (rs * R * T)]
+    sol, info, ier, msg = fsolve(eqs, [math.log(end["rho_l_end_ratio"] * rl0), math.log(end["rho_s_end_ratio"] * rl0), end["T_end"]],
+                                 full_output=True, xtol=1e-13)
+    if ier != 1 or max(abs(v) for v in info["fvec"]) > 1e-9:
+        return dict(status="fold point not converged: " + str(msg)[:80])
+    rl_f, rs_f, T_fold = math.exp(sol[0]), math.exp(sol[1]), float(sol[2])
+    grid = np.linspace(rs_f * (1 - window), min(rs_f * (1 + window), rho_cap * 0.9999), n_fine)
+
+    def states(T):
+        res = []
+        for r in coexistence_roots(liq, cr, T, n=10, extra=grid):
+            if abs(r["rho_s"] / rs_f - 1) >= window:
+                continue
+            jac = coexistence_jacobian(liq, cr, r["rho_l"], r["rho_s"], T)
+            res.append(dict(rho_s_ratio=r["rho_s"] / rl0, rho_l_ratio=r["rho_l"] / rl0, p=r["p"], residual=r["residual"],
+                            KT_crystal=jac["K_crystal"], KT_liquid=jac["K_liquid"], det_J=jac["det_numeric"],
+                            det_J_analytic=jac["det_analytic"]))
+        return res
+    approach = [dict(T=T_fold - d * (T_fold - liq.Tt), T_fold_minus_T=d * (T_fold - liq.Tt), states=states(T_fold - d * (T_fold - liq.Tt)))
+                for d in (1e-2, 1e-3, 1e-4)]
+    above = states(T_fold + 1e-3 * (T_fold - liq.Tt))
+    return dict(status="fold located", T_fold=T_fold, p_fold=float(liq.props(rl_f, T_fold)["p"]), rho_s_fold_ratio=rs_f / rl0,
+                rho_l_fold_ratio=rl_f / rl0, T_fold_minus_T_end=T_fold - end["T_end"], grid_spacing_ratio=(grid[1] - grid[0]) / rl0,
+                approach=approach, n_states_above=len(above))

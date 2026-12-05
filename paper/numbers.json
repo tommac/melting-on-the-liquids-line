@@ -25,6 +25,21 @@
 "text": "1.13"
 },
 {
+"key": "v4.clusters.experiment.gm_ci.0",
+"format": ".2f",
+"text": "0.98"
+},
+{
+"key": "v4.clusters.experiment.gm_ci.1",
+"format": ".2f",
+"text": "1.09"
+},
+{
+"key": "v4.clusters.experiment.n_clusters",
+"format": "",
+"text": "9"
+},
+{
 "key": "slope.all.closure.rms_log",
 "format": ".2f",
 "text": "0.21"
@@ -55,6 +70,16 @@
 "text": "0.13"
 },
 {
+"key": "volume_evidence.isobutane.p_closure_plus5K_MPa",
+"format": ".0f",
+"text": "24"
+},
+{
+"key": "volume_evidence.isobutane.p_correlation_plus5K_MPa",
+"format": ".0f",
+"text": "13"
+},
+{
 "key": "slope.class_A.closure.n",
 "format": "",
 "text": "12"
@@ -65,14 +90,29 @@
 "text": "0.06"
 },
 {
-"key": "volume_evidence.crystal.n_substances",
+"key": "v4.volume.n_values",
 "format": "",
-"text": "12"
+"text": "41"
 },
 {
-"key": "volume_evidence.crystal.median_abs_pct",
+"key": "v4.volume.n_eligible",
+"format": "",
+"text": "28"
+},
+{
+"key": "v4.volume.nearest.n",
+"format": "",
+"text": "14"
+},
+{
+"key": "v4.volume.nearest.median_abs_pct",
 "format": ".1f",
 "text": "1.1"
+},
+{
+"key": "v4.volume.direct.n",
+"format": "",
+"text": "3"
 },
 {
 "key": "volume_evidence.crystal.argon.closure_excess_pct",
@@ -100,11 +140,6 @@
 "text": "11.3"
 },
 {
-"key": "volume_evidence.isobutane.differ_pct",
-"format": ".0f",
-"text": "15"
-},
-{
 "key": "curves.all.n",
 "format": "",
 "text": "18"
@@ -118,11 +153,6 @@
 "key": "curves.all.Pcap_max_MPa",
 "format": ".0f",
 "text": "999"
-},
-{
-"key": "curves.all.Pcap_median_MPa",
-"format": ".0f",
-"text": "789"
 },
 {
 "key": "curves.all.closure_median_abs_pct",
@@ -185,9 +215,14 @@
 "text": "19"
 },
 {
-"key": "slope.all.closure.median_abs_pct",
+"key": "v4.plain.median_abs_pct_dTdP",
 "format": ".0f",
 "text": "10"
+},
+{
+"key": "curves.all.n",
+"format": "",
+"text": "18"
 },
 {
 "key": "curves.all.closure_median_abs_pct",
@@ -235,64 +270,159 @@
 "text": "12"
 },
 {
-"key": "curves.all.fsens_half_median_pct",
-"format": ".1f",
-"text": "0.2"
+"key": "v4.anchor.n",
+"format": "",
+"text": "19"
 },
 {
-"key": "curves.all.fsens_half_max_pct",
+"key": "v4.anchor.p_res_max",
+"format": ".0e",
+"text": "7×10^−15^"
+},
+{
+"key": "v4.anchor.mu_res_max",
+"format": ".0e",
+"text": "6×10^−15^"
+},
+{
+"key": "v4.anchor.dS_res_max",
+"format": ".0e",
+"text": "2×10^−13^"
+},
+{
+"key": "v4.anchor.KT_rel_diff_max",
+"format": ".0e",
+"text": "10^−8^"
+},
+{
+"key": "v4.anchor.dKdf_rel_diff_max",
+"format": ".0e",
+"text": "8×10^−9^"
+},
+{
+"key": "v4.anchor.psi_over_gamma_max",
+"format": ".0e",
+"text": "2×10^−6^"
+},
+{
+"key": "v4.anchor.dKdf_MPa_min",
+"format": ".0f",
+"text": "153"
+},
+{
+"key": "v4.anchor.dKdf_MPa_max",
+"format": ".0f",
+"text": "626"
+},
+{
+"key": "v4.anchor.n_stable_assigned",
+"format": "",
+"text": "19"
+},
+{
+"key": "v4.anchor.f_star_over_f_min",
+"format": ".2f",
+"text": "1.32"
+},
+{
+"key": "v4.anchor.f_star_over_f_min_name",
+"format": "",
+"text": "krypton"
+},
+{
+"key": "v4.anchor.f_star_over_f_max",
+"format": ".2f",
+"text": "6.17"
+},
+{
+"key": "v4.anchor.unstable_at_double_text",
+"format": "",
+"text": "carbon monoxide, isobutane, krypton and neon"
+},
+{
+"key": "v4.anchor.n_other_states",
+"format": "",
+"text": "5"
+},
+{
+"key": "v4.anchor.other_states_substances_text",
+"format": "",
+"text": "ethanol, ethylene, isobutane, krypton and oxygen"
+},
+{
+"key": "v4.anchor.other_states_dmu_min",
+"format": ".2f",
+"text": "0.50"
+},
+{
+"key": "v4.fsens.half.median_pct",
+"format": ".2f",
+"text": "0.18"
+},
+{
+"key": "v4.fsens.half.max_pct",
 "format": ".1f",
 "text": "2.1"
 },
 {
-"key": "curves.all.fsens_half_max_name",
+"key": "v4.fsens.half.max_name",
 "format": "",
 "text": "neon"
 },
 {
-"key": "curves.all.fsens_half_n",
+"key": "v4.fsens.half.n",
 "format": "",
 "text": "18"
 },
 {
-"key": "curves.all.fsens_double_median_pct",
-"format": ".1f",
-"text": "0.5"
+"key": "v4.fsens.double.median_pct",
+"format": ".2f",
+"text": "0.59"
 },
 {
-"key": "curves.all.fsens_double_max_pct",
+"key": "v4.fsens.double.max_pct",
 "format": ".1f",
 "text": "5.8"
 },
 {
-"key": "curves.all.fsens_double_max_name",
+"key": "v4.fsens.double.max_name",
 "format": "",
 "text": "nitrogen"
 },
 {
-"key": "curves.all.fsens_double_n",
+"key": "v4.fsens.double.n",
+"format": "",
+"text": "12"
+},
+{
+"key": "v4.fsens.double.v3_n",
 "format": "",
 "text": "15"
 },
 {
-"key": "branches.f_changed_lost_names.0",
+"key": "v4.branches.n_half",
 "format": "",
-"text": "argon"
+"text": "18"
 },
 {
-"key": "branches.f_changed_lost_names.1",
+"key": "v4.branches.double_unstable_anchor_text",
 "format": "",
-"text": "methane"
+"text": "carbon monoxide, isobutane, krypton and neon"
 },
 {
-"key": "branches.f_changed_lost_names.2",
+"key": "v4.branches.double_fold_text",
 "format": "",
-"text": "neon"
+"text": "argon and methane"
 },
 {
-"key": "branches.f_changed_lost_end_above_Tt_max_K",
-"format": ".0f",
-"text": "5"
+"key": "v4.branches.double_fold_above_Tt_max_K",
+"format": ".1f",
+"text": "5.2"
+},
+{
+"key": "v4.branches.double_fold_beyond_cap_text",
+"format": "",
+"text": "ethanol"
 },
 {
 "key": "inputs.n_joback",
@@ -525,9 +655,9 @@
 "text": "3"
 },
 {
-"key": "volume_evidence.crystal.n_substances",
+"key": "v4.volume.nearest.n",
 "format": "",
-"text": "12"
+"text": "14"
 },
 {
 "key": "slope.all.closure.n",
@@ -595,6 +725,96 @@
 "text": "17"
 },
 {
+"key": "v4.search.lo",
+"format": ".3f",
+"text": "1.001"
+},
+{
+"key": "v4.search.n_grid",
+"format": "",
+"text": "400"
+},
+{
+"key": "v4.search.spacing_max",
+"format": ".4f",
+"text": "0.0020"
+},
+{
+"key": "v4.search.n_grid_fine",
+"format": "",
+"text": "1600"
+},
+{
+"key": "v4.search.spacing_fine_max",
+"format": ".4f",
+"text": "0.0005"
+},
+{
+"key": "v4.search.n_roots_total",
+"format": "",
+"text": "25"
+},
+{
+"key": "v4.search.n",
+"format": "",
+"text": "20"
+},
+{
+"key": "v4.search.roots_rel_diff_max",
+"format": ".0e",
+"text": "10^−7^"
+},
+{
+"key": "v4.search.min_abs_F_extrema",
+"format": ".2f",
+"text": "2.34"
+},
+{
+"key": "v4.search.F_at_rho_l_dev_max",
+"format": ".0e",
+"text": "7×10^−11^"
+},
+{
+"key": "v4.search.fluorine.table_end_ratio",
+"format": ".4f",
+"text": "1.0146"
+},
+{
+"key": "v4.search.fluorine.F_end",
+"format": ".3f",
+"text": "0.645"
+},
+{
+"key": "v4.search.below.n_spinodal",
+"format": "",
+"text": "9"
+},
+{
+"key": "v4.search.below.n_applicability",
+"format": "",
+"text": "6"
+},
+{
+"key": "v4.search.below.n_no_temperature",
+"format": "",
+"text": "5"
+},
+{
+"key": "v4.search.below.rho_min_ratio_min",
+"format": ".3f",
+"text": "0.851"
+},
+{
+"key": "v4.search.below.rho_min_ratio_max",
+"format": ".3f",
+"text": "0.992"
+},
+{
+"key": "v4.search.below.F_min_min",
+"format": ".2f",
+"text": "0.81"
+},
+{
 "key": "roots.with_second_root",
 "format": "",
 "text": "6"
@@ -635,9 +855,49 @@
 "text": "0.66"
 },
 {
+"key": "v4.anchor.jacobian_rel_diff_max",
+"format": ".0e",
+"text": "3×10^−6^"
+},
+{
+"key": "v4.anchor.gibbs_duhem_max",
+"format": ".0e",
+"text": "2×10^−7^"
+},
+{
 "key": "branches.residual_max",
 "format": ".0e",
 "text": "9×10^−12^"
+},
+{
+"key": "v4.branches.n_fine",
+"format": "",
+"text": "23"
+},
+{
+"key": "v4.branches.fine_dT_max_K",
+"format": ".3f",
+"text": "0.001"
+},
+{
+"key": "v4.branches.n_folds",
+"format": "",
+"text": "3"
+},
+{
+"key": "v4.branches.folds_KT_closest_max_MPa",
+"format": ".0f",
+"text": "37"
+},
+{
+"key": "v4.branches.folds_det_rel_diff_max",
+"format": ".0e",
+"text": "2×10^−4^"
+},
+{
+"key": "v4.branches.n_primary",
+"format": "",
+"text": "18"
 },
 {
 "key": "branches.n_continues",
@@ -645,9 +905,9 @@
 "text": "16"
 },
 {
-"key": "branches.n",
+"key": "v4.branches.table_end_primary_text",
 "format": "",
-"text": "18"
+"text": "carbon dioxide and neon"
 },
 {
 "key": "branches.stopped_end_p_min_MPa",
@@ -673,6 +933,31 @@
 "key": "meta.n_boot",
 "format": "",
 "text": "10000"
+},
+{
+"key": "slope.all.closure.n",
+"format": "",
+"text": "19"
+},
+{
+"key": "slope.all.closure.n",
+"format": "",
+"text": "19"
+},
+{
+"key": "v4.clusters.experiment.n_clusters",
+"format": "",
+"text": "9"
+},
+{
+"key": "v4.clusters.experiment.largest",
+"format": "",
+"text": "6"
+},
+{
+"key": "v4.clusters.family.n_clusters",
+"format": "",
+"text": "6"
 },
 {
 "key": "inputs.n_dropped",
@@ -793,6 +1078,11 @@
 "key": "curves.all.n",
 "format": "",
 "text": "18"
+},
+{
+"key": "v4.anchor.n",
+"format": "",
+"text": "19"
 },
 {
 "key": "disposition.n",
@@ -1240,14 +1530,124 @@
 "text": "0.62"
 },
 {
-"key": "volume_evidence.crystal.n_substances",
+"key": "v4.volume.n_values",
+"format": "",
+"text": "41"
+},
+{
+"key": "v4.volume.n_eligible",
+"format": "",
+"text": "28"
+},
+{
+"key": "v4.volume.failed_counts.preparation",
+"format": "",
+"text": "8"
+},
+{
+"key": "v4.volume.failed_counts.independence",
+"format": "",
+"text": "6"
+},
+{
+"key": "v4.volume.failed_counts.isotopologue",
+"format": "",
+"text": "2"
+},
+{
+"key": "v4.volume.failed_counts.state",
+"format": "",
+"text": "3"
+},
+{
+"key": "v4.volume.transport.Argon.T",
+"format": ".1f",
+"text": "83.0"
+},
+{
+"key": "volume_evidence.rows.Ar-S73.closure_dev_pct",
+"format": "+.1f",
+"text": "+1.5"
+},
+{
+"key": "volume_evidence.rows.O2-R78-Vs.closure_dev_pct",
+"format": "+.2f",
+"text": "−0.75"
+},
+{
+"key": "v4.volume.n2.dV_dev_pct",
+"format": "+.1f",
+"text": "−0.4"
+},
+{
+"key": "v4.volume.o2.dV_dev_pct",
+"format": "+.0f",
+"text": "+23"
+},
+{
+"key": "v4.volume.off_anchor_T_min_over_Tt",
+"format": ".2f",
+"text": "0.48"
+},
+{
+"key": "v4.volume.off_anchor_T_max_over_Tt",
+"format": ".2f",
+"text": "0.95"
+},
+{
+"key": "v4.volume.off_anchor.median_abs_pct",
+"format": ".1f",
+"text": "2.1"
+},
+{
+"key": "v4.volume.off_anchor.n",
+"format": "",
+"text": "22"
+},
+{
+"key": "v4.volume.off_anchor.n_substances",
 "format": "",
 "text": "12"
 },
 {
-"key": "slope.all.closure.n",
+"key": "v4.volume.off_anchor.min_pct",
+"format": "+.1f",
+"text": "−5.1"
+},
+{
+"key": "v4.volume.off_anchor.max_pct",
+"format": "+.1f",
+"text": "+5.4"
+},
+{
+"key": "v4.volume.nearest.median_abs_pct",
+"format": ".1f",
+"text": "1.1"
+},
+{
+"key": "v4.volume.nearest.n",
 "format": "",
-"text": "19"
+"text": "14"
+},
+{
+"key": "v4.volume.nearest.min_pct",
+"format": "+.1f",
+"text": "−3.9"
+},
+{
+"key": "v4.volume.nearest.max_pct",
+"format": "+.1f",
+"text": "+3.5"
+},
+{
+"key": "v4.volume.nearest.n_within1",
+"format": "",
+"text": "7"
+},
+{
+"key": "v4.volume.nearest.n_within2",
+"format": "",
+"text": "10"
 },
 {
 "key": "volume_evidence.crystal.median_abs_pct",
@@ -1255,34 +1655,79 @@
 "text": "1.1"
 },
 {
-"key": "volume_evidence.crystal.n_within1",
+"key": "volume_evidence.crystal.n_substances",
+"format": "",
+"text": "14"
+},
+{
+"key": "volume_evidence.crystal.krypton.p_max_80_MPa",
+"format": ".0f",
+"text": "−28"
+},
+{
+"key": "v4.volume.amplification_min",
+"format": ".1f",
+"text": "3.2"
+},
+{
+"key": "v4.volume.amplification_max",
+"format": ".0f",
+"text": "29"
+},
+{
+"key": "v4.volume.amplification_max_name",
+"format": "",
+"text": "oxygen"
+},
+{
+"key": "v4.volume.expansion_error_median_pct",
+"format": ".0f",
+"text": "61"
+},
+{
+"key": "v4.volume.u_dV_rel_min_pct",
+"format": ".1f",
+"text": "0.1"
+},
+{
+"key": "v4.volume.u_dV_rel_max_pct",
+"format": ".0f",
+"text": "47"
+},
+{
+"key": "v4.volume.u_dV_rel_max_name",
+"format": "",
+"text": "krypton"
+},
+{
+"key": "v4.volume.transport_lower_bounds",
+"format": "",
+"text": "1"
+},
+{
+"key": "v4.volume.n_transport",
+"format": "",
+"text": "14"
+},
+{
+"key": "v4.volume.n_closure_within_u",
+"format": "",
+"text": "5"
+},
+{
+"key": "v4.volume.closure_within_u_text",
+"format": "",
+"text": "ethanol, ethylene, krypton, methane and neon"
+},
+{
+"key": "v4.volume.n_correlation_within_u",
 "format": "",
 "text": "6"
 },
 {
-"key": "volume_evidence.crystal.n_within2",
+"key": "v4.volume.correlation_within_u_text",
 "format": "",
-"text": "9"
-},
-{
-"key": "volume_evidence.crystal.max_abs_pct",
-"format": ".1f",
-"text": "3.5"
-},
-{
-"key": "volume_evidence.crystal.min_abs_pct",
-"format": ".1f",
-"text": "4.0"
-},
-{
-"key": "volume_evidence.crystal.argon.Vs_over_dV",
-"format": ".0f",
-"text": "8"
-},
-{
-"key": "volume_evidence.crystal.co2.Vs_over_dV",
-"format": ".0f",
-"text": "4"
+"text": "carbon dioxide, ethanol, ethylene, krypton, methane and neon"
 },
 {
 "key": "volume_evidence.crystal.argon.V_xray_tp",
@@ -1575,6 +2020,56 @@
 "text": "13"
 },
 {
+"key": "v4.isobutane120.n_states",
+"format": "",
+"text": "12"
+},
+{
+"key": "v4.isobutane120.p_min_MPa",
+"format": ".2f",
+"text": "1.67"
+},
+{
+"key": "v4.isobutane120.p_max_MPa",
+"format": ".2f",
+"text": "34.72"
+},
+{
+"key": "v4.isobutane120.p_closure_MPa",
+"format": ".2f",
+"text": "29.98"
+},
+{
+"key": "v4.isobutane120.p_correlation_MPa",
+"format": ".2f",
+"text": "16.63"
+},
+{
+"key": "v4.isobutane120.n_beyond_closure",
+"format": "",
+"text": "2"
+},
+{
+"key": "v4.isobutane120.max_below_Tm_closure_K",
+"format": ".2f",
+"text": "0.99"
+},
+{
+"key": "v4.isobutane120.n_beyond_correlation",
+"format": "",
+"text": "6"
+},
+{
+"key": "v4.isobutane120.max_below_Tm_correlation_K",
+"format": ".2f",
+"text": "5.33"
+},
+{
+"key": "v4.isobutane120.p_if_stable_min_MPa",
+"format": ".2f",
+"text": "34.72"
+},
+{
 "key": "slope.eos_in_range.closure.n",
 "format": "",
 "text": "10"
@@ -1723,6 +2218,56 @@
 "key": "exponents.examples.CarbonDioxide.Gamma_pred",
 "format": ".1f",
 "text": "0.7"
+},
+{
+"key": "v4.methanol_sun.P_min_MPa",
+"format": ".1f",
+"text": "9.1"
+},
+{
+"key": "v4.methanol_sun.P_max_MPa",
+"format": ".0f",
+"text": "265"
+},
+{
+"key": "v4.methanol_sun.Tt_minus_T0",
+"format": ".2f",
+"text": "0.44"
+},
+{
+"key": "v4.methanol_sun.slope_sun_tt",
+"format": ".2f",
+"text": "6.68"
+},
+{
+"key": "v4.methanol_sun.slope_pred",
+"format": ".2f",
+"text": "6.99"
+},
+{
+"key": "v4.methanol_sun.slope_correlation",
+"format": ".2f",
+"text": "5.68"
+},
+{
+"key": "v4.methanol_sun.closure_minus_sun_K_min",
+"format": ".2f",
+"text": "0.20"
+},
+{
+"key": "v4.methanol_sun.closure_minus_sun_K_max",
+"format": ".2f",
+"text": "0.38"
+},
+{
+"key": "v4.methanol_sun.correlation_minus_sun_K_min",
+"format": ".2f",
+"text": "0.57"
+},
+{
+"key": "v4.methanol_sun.correlation_minus_sun_K_max",
+"format": ".2f",
+"text": "0.88"
 },
 {
 "key": "curves.all.n",
@@ -1940,24 +2485,124 @@
 "text": "ethanol"
 },
 {
-"key": "curves.all.fsens_half_median_pct",
-"format": ".1f",
-"text": "0.2"
+"key": "v4.fsens.half.median_pct",
+"format": ".2f",
+"text": "0.18"
 },
 {
-"key": "curves.all.fsens_double_median_pct",
-"format": ".1f",
-"text": "0.5"
+"key": "v4.fsens.double.median_pct",
+"format": ".2f",
+"text": "0.59"
 },
 {
-"key": "curves.all.fsens_double_max_pct",
+"key": "v4.fsens.double.max_pct",
 "format": ".1f",
 "text": "5.8"
 },
 {
-"key": "curves.all.fsens_double_max_name",
+"key": "v4.fsens.double.max_name",
 "format": "",
 "text": "nitrogen"
+},
+{
+"key": "v4.fsens.double.excluded_text",
+"format": "",
+"text": "argon, carbon monoxide, isobutane, krypton, methane and neon"
+},
+{
+"key": "v4.reach.n_p_ref_above_pmax",
+"format": "",
+"text": "17"
+},
+{
+"key": "v4.reach.n",
+"format": "",
+"text": "18"
+},
+{
+"key": "v4.reach.p_ref_over_pmax_max",
+"format": ".0f",
+"text": "25"
+},
+{
+"key": "v4.reach.p_ref_over_pmax_max_name",
+"format": "",
+"text": "isobutane"
+},
+{
+"key": "v4.reach.T_ref_over_Tmax_max",
+"format": ".2f",
+"text": "0.83"
+},
+{
+"key": "v4.supported.coolprop.summary.n_max",
+"format": "",
+"text": "10"
+},
+{
+"key": "v4.supported.coolprop.summary.P_min_MPa",
+"format": ".0f",
+"text": "10"
+},
+{
+"key": "v4.supported.coolprop.summary.n_min",
+"format": "",
+"text": "5"
+},
+{
+"key": "v4.supported.coolprop.summary.P_max_MPa",
+"format": ".0f",
+"text": "500"
+},
+{
+"key": "v4.supported.coolprop.n_unsupported_at_anchor",
+"format": "",
+"text": "8"
+},
+{
+"key": "v4.supported.coolprop.summary.closure_min",
+"format": ".0f",
+"text": "4"
+},
+{
+"key": "v4.supported.coolprop.summary.closure_max",
+"format": ".0f",
+"text": "7"
+},
+{
+"key": "v4.supported.coolprop.summary.adiabat_min",
+"format": ".0f",
+"text": "20"
+},
+{
+"key": "v4.supported.coolprop.summary.adiabat_max",
+"format": ".0f",
+"text": "23"
+},
+{
+"key": "v4.supported.coolprop.summary.scaled_min",
+"format": ".0f",
+"text": "7"
+},
+{
+"key": "v4.supported.coolprop.summary.scaled_max",
+"format": ".0f",
+"text": "11"
+},
+{
+"key": "v4.supported.coolprop.summary.better_than_adiabat_min_pct",
+"format": ".0f",
+"text": "78"
+},
+{
+"key": "v4.supported.coolprop.summary.better_than_scaled_max_pct",
+"format": ".0f",
+"text": "44"
+},
+{
+"key": "v4.supported.data.n_substances",
+"format": "",
+"text": "6"
 },
 {
 "key": "sub.Neon.Tcap_ratio",
@@ -2342,7 +2987,7 @@
 {
 "key": "measured.u_meas_pct.U",
 "format": ".0f",
-"text": "6"
+"text": "16"
 },
 {
 "key": "budget.inside_error_bar.n",
@@ -2357,7 +3002,7 @@
 {
 "key": "budget.inside_error_bar.within_2",
 "format": "",
-"text": "16"
+"text": "17"
 },
 {
 "key": "budget.inside_error_bar.expected_1",
@@ -2382,7 +3027,7 @@
 {
 "key": "budget.model_scatter_all.chi2_without_model_term",
 "format": ".1f",
-"text": "29.3"
+"text": "23.0"
 },
 {
 "key": "budget.model_scatter_all.n",
@@ -2397,12 +3042,12 @@
 {
 "key": "budget.model_scatter_all.s_model_pct",
 "format": ".1f",
-"text": "5.6"
+"text": "3.3"
 },
 {
 "key": "budget.model_scatter_class_AB.s_model_pct",
 "format": ".1f",
-"text": "4.0"
+"text": "1.0"
 },
 {
 "key": "budget_correlations.s_model_all_min_pct",
@@ -2412,7 +3057,7 @@
 {
 "key": "budget_correlations.s_model_all_max_pct",
 "format": ".0f",
-"text": "8"
+"text": "6"
 },
 {
 "key": "budget_correlations.s_model_class_A_min_pct",
@@ -2427,12 +3072,12 @@
 {
 "key": "leave_out.family_range.s_model_pct.0",
 "format": ".1f",
-"text": "2.6"
+"text": "0.0"
 },
 {
 "key": "leave_out.family_range.s_model_pct.1",
 "format": ".1f",
-"text": "7.0"
+"text": "4.7"
 },
 {
 "key": "leave_out.family_range.rms_log.0",
@@ -2535,6 +3180,11 @@
 "text": "26"
 },
 {
+"key": "v4.volume.nearest.median_abs_pct",
+"format": ".1f",
+"text": "1.1"
+},
+{
 "key": "screen.ratio_min_passing",
 "format": ".1f",
 "text": "1.6"
@@ -2590,14 +3240,19 @@
 "text": "19"
 },
 {
-"key": "volume_evidence.crystal.n_substances",
+"key": "v4.volume.nearest.n",
 "format": "",
-"text": "12"
+"text": "14"
 },
 {
 "key": "slope.all.closure.n",
 "format": "",
 "text": "19"
+},
+{
+"key": "v4.volume.direct.n",
+"format": "",
+"text": "3"
 },
 {
 "key": "volume_evidence.propane.groups_differ_pct",
@@ -2665,12 +3320,22 @@
 "text": "12"
 },
 {
-"key": "volume_evidence.crystal.n_substances",
-"format": "",
-"text": "12"
+"key": "volume_evidence.isobutane.p_closure_plus5K_MPa",
+"format": ".0f",
+"text": "24"
 },
 {
-"key": "volume_evidence.crystal.median_abs_pct",
+"key": "volume_evidence.isobutane.p_correlation_plus5K_MPa",
+"format": ".0f",
+"text": "13"
+},
+{
+"key": "v4.volume.nearest.n",
+"format": "",
+"text": "14"
+},
+{
+"key": "v4.volume.nearest.median_abs_pct",
 "format": ".1f",
 "text": "1.1"
 },
@@ -2708,5 +3373,10 @@
 "key": "volume_evidence.crystal.n_compiled",
 "format": "",
 "text": "20"
+},
+{
+"key": "v4.claims_n",
+"format": "",
+"text": "23"
 }
 ]

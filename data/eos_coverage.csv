@@ -1,0 +1,7 @@
+name,data_pmax_MPa,data_Tmax_K,source,evidence
+Argon,1050,673,Tegeler1999,"Section 3.1.1 and Figure 8: Robertson et al. reach 1050 MPa and 673 K in the selected data."
+Nitrogen,2200,1074,Span2000,"Table 15 selected p-rho-T data: Mills et al. reach 2200 MPa and Saurel reaches 1074 K."
+Ethane,900,675,Buecker2006a,"Abstract: upper bounds of primary data used to fit the equation."
+n-Propane,1070,623,Lemmon2009,"Table 3 single-phase p-rho-T data: Babb and Robertson reach 1070 MPa and Thomas and Harrison reach 623 K. These are bounds of the compile-and-compare data; the paper does not identify the exact weighted fit subset for these two series."
+Methane,1000,623,Setzmann1991,"Table 16 Group 1 selected p-rho-T data: Kortbeek and Schouten reach 1000 MPa and Douslin et al. reach 623 K."
+CarbonDioxide,800,1076,Span1996,"Tables 11 and 12: Shmonov and Shmulovich reach 800 MPa and Vukalovich et al. reach 1076 K among data series used in the fit."

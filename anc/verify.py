@@ -21,8 +21,21 @@ What it does
   B. Recomputes every summary statistic (results/statistics.json), including the bootstrap intervals, and every
      table (results/tables.md) from the per-substance results, and checks that the committed files are identical.
   C. Checks that every number injected into the manuscript (paper/numbers.json) follows from those statistics.
+  D. Version 4, independent recomputation: dK_T/df of the crystal of Eq. (11) at every selected root by a central difference
+     in f (and the closed form -rho_s gamma_s^2 R T_t/2), the f at which K_T vanishes, an independent scan for every root
+     of Eq. (7) up to the end of the committed search, and the headline statistics (geometric mean, r.m.s. logarithmic
+     deviation, number within 15 %, median deviation, median rise error) from the recomputed slopes and curves, without
+     the statistics code.
+  E. Version 4: the manifest of this revision (anc/manifest.json: substances, input and result files with their sha256,
+     the number of checks of each kind that must run); the claim register (anc/claims.json: sentence-level claims, each
+     found in the manuscript and tested on the statistics); the submission text and metadata (paper/certxiv_form.json)
+     compared field by field with what paper/make_form.py renders from the manuscript; and the recorded replay of the
+     release commit, if present (anc/replay-record-<revision>.json), compared with the files it was run on.
+     A required check that is skipped, or a file that differs from the manifest, is a failure.
 
 Exit status 0 if everything agrees, 1 otherwise.     python anc/verify.py
+Options (used when a revision is released):  --write-manifest   write anc/manifest.json from this run (only if it passes)
+                                             --record           write anc/replay-record-<revision>.json (only if it passes)
 """
 from __future__ import annotations
 
@@ -82,6 +95,7 @@ print("   %-16s %10s %10s %9s %10s %9s   %s" % ("substance", "slope pred", "comm
 n_slope = n_meas = n_rise = 0
 max_slope = max_meas = max_rise = max_rise_ad = 0.0
 fluids, closures = {}, {}
+rec_pair, rec_rise = {}, {}          # recomputed (predicted, measured) slopes and rise errors, for the headline in Part D
 for name, rec in snap.items():
     fl = purefluid.Fluid(name, rec)
     fluids[name] = fl
@@ -115,6 +129,8 @@ for name, rec in snap.items():
         check(name + " measured slope", mdev <= 1e-9, "%.3e" % mdev)
         check(name + " measured slope, Versions 1-2", close(fl.melt_slope_forward(), fnum(r["slope_exp_forward"]), rel=1e-9))
         check(name + " consistency screen", int(clo["betaV"] / ms < 1) == int(fnum(r["screen_ok"])))
+    if math.isfinite(mine) and fl.melting and math.isfinite(fnum(r["slope_exp"])):
+        rec_pair[name] = (mine, fl.melt_slope())
     print("   %-16s %10s %10s %9s %10s %9s   %s" % (
         name, "%.4f" % (mine / 1e6) if math.isfinite(mine) else "-", "%.4f" % (committed / 1e6) if math.isfinite(committed) else "-",
         "%.1e" % dev if math.isfinite(dev) else "-", "%.4f" % (fl.melt_slope() / 1e6) if fl.melting else "-",
@@ -178,6 +194,7 @@ for name, r in res.items():
         check(name + " melting curve", False, str(ex))
         continue
     n_rise += 1
+    rec_rise[name] = e
     max_rise = max(max_rise, abs(e - fnum(r["curve_shift_err_cap"])))
     max_rise_ad = max(max_rise_ad, abs(ea - fnum(r["adiabat_shift_err_cap"])))
     check(name + " rise error", abs(e - fnum(r["curve_shift_err_cap"])) <= TOL_RISE, "%.2e" % abs(e - fnum(r["curve_shift_err_cap"])))
@@ -236,6 +253,43 @@ def melt_state(fl, cr, clo, T, nstep=24):
         rl, rs, p = purefluid.coexist(fl, cr, fl.Tt + (T - fl.Tt) * i / nstep, guess)
         guess = (rl, rs)
     return p, 1e6 / rs
+
+
+print("\n   literature comparisons at independent liquid and melting states")
+literature = json.load(open("results/literature_checks.json"))
+iso = literature["isobutane"]
+fl = fluids["IsoButane"]
+clo = closures["IsoButane"]
+cr = purefluid.Crystal(fl, clo, fnum(res["IsoButane"]["f"]))
+p_closure, _ = melt_state(fl, cr, clo, 120.0)
+p_correlation = fl.p_melt(120.0)
+n_lit = 0
+for name, p in (("closure", p_closure), ("correlation", p_correlation)):
+    n_lit += 1
+    check("isobutane 120 K " + name, close(p / 1e6, iso[f"p_{name}_MPa"], abs_=0.001))
+    with open("data/isobutane_liquid_haynes.csv", encoding="utf-8") as stream:
+        pressures = [float(row["P_MPa"]) for row in csv.DictReader(stream) if float(row["T_K"]) == 120.0]
+    n_lit += 1
+    check("isobutane liquid states " + name, len(pressures) == iso["n_states"]
+          and sum(obs * 1e6 > p for obs in pressures) == iso[f"n_beyond_{name}"])
+with open("data/melting_fits.csv", encoding="utf-8") as stream:
+    fits = {row["name"]: row for row in csv.DictReader(stream)}
+methanol = literature["methanol"]
+fit = fits["Methanol"]
+a, b, T0 = (float(fit[k]) for k in ("a_MPa", "b", "T0_K"))
+fl = fluids["Methanol"]
+clo = closures["Methanol"]
+cr = purefluid.Crystal(fl, clo, fnum(res["Methanol"]["f"]))
+slope = a * b / T0 * (fl.Tt / T0) ** (b - 1)
+n_lit += 1
+check("methanol secondary fit slope", close(slope, methanol["slope_sun_tt"], rel=1e-10))
+for row in methanol["rows"]:
+    pressure = row["p_MPa"]
+    fit_T = T0 * (pressure / a + 1) ** (1 / b)
+    closure_T = purefluid.melting_temperature(fl, cr, clo, pressure * 1e6, fit_T)
+    n_lit += 1
+    check("methanol fit comparison at %.3f MPa" % pressure,
+          close(fit_T, row["T_sun"], abs_=1e-7) and close(closure_T, row["T_closure"], abs_=0.002))
 
 
 if vol_committed:
@@ -410,6 +464,74 @@ for name, c in blind.items():
         print("   %-8s measured %7.1f MPa at %6.2f K: predicted T %7.2f K (committed %7.2f K)" % (name, p["P_meas"] / 1e6, p["T"], Tm, p["T_pred"]))
 
 # ======================================================================================================
+# D. Version 4: independent recomputation of the checks asked for by the review of v2
+# ======================================================================================================
+print("\nD. Version 4 checks (independent recomputation)")
+r4_committed = json.load(open("results/revision4.json")) if os.path.exists("results/revision4.json") else {}
+n_anchor = n_scan = n_head = 0
+max_dkdf = max_closed = max_fstar = max_root = 0.0
+for name, v in r4_committed.items():
+    if "anchor" not in v or closures.get(name, {}).get("status") != "ok":
+        continue
+    a, fl, clo = v["anchor"], fluids[name], closures[name]
+    rs, d_ = clo["rho_s"], 0.25
+
+    def K_of_f(ff):
+        return purefluid.crystal_KT(purefluid.Crystal(fl, clo, ff), rs, fl.Tt)
+    k0 = K_of_f(a["f"])
+    dk = (K_of_f(a["f"] + d_) - K_of_f(a["f"] - d_)) / (2 * d_)
+    fstar = a["f"] - k0 / dk
+    q = fl.adiabat_state(rs, fl.props(fl.rho0, fl.Tt)["s"], clo["T_ref"])
+    closed = -0.5 * rs * q["gam"] ** 2 * fl.R * fl.Tt
+    e1, e2, e3 = abs(dk / a["dKdf_analytic"] - 1), abs(fstar / a["f_star"] - 1), abs(dk / closed - 1)
+    n_anchor += 1
+    max_dkdf, max_closed, max_fstar = max(max_dkdf, e1), max(max_closed, e3), max(max_fstar, e2)
+    check(name + " dK_T/df at the anchor", e1 <= 1e-4, "%.2e" % e1)
+    check(name + " dK_T/df = -rho_s gamma_s^2 R T_t/2", e3 <= 1e-6, "%.2e" % e3)
+    check(name + " f*", e2 <= 1e-3, "%.2e" % e2)
+print("   Proposition 3: dK_T/df recomputed by a central difference in f at %d selected roots; largest relative deviation %.1e from "
+      "the committed Eq. (11b) and %.1e from -rho_s gamma_s^2 R T_t/2; f* within %.1e" % (n_anchor, max_dkdf, max_closed, max_fstar))
+for name, v in r4_committed.items():
+    if name not in fluids:
+        continue
+    srch = v["search"]
+    rr = purefluid.closure_roots(fluids[name], fnum(inp[name]["Hfus"]), rho_max_ratio=min(1.8, 0.999 * srch["rho_end_ratio"]))
+    n_scan += 1
+    check(name + " number of roots of Eq. (7)", len(rr["roots"]) == len(srch["roots"]), "%d here, %d committed" % (len(rr["roots"]), len(srch["roots"])))
+    for a_, b_ in zip(rr["roots"], srch["roots"]):
+        max_root = max(max_root, abs(a_ / b_ - 1))
+        check(name + " root of Eq. (7)", abs(a_ / b_ - 1) <= 1e-5, "%.2e" % abs(a_ / b_ - 1))
+print("   roots of Eq. (7): %d substances scanned independently (geometric grid, step 0.2 %%, to the end of the committed search); "
+      "the same number of roots in each, densities within %.1e" % (n_scan, max_root))
+
+
+def _median(xs):
+    xs = sorted(xs)
+    m = len(xs) // 2
+    return xs[m] if len(xs) % 2 else 0.5 * (xs[m - 1] + xs[m])
+
+
+SC_ = json.load(open("results/statistics.json"))
+hc, hk = SC_["slope"]["all"]["closure"], SC_["curves"]["all"]
+lg = [math.log(p_ / m_) for p_, m_ in rec_pair.values()]
+head_mine = dict(n=len(lg), gm=math.exp(sum(lg) / len(lg)), rms_log=math.sqrt(sum(x * x for x in lg) / len(lg)),
+                 within15=sum(1 for p_, m_ in rec_pair.values() if abs(p_ / m_ - 1) <= 0.15),
+                 median_abs_pct=100 * _median([abs(p_ / m_ - 1) for p_, m_ in rec_pair.values()]),
+                 curve_n=len(rec_rise), curve_median_abs_pct=100 * _median([abs(e_) for e_ in rec_rise.values()]))
+for k_, mine_, comm_, tol_ in (("n", head_mine["n"], hc["n"], 0), ("geometric mean", head_mine["gm"], hc["gm"], 1e-5),
+                               ("r.m.s. log deviation", head_mine["rms_log"], hc["rms_log"], 1e-4),
+                               ("within 15 %", head_mine["within15"], hc["within15"], 0),
+                               ("median deviation", head_mine["median_abs_pct"], hc["median_abs_pct"], 1e-3),
+                               ("curves n", head_mine["curve_n"], hk["n"], 0),
+                               ("median rise error", head_mine["curve_median_abs_pct"], hk["closure_median_abs_pct"], 2e-2)):
+    n_head += 1
+    check("headline " + k_, abs(mine_ - comm_) <= tol_ * (abs(comm_) if tol_ and k_ not in ("median rise error",) else 1) if tol_ else mine_ == comm_,
+          "%r recomputed, %r committed" % (mine_, comm_))
+print("   headline recomputed without the statistics code: n = %d, geometric mean %.4f, r.m.s. log %.4f, %d within 15 %%, median %.2f %%; "
+      "%d curves, median rise error %.2f %%" % (head_mine["n"], head_mine["gm"], head_mine["rms_log"], head_mine["within15"],
+                                               head_mine["median_abs_pct"], head_mine["curve_n"], head_mine["curve_median_abs_pct"]))
+
+# ======================================================================================================
 # B. summary statistics and tables
 # ======================================================================================================
 print("\nB. Summary statistics and tables recomputed from results/triple_point.csv")
@@ -489,8 +611,156 @@ if os.path.exists(numbers_path):
     missing = [it["text"] for it in numbers if manuscript and it["text"].replace("^", "") not in flat]
     check("manuscript text", not missing, "values not found in paper/paper.md: %s" % missing[:5])
     print("   %d numbers re-derived from the recomputed statistics; %d differ; %d not found in paper/paper.md" % (len(numbers), bad, len(missing)))
+    n_numbers = len(numbers)
 else:
-    print("   paper/numbers.json not present: skipped")
+    n_numbers = 0
+    manuscript = ""
+    check("paper/numbers.json", False, "not present: the numbers of the manuscript cannot be checked")
+
+# ======================================================================================================
+# E. Version 4: manifest of this revision, claim register, submission text and the recorded replay
+# ======================================================================================================
+import hashlib  # noqa: E402
+import platform  # noqa: E402
+
+print("\nE. Manifest, claims and submission text")
+MAN_PATH = os.path.join(HERE, "manifest.json")
+WRITE_MANIFEST, WRITE_RECORD = "--write-manifest" in sys.argv, "--record" in sys.argv
+manifest = json.load(open(MAN_PATH, encoding="utf-8")) if os.path.exists(MAN_PATH) and not WRITE_MANIFEST else None
+if not WRITE_MANIFEST:
+    check("anc/manifest.json", manifest is not None, "the manifest of this revision is missing")
+MANIFEST_FILES = [
+    "anc/claims.json", "anc/purefluid.py", "anc/verify.py",
+    "analysis/make_tables.py", "analysis/summary_stats.py",
+    "data/eos_coefficients.json", "data/eos_coverage.csv", "data/fusion_independent.csv",
+    "data/fusion_inputs.csv", "data/isobutane_liquid_haynes.csv", "data/melting_fits.csv",
+    "data/melting_independent.csv", "data/melting_sources.csv", "data/volume_direct.csv",
+    "data/volume_evidence.csv",
+    "paper/certxiv_form.json", "paper/make_form.py", "paper/numbers.json", "paper/paper.bib",
+    "paper/paper.md", "paper/paper.pdf", "paper/paper_src.md", "paper/paper.tex",
+    "paper/submission.json", "paper/submitted/certxiv-v2.json",
+    "results/blind_aromatics.json", "results/closure_roots.json", "results/common_pressures.json",
+    "results/consistency.json", "results/curve_diagnostics.json", "results/eos_alternatives.json",
+    "results/isobutane_points.json", "results/literature_checks.json", "results/revision4.json",
+    "results/statistics.json", "results/tables.md", "results/triple_point.csv",
+    "results/volume_evidence.json",
+]
+if manifest:
+    check("manifest file list", set(manifest["files"]) == set(MANIFEST_FILES))
+
+
+
+def sha256(path_):
+    return hashlib.sha256(open(path_, "rb").read()).hexdigest()
+
+
+file_hashes = {}
+for path_ in MANIFEST_FILES:
+    if not os.path.exists(path_):
+        check("manifest file " + path_, False, "missing")
+        continue
+    file_hashes[path_] = sha256(path_)
+    if manifest:
+        check("manifest file " + path_, file_hashes[path_] == manifest["files"].get(path_), "sha256 differs from anc/manifest.json")
+src_head = dict(ln.split(": ", 1) for ln in open("paper/paper_src.md", encoding="utf-8").read().split("---")[1].strip().split("\n") if ": " in ln)
+version_line = src_head["version"].strip('"')
+if manifest:
+    rv = manifest["revision"]
+    check("manifest revision", version_line.startswith(rv["manuscript"] + ","), "manuscript says %r, manifest %r" % (version_line, rv["manuscript"]))
+    print("   revision: manuscript %s, files %s, %s %s; %d files match their recorded sha256" % (
+        rv["manuscript"], rv["files"], rv["certxiv"], rv["certxiv_version"], sum(1 for k_ in file_hashes if file_hashes[k_] == manifest["files"].get(k_))))
+
+# the claim register
+sys.path.insert(0, os.path.join(ROOT, "paper"))
+import make_form  # noqa: E402  (functions only; it writes nothing when imported)
+
+claims = json.load(open(os.path.join(HERE, "claims.json"), encoding="utf-8"))["claims"]
+md_plain = make_form.plain_text(manuscript).replace("\u2019", "'").replace("\u2018", "'")      # typographic apostrophes
+n_claims = 0
+for c_ in claims:
+    present = c_["text"] in md_plain
+    try:
+        holds = bool(eval(c_["test"], {"__builtins__": {}, "S": recomputed_S, "all": all, "any": any, "abs": abs,    # noqa: S307
+                                       "len": len, "min": min, "max": max, "sum": sum}))                                  # (our own register)
+    except Exception as ex:                                                        # noqa: BLE001
+        holds = False
+    n_claims += 1
+    check("claim " + c_["id"], present and holds, ("text not found in paper/paper.md" if not present else "") + ("" if holds else " test fails"))
+print("   claims: %d sentence-level claims found in the manuscript and tested on the recomputed statistics" % n_claims)
+
+# the submission text and metadata against the manuscript as rendered
+form = json.load(open("paper/certxiv_form.json", encoding="utf-8")) if os.path.exists("paper/certxiv_form.json") else {}
+check("paper/certxiv_form.json", bool(form), "missing")
+fresh = make_form.build_form()
+n_text = 0
+check("submission field list", set(form) == set(fresh))
+for k_ in fresh:
+    n_text += 1
+    check("submission field " + k_, form.get(k_) == fresh.get(k_), "paper/certxiv_form.json differs from what the manuscript renders")
+check("submission version", fresh.get("manuscript_version") == version_line)
+sub_ = json.load(open("paper/submission.json", encoding="utf-8"))
+ai_ok = ("## Use of AI tools and author responsibility" in manuscript and form.get("ai_models") == sub_["ai_models"]
+         and form.get("human_role") == sub_["human_role"] and sub_["human_role"].strip())
+check("AI disclosure", bool(ai_ok), "the AI statement or the author's role is missing or differs")
+print("   submission: %d fields of paper/certxiv_form.json equal to the text rendered from paper/paper.md (abstract %d, summary %d characters); "
+      "AI disclosure present" % (n_text, len(fresh.get("abstract", "")), len(fresh.get("plain_summary", ""))))
+sub_dir = os.path.join("paper", "submitted")
+if os.path.isdir(sub_dir):                     # records of what certXiv published for earlier versions: differences are reported
+    for fn_ in sorted(os.listdir(sub_dir)):
+        if fn_.endswith(".json"):
+            old_ = json.load(open(os.path.join(sub_dir, fn_), encoding="utf-8"))
+            diff_ = [k_ for k_ in ("title", "authors", "abstract", "plain_summary", "ai_models", "human_role") if k_ in old_ and old_[k_] != form.get(k_)]
+            print("   %s: fields that differ from this revision's form: %s" % (fn_, ", ".join(diff_) or "none"))
+
+
+def git_head():
+    g_ = os.path.join(ROOT, ".git")
+    try:
+        head_ = open(os.path.join(g_, "HEAD")).read().strip()
+        if not head_.startswith("ref: "):
+            return head_
+        ref_ = head_[5:]
+        if os.path.exists(os.path.join(g_, ref_)):
+            return open(os.path.join(g_, ref_)).read().strip()
+        for ln_ in open(os.path.join(g_, "packed-refs")):
+            if ln_.strip().endswith(" " + ref_):
+                return ln_.split()[0]
+    except OSError:
+        return None
+    return None
+
+
+commit = git_head()
+print("   commit replayed: %s" % (commit or "not available (no .git directory)"))
+rev_files = manifest["revision"]["files"] if manifest else None
+rec_path = os.path.join(HERE, "replay-record-%s.json" % rev_files) if rev_files else None
+cohorts = dict(slope_cohort=sorted(rec_pair), curve_cohort=sorted(rec_rise),
+               root_search=sorted(r4_committed),
+               anchors=sorted(n_ for n_, v_ in r4_committed.items() if "anchor" in v_))
+if manifest:
+    check("manifest cohorts", manifest["substances"] == cohorts)
+if WRITE_RECORD:
+    check("recorded replay commit", bool(commit and rec_path), "record from the committed release checkout")
+if rec_path and os.path.exists(rec_path) and not WRITE_RECORD:
+    rec_ = json.load(open(rec_path, encoding="utf-8"))
+    same_ = rec_.get("files") == file_hashes
+    check("recorded replay", rec_.get("outcome") == "OK" and same_ and bool(rec_.get("commit")) and rec_.get("revision") == manifest["revision"], "the record is not for these files" if not same_ else "the recorded replay failed")
+    print("   recorded replay of revision %s: commit %s, %s, Python %s; outcome %s; run on %s files as these" % (
+        rev_files, rec_.get("commit"), rec_.get("utc"), rec_.get("python"), rec_.get("outcome"), "the same" if same_ else "DIFFERENT"))
+elif rec_path and not WRITE_RECORD:
+    check("recorded replay", False, "generate the revision-specific record from the tagged commit with --record")
+
+counts = dict(predicted_slopes=n_slope, measured_slopes=n_meas, melting_curves=n_rise, bulk_moduli=n_kt, common_pressures=n_cp,
+              volume_closure_values=n_vol, volume_melting_pressures=n_volp, volume_no_state=n_none, volume_derived=n_der,
+              out_of_sample=n_blind, statistics_values=n_leaves[0], tables=1, manuscript_numbers=n_numbers, anchor_dKdf=n_anchor,
+              root_scans=n_scan, literature_comparisons=n_lit, headline_statistics=n_head, claims=n_claims, submission_fields=n_text, manifest_files=len(file_hashes))
+if manifest:
+    for k_, exp_ in manifest["checks"].items():
+        check("required check " + k_, counts.get(k_, 0) == exp_, "%d run, %d required" % (counts.get(k_, 0), exp_))
+    missing_kinds = sorted(set(counts) - set(manifest["checks"]))
+    check("manifest check list", not missing_kinds, "kinds of check not in the manifest: %s" % missing_kinds)
+    print("   required checks: %d kinds, every one run the required number of times" % len(manifest["checks"])
+          if not any(f_.startswith("required check") for f_ in failures) else "   required checks: SOME SKIPPED")
 
 # ======================================================================================================
 print("\nSummary")
@@ -508,6 +778,23 @@ k = recomputed_S["curves"]["all"]
 print("   headline: n = %d, geometric-mean ratio %.3f, r.m.s. log deviation %.3f, %d within 15 %%; median rise error %.1f %% (n = %d)" % (
     c["n"], c["gm"], c["rms_log"], c["within15"], k["closure_median_abs_pct"], k["n"]))
 print("   run time %.1f s" % (time.time() - t_start))
+if not failures and WRITE_MANIFEST:
+    S_ = recomputed_S
+    man_ = dict(
+        about="Manifest of this revision for anc/verify.py: the substances of each cohort, every input and result file the replay "
+              "reads with its sha256, and the number of checks of each kind that must run. Written by 'python anc/verify.py "
+              "--write-manifest' at the release; a replay fails if a file differs or a required check is skipped.",
+        revision=dict(manuscript=version_line.split(",")[0], files=sub_["version"], certxiv=sub_["published"]["id"],
+                      certxiv_version=sub_.get("certxiv_version", "")),
+        substances=cohorts,
+        files=file_hashes, checks=counts)
+    json.dump(man_, open(MAN_PATH, "w", encoding="utf-8"), indent=1)
+    print("\nwrote anc/manifest.json (%d files, %d kinds of check)" % (len(file_hashes), len(counts)))
+if not failures and WRITE_RECORD and rec_path:
+    json.dump(dict(revision=manifest["revision"], commit=commit, utc=time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
+                   python=platform.python_version(), platform=platform.platform(), outcome="OK", counts=counts, files=file_hashes,
+                   run_time_s=round(time.time() - t_start, 1)), open(rec_path, "w", encoding="utf-8"), indent=1)
+    print("\nwrote %s" % os.path.relpath(rec_path, ROOT))
 if failures:
     print("\n[FAIL] %d check(s) failed:" % len(failures))
     for f_ in failures[:40]:

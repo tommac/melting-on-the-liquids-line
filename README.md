@@ -25,14 +25,14 @@ functions, the whole melting curve. Nothing is fitted.
 | Test | Result |
 |---|---|
 | Initial slope of the melting line, all 19 solved substances (primary cohort) | geometric-mean ratio predicted/measured 1.02 (95 % interval 0.93–1.13); r.m.s. log deviation 0.21 (0.09–0.33); 14 of 19 within ±15 % |
-| Same without isobutane, whose published melting correlation fails a consistency screen (isobutane alone: ratio 2.08) | 0.98; 0.13; 14 of 18 |
+| Same without isobutane, whose published melting correlation implies a decrease in liquid density along coexistence (isobutane alone: ratio 2.08) | 0.98; 0.13; 14 of 18 |
 | Same, 12 substances whose measured slope rests on data near the triple point (class A) | 1.03; 0.06; 12 of 12 |
 | Liquid-only "adiabat rule" (first order; known), primary cohort | 0.83; 0.34; 5 of 20 |
 | Melting curves, 18 substances (primary cohort), endpoint pressures 35–999 MPa, no melting-curve input | median error of the predicted melting-point rise 9 % (interval 4–16 %); adiabat rule 26 %; the adiabat's shape scaled to the closure's initial slope 11 %, so most of the gain is the initial slope |
-| Independent crystal volumes (Table 10 of the paper) | 12 substances, median difference 1.1 % at the state of the measurement; for argon and carbon dioxide the measured crystal volumes side with the measured slopes (predicted crystal 1.5 and 2–3 % too large); propane's values fall into two groups 3 % apart; none found for isobutane |
+| Independent crystal volumes (Table 10 of the paper) | 14 substances, median difference 1.1 % at the state of the measurement; for argon and carbon dioxide the measured crystal volumes side with the measured slopes (predicted crystal 1.5 and 2–3 % too large); propane's values fall into two groups 3 % apart; none found for isobutane |
 | Out-of-sample: benzene 25 °C, toluene 0 and 25 °C (Osugi et al. 1968) | predicted rise of the melting point too large by 5–13 % at 69–843 MPa (melting temperature high by 0.9–3.4 %) |
 | Propagated input uncertainty of a predicted slope | median 6 % with the assumed input uncertainties and no correlation between them; 2–8 % for any correlations between them (−1 to +1); a second published equation of state changes the slope by 0.4–8 % (3 fluids) |
-| Hydrogen, water; fluorine | outside the domain of the theory (γ < 0 at the triple point), rejected before any comparison; fluorine: no solution |
+| Hydrogen, water; fluorine | fail the liquid-derivative screen (γ < 0 at the triple point); no fluorine root found over the searched interval |
 | C4–C5 alkanes | slopes underestimated (ratios 0.83, 0.85, 0.69); rise at high pressure overestimated (up to +41 %) |
 
 ## What this is and is not
@@ -51,6 +51,10 @@ functions, the whole melting curve. Nothing is fitted.
 - Typical accuracy is about 10 % in the initial slope for small rigid molecules. It is worse for chain molecules and
   does not apply to hydrogen or water.
 
+## What changed in version 4
+
+This revision addresses the certXiv v2 referee report. The primary benchmarks retain 19 initial slopes and 18 melting curves. The revision corrects the derivation of the solid bulk modulus, checks the derivative at each selected anchor, and reports the finite density and temperature searches used to assess the branches. It adds the 120 K isobutane liquid-state comparison, the methanol comparison with the secondary compilation of the ultrasonic data, and the eligible n-pentane and propylene crystal-volume measurements. Tables 18 and 19 give the per-fluid reference-adiabat limits and paired comparisons within the documented coverage. The manifest and recorded replay identify the exact files and checks for this revision.
+
 ## What changed in version 3
 
 Version 3 answers certXiv's review of version 2. One change corrects an error; the others report more of what the
@@ -64,7 +68,7 @@ analysis already computed. The paper's Section 3.9 lists them; in short:
 3. **Every root** of the closure equation, with residuals, bulk moduli and the limits of the equations of state; the
    predicted coexistence branches are followed beyond the compared range.
 4. **Independent volume evidence** in one table, with what each value rests on (`analysis/volume_evidence.py`): crystal volumes of
-   12 substances, 20 of them as compiled for the project's second paper,
+   14 substances, 20 of them as compiled for the project's second paper,
    [The Solid in the Liquid](https://github.com/tommac/the-solid-in-the-liquid) (tag v1.0.1). For argon and carbon dioxide they show
    the residual of the slope to be the closure's error.
 5. **Curvature tested**: two curves with the closure's initial slope, errors at common pressures, and the effect of the

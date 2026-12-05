@@ -269,6 +269,91 @@ V6, _ = crystal_volume(Crystal(liq, ad, tc, 6.0), ad, R["CH3OH-KDB08"]["T"], 0.0
 cry["methanol_f6"] = dict(V=V6, dev_pct=100 * (V6 / R["CH3OH-KDB08"]["value"] - 1))
 out["crystal"] = cry
 
+# ---- Version 4: eligibility rules, comparison classes, and the uncertainty of volumes carried to the triple point ---------
+# The five rules are fixed here, before any summary of Version 4 is computed, and applied mechanically to the attributes
+# recorded for each value in data/volume_evidence.csv.  A value enters the summaries only if it passes all five; every
+# value is listed in Table 10 with the rules it fails.
+RULES = [
+    ("phase", "the crystal that coexists with the liquid at the triple point", lambda e: e["coexisting_phase"] == "yes"),
+    ("isotopologue", "natural isotopic composition", lambda e: e["isotopologue"] == "natural"),
+    ("preparation", "a bulk sample (single crystal, powder or condensed bulk sample) of traceable origin, not a film",
+     lambda e: not any(w in e["preparation"] for w in ("film", "handbook", "estimate", "not stated", "derived from"))),
+    ("independence", "not derived from a melting slope or a melting curve, by the stated method", lambda e: e["from_melting_slope"] == "no"),
+    ("state", "temperature and pressure of the measured state known (zero or saturation pressure, or the triple point)",
+     lambda e: e["p_state"] in ("0", "triple")),
+]
+NEAR = 0.02                     # a state within 2 % of T_t (at zero or saturation pressure) counts as "near the triple point"
+EVD = {e["id"]: e for e in EV}
+elig = {}
+for x in out["rows"]:
+    e = EVD[x["id"]]
+    failed = [nm for nm, _, f in RULES if not f(e)]
+    x.update(phase=e["phase"], isotopologue=e["isotopologue"], preparation=e["preparation"], p_state=e["p_state"],
+             u_basis=e["u_basis"], failed_rules=failed, eligible=int(not failed))
+    if x["closure"] is None:
+        x["comparison"] = "no volume from the model"
+    elif x["quantity"] == "dV":
+        x["comparison"] = "volume change at the triple point"
+    elif x["state"] == "triple" or abs(x["T"] / x["Tt"] - 1) <= NEAR:
+        x["comparison"] = "direct, near the triple point"
+    else:
+        x["comparison"] = "off-anchor"
+    if x["eligible"]:
+        elig[x["id"]] = x
+ev_v = [x for x in elig.values() if x["quantity"] == "Vs" and x["closure"] is not None]
+direct = [x for x in ev_v if x["comparison"] == "direct, near the triple point"]
+offa = [x for x in ev_v if x["comparison"] == "off-anchor"]
+near4 = {}
+for x in ev_v:
+    if x["name"] not in near4 or abs(x["T"] - x["Tt"]) < abs(near4[x["name"]]["T"] - near4[x["name"]]["Tt"]):
+        near4[x["name"]] = x
+
+
+def summ(lst):
+    d = [x["closure_dev_pct"] for x in lst]
+    return dict(n=len(lst), n_substances=len({x["name"] for x in lst}), median_abs_pct=float(np.median(np.abs(d))) if d else float("nan"),
+                min_pct=min(d) if d else float("nan"), max_pct=max(d) if d else float("nan"),
+                n_within1=sum(abs(v) <= 1.0 for v in d), n_within2=sum(abs(v) <= 2.0 for v in d),
+                ids=[x["id"] for x in lst])
+
+
+# carried to the triple point: with the closure crystal's own expansion and compression, and its uncertainty.  The transport
+# uncertainty is the transport correction times the relative error of the closure's expansion where one source gives two
+# temperatures (cry["expansion_ratio"]), or times the median of those errors otherwise; the measurement uncertainty is the
+# one recorded (where none is recorded the result is a lower bound).  Both propagate into the volume change on melting,
+# dV = V_l - V_s, with the amplification V_s/dV, and so into the slope of Eq. (1).
+exp_err = {k: abs(v - 1) for k, v in cry["expansion_ratio"].items()}
+exp_err_med = float(np.median(list(exp_err.values())))
+transport = {}
+for n, x in sorted(near4.items()):
+    V_tp = x["at_triple_point_via_closure"]
+    corr = V_tp - x["value"]
+    u_tr = abs(corr) * exp_err.get(n, exp_err_med)
+    u_me = x["u"] if np.isfinite(x["u"]) else float("nan")
+    u_tot = math.hypot(u_tr, u_me) if np.isfinite(u_me) else u_tr
+    dV = x["V_liquid"] - V_tp
+    amp = V_tp / dV
+    transport[n] = dict(id=x["id"], T=x["T"], value=x["value"], V_tp=V_tp, correction=corr, u_transport=u_tr,
+                        transport_err_basis="own pair" if n in exp_err else "median of the pairs", u_measurement=u_me,
+                        u_total=u_tot, u_total_is_lower_bound=int(not np.isfinite(u_me)), dV=dV, amplification=amp,
+                        u_dV_rel=u_tot / dV, slope_ratio_eq1=eq1_slope_ratio(x, V_tp),
+                        slope_ratio_closure=fnum(TP[n]["slope_pred"]) / fnum(TP[n]["slope_exp"]),
+                        closure_vs_measured_pct=100 * (x["closure_tp"] / V_tp - 1),
+                        correlation_vs_measured_pct=100 * (x["from_correlation_tp"] / V_tp - 1))
+    t_ = transport[n]
+    # where does the measured, transported volume put the slope?  ratio of Eq. (1) to the measured slope, with its uncertainty
+    t_["slope_ratio_eq1_u"] = t_["slope_ratio_eq1"] * t_["u_dV_rel"]
+    t_["closure_within_u"] = int(abs(t_["closure_vs_measured_pct"]) <= 100 * u_tot / V_tp)
+    t_["correlation_within_u"] = int(abs(t_["correlation_vs_measured_pct"]) <= 100 * u_tot / V_tp)
+out["v4"] = dict(
+    rules=[dict(name=nm, text=tx) for nm, tx, _ in RULES], near_fraction=NEAR,
+    n_values=len(out["rows"]), n_eligible=len(elig), failed={nm: sorted(x["id"] for x in out["rows"] if nm in x["failed_rules"]) for nm, _, _ in RULES},
+    no_volume=[dict(id=x["id"], name=x["name"], T=x["T"], p_max_MPa=x.get("p_max", float("nan")) / 1e6) for x in out["rows"] if x["closure"] is None],
+    direct=summ(direct), off_anchor=summ(offa), all_states=summ(ev_v), nearest=summ(list(near4.values())),
+    dV_direct=[dict(id=x["id"], name=x["name"], value=x["value"], closure=x["closure"], closure_dev_pct=x["closure_dev_pct"],
+                    correlation_dev_pct=x["correlation_dev_pct"], eligible=x["eligible"]) for x in out["rows"] if x["quantity"] == "dV"],
+    transport=transport, expansion_error_median=exp_err_med, expansion_error=exp_err)
+
 json.dump(out, open("results/volume_evidence.json", "w"), indent=1)
 for x in out["rows"]:
     if x["closure"] is None:

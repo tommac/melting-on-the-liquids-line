@@ -1,0 +1,2 @@
+name,form,T0_K,a_MPa,b,T_min_K,T_max_K,P_min_MPa,P_max_MPa,max_dev_K,source,read_in
+Methanol,Simon-Glatzel p = a[(T/T0)^b - 1],175.17,358.6,3.2443,176,208,9.1,265,0.12,Sun1988,"de With (2023), Table 4; the row cites another reference there, but its range (9.1-265 MPa), its sample (methanol 99.5 %) and the ethanol row of the same table, whose constants are those of Sun et al. as shipped with CoolProp, identify it as Sun et al.; we could not read Sun et al. themselves"

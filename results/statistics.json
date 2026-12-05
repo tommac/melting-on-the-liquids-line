@@ -10,7 +10,7 @@
    "W": 0.015,
    "outside_factor": 2.0,
    "measured": {
-    "U": 0.06,
+    "U": 0.16277930484727637,
     "A": 0.027565744042332294,
     "B": 0.2761810547954185,
     "C": 0.2761810547954185
@@ -20,7 +20,7 @@
    "betaV_pct": 1.0,
    "W_pct": 1.5,
    "measured_pct": {
-    "U": 6.0,
+    "U": 16.277930484727637,
     "A": 2.756574404233229,
     "B": 27.61810547954185,
     "C": 27.61810547954185
@@ -142,7 +142,7 @@
    "closure_crc_as_tabulated": {
     "n": 19,
     "gm": 1.0275316780801098,
-    "rms_log": 0.22069588145563432,
+    "rms_log": 0.2206958814556343,
     "median_abs_pct": 10.76192859308085,
     "within15": 13,
     "max_abs_log": 0.7309349496087587,
@@ -169,7 +169,7 @@
    "adiabat_rule": {
     "n": 20,
     "gm": 0.8292345402241453,
-    "rms_log": 0.33856588352081635,
+    "rms_log": 0.3385658835208163,
     "median_abs_pct": 19.36377529258957,
     "within15": 5,
     "max_abs_log": 0.7659608695442667,
@@ -203,7 +203,7 @@
     "min_ratio": 0.32241800823824235,
     "max_ratio": 4.636561878728405,
     "gm_ci": [
-     0.5874099881007443,
+     0.5874099881007442,
      1.0403810575042693
     ],
     "rms_log_ci": [
@@ -277,22 +277,22 @@
    "paired_closure_vs_adiabat": {
     "n": 19,
     "rms_log_closure": 0.21284885434277392,
-    "rms_log_adiabat": 0.34435618500082177,
+    "rms_log_adiabat": 0.3443561850008217,
     "rms_difference_ci": [
      -0.22001716411491723,
-     -0.06702878847365269
+     -0.06702878847365264
     ],
     "closure_better_in": 16,
     "wilcoxon_p": 0.000125885009765625,
     "wilcoxon_n": 19,
-    "rms_difference": -0.13150733065804784
+    "rms_difference": -0.1315073306580478
    }
   },
   "v1_substances": {
    "closure": {
     "n": 18,
     "gm": 0.9764673609391934,
-    "rms_log": 0.13468526285505564,
+    "rms_log": 0.1346852628550556,
     "median_abs_pct": 9.322980402612197,
     "within15": 14,
     "max_abs_log": 0.37592279571024273,
@@ -304,7 +304,7 @@
     ],
     "rms_log_ci": [
      0.08097871974138157,
-     0.1876137157326006
+     0.18761371573260058
     ],
     "median_abs_pct_ci": [
      3.513852620428098,
@@ -335,7 +335,7 @@
      1.0569512843075575
     ],
     "rms_log_ci": [
-     0.09360026219089397,
+     0.09360026219089398,
      0.1993601039891419
     ],
     "median_abs_pct_ci": [
@@ -358,11 +358,11 @@
     "min_ratio": 0.5362407683046821,
     "max_ratio": 1.1379008299509887,
     "gm_ci": [
-     0.7250874732811974,
+     0.7250874732811973,
      0.8551662299049397
     ],
     "rms_log_ci": [
-     0.21364333858219117,
+     0.2136433385821912,
      0.3791280316133266
     ],
     "median_abs_pct_ci": [
@@ -385,12 +385,12 @@
     "min_ratio": 0.32241800823824235,
     "max_ratio": 4.636561878728405,
     "gm_ci": [
-     0.5678515139345327,
+     0.5678515139345326,
      1.037643036940514
     ],
     "rms_log_ci": [
      0.530989710888763,
-     0.8992914612238434
+     0.8992914612238433
     ],
     "median_abs_pct_ci": [
      13.600342758418037,
@@ -444,7 +444,7 @@
     ],
     "rms_log_ci": [
      0.08825008908689595,
-     1.0444771609179868
+     1.044477160917987
     ],
     "median_abs_pct_ci": [
      1.7707958864515094,
@@ -458,23 +458,23 @@
    },
    "paired_closure_vs_adiabat": {
     "n": 18,
-    "rms_log_closure": 0.13468526285505564,
+    "rms_log_closure": 0.1346852628550556,
     "rms_log_adiabat": 0.30426107275980696,
     "rms_difference_ci": [
      -0.23982470214074128,
-     -0.10354909378013188
+     -0.10354909378013191
     ],
     "closure_better_in": 15,
     "wilcoxon_p": 0.00019073486328125,
     "wilcoxon_n": 18,
-    "rms_difference": -0.16957580990475132
+    "rms_difference": -0.16957580990475135
    }
   },
   "screened": {
    "closure": {
     "n": 18,
     "gm": 0.9764673609391934,
-    "rms_log": 0.13468526285505564,
+    "rms_log": 0.1346852628550556,
     "median_abs_pct": 9.322980402612197,
     "within15": 14,
     "max_abs_log": 0.37592279571024273,
@@ -486,7 +486,7 @@
     ],
     "rms_log_ci": [
      0.08097871974138157,
-     0.1876137157326006
+     0.18761371573260058
     ],
     "median_abs_pct_ci": [
      3.513852620428098,
@@ -517,7 +517,7 @@
      1.0569512843075575
     ],
     "rms_log_ci": [
-     0.09360026219089397,
+     0.09360026219089398,
      0.1993601039891419
     ],
     "median_abs_pct_ci": [
@@ -540,11 +540,11 @@
     "min_ratio": 0.5362407683046821,
     "max_ratio": 1.1379008299509887,
     "gm_ci": [
-     0.7250874732811974,
+     0.7250874732811973,
      0.8551662299049397
     ],
     "rms_log_ci": [
-     0.21364333858219117,
+     0.2136433385821912,
      0.3791280316133266
     ],
     "median_abs_pct_ci": [
@@ -567,12 +567,12 @@
     "min_ratio": 0.32241800823824235,
     "max_ratio": 4.636561878728405,
     "gm_ci": [
-     0.5678515139345327,
+     0.5678515139345326,
      1.037643036940514
     ],
     "rms_log_ci": [
      0.530989710888763,
-     0.8992914612238434
+     0.8992914612238433
     ],
     "median_abs_pct_ci": [
      13.600342758418037,
@@ -626,7 +626,7 @@
     ],
     "rms_log_ci": [
      0.08825008908689595,
-     1.0444771609179868
+     1.044477160917987
     ],
     "median_abs_pct_ci": [
      1.7707958864515094,
@@ -640,16 +640,16 @@
    },
    "paired_closure_vs_adiabat": {
     "n": 18,
-    "rms_log_closure": 0.13468526285505564,
+    "rms_log_closure": 0.1346852628550556,
     "rms_log_adiabat": 0.30426107275980696,
     "rms_difference_ci": [
      -0.23982470214074128,
-     -0.10354909378013188
+     -0.10354909378013191
     ],
     "closure_better_in": 15,
     "wilcoxon_p": 0.00019073486328125,
     "wilcoxon_n": 18,
-    "rms_difference": -0.16957580990475132
+    "rms_difference": -0.16957580990475135
    }
   },
   "class_A": {
@@ -700,7 +700,7 @@
     ],
     "rms_log_ci": [
      0.04981727859573301,
-     0.1449660378630234
+     0.14496603786302342
     ],
     "median_abs_pct_ci": [
      2.0151904897212414,
@@ -750,11 +750,11 @@
     "max_ratio": 4.636561878728405,
     "gm_ci": [
      0.7199504087971875,
-     1.4144781460124913
+     1.4144781460124916
     ],
     "rms_log_ci": [
-     0.3121579322812074,
-     0.8830018224903556
+     0.3121579322812075,
+     0.8830018224903555
     ],
     "median_abs_pct_ci": [
      7.9979610818808,
@@ -807,7 +807,7 @@
      1.906562483818816
     ],
     "rms_log_ci": [
-     0.02907354382737889,
+     0.029073543827378895,
      1.2650961393177842
     ],
     "median_abs_pct_ci": [
@@ -838,7 +838,7 @@
    "closure": {
     "n": 18,
     "gm": 0.9764673609391934,
-    "rms_log": 0.13468526285505564,
+    "rms_log": 0.1346852628550556,
     "median_abs_pct": 9.322980402612197,
     "within15": 14,
     "max_abs_log": 0.37592279571024273,
@@ -850,7 +850,7 @@
     ],
     "rms_log_ci": [
      0.08097871974138157,
-     0.1876137157326006
+     0.18761371573260058
     ],
     "median_abs_pct_ci": [
      3.513852620428098,
@@ -881,7 +881,7 @@
      1.0569512843075575
     ],
     "rms_log_ci": [
-     0.09360026219089397,
+     0.09360026219089398,
      0.1993601039891419
     ],
     "median_abs_pct_ci": [
@@ -904,11 +904,11 @@
     "min_ratio": 0.5362407683046821,
     "max_ratio": 1.1379008299509887,
     "gm_ci": [
-     0.7250874732811974,
+     0.7250874732811973,
      0.8551662299049397
     ],
     "rms_log_ci": [
-     0.21364333858219117,
+     0.2136433385821912,
      0.3791280316133266
     ],
     "median_abs_pct_ci": [
@@ -931,12 +931,12 @@
     "min_ratio": 0.32241800823824235,
     "max_ratio": 4.636561878728405,
     "gm_ci": [
-     0.5678515139345327,
+     0.5678515139345326,
      1.037643036940514
     ],
     "rms_log_ci": [
      0.530989710888763,
-     0.8992914612238434
+     0.8992914612238433
     ],
     "median_abs_pct_ci": [
      13.600342758418037,
@@ -990,7 +990,7 @@
     ],
     "rms_log_ci": [
      0.08825008908689595,
-     1.0444771609179868
+     1.044477160917987
     ],
     "median_abs_pct_ci": [
      1.7707958864515094,
@@ -1004,16 +1004,16 @@
    },
    "paired_closure_vs_adiabat": {
     "n": 18,
-    "rms_log_closure": 0.13468526285505564,
+    "rms_log_closure": 0.1346852628550556,
     "rms_log_adiabat": 0.30426107275980696,
     "rms_difference_ci": [
      -0.23982470214074128,
-     -0.10354909378013188
+     -0.10354909378013191
     ],
     "closure_better_in": 15,
     "wilcoxon_p": 0.00019073486328125,
     "wilcoxon_n": 18,
-    "rms_difference": -0.16957580990475132
+    "rms_difference": -0.16957580990475135
    }
   },
   "class_B": {
@@ -1117,7 +1117,7 @@
      0.4273850940218401
     ],
     "rms_log_ci": [
-     0.8550666616430044,
+     0.8550666616430045,
      1.0600967821112663
     ],
     "median_abs_pct_ci": [
@@ -1171,7 +1171,7 @@
      0.9022596154784963
     ],
     "rms_log_ci": [
-     0.12641498007587984,
+     0.1264149800758798,
      0.3560353912886319
     ],
     "median_abs_pct_ci": [
@@ -1189,7 +1189,7 @@
     "rms_log_closure": 0.2156217697993994,
     "rms_log_adiabat": 0.3766783091575134,
     "rms_difference_ci": [
-     -0.21605619670526666,
+     -0.2160561967052667,
      -0.09605198185576422
     ],
     "closure_better_in": 5,
@@ -1348,7 +1348,7 @@
    "closure": {
     "n": 15,
     "gm": 1.074809660525338,
-    "rms_log": 0.210272298021406,
+    "rms_log": 0.21027229802140598,
     "median_abs_pct": 5.770837421284247,
     "within15": 12,
     "max_abs_log": 0.7309349496087587,
@@ -1380,7 +1380,7 @@
    "closure_crc_as_tabulated": {
     "n": 15,
     "gm": 1.0902351027036798,
-    "rms_log": 0.2202809264493194,
+    "rms_log": 0.22028092644931938,
     "median_abs_pct": 8.818265640177824,
     "within15": 11,
     "max_abs_log": 0.7309349496087587,
@@ -1391,7 +1391,7 @@
      1.2238526737469309
     ],
     "rms_log_ci": [
-     0.0826275309543101,
+     0.08262753095431008,
      0.34915092649976237
     ],
     "median_abs_pct_ci": [
@@ -1406,8 +1406,8 @@
    },
    "adiabat_rule": {
     "n": 16,
-    "gm": 0.8652397300610765,
-    "rms_log": 0.3232692103382017,
+    "gm": 0.8652397300610766,
+    "rms_log": 0.32326921033820166,
     "median_abs_pct": 17.98003858251628,
     "within15": 5,
     "max_abs_log": 0.7659608695442667,
@@ -1429,7 +1429,7 @@
      0.125,
      0.5625
     ],
-    "bias_pct": -13.476026993892354
+    "bias_pct": -13.476026993892344
    },
    "Rln2_rule": {
     "n": 16,
@@ -1473,7 +1473,7 @@
     ],
     "rms_log_ci": [
      0.07061423191830447,
-     0.49220321862508515
+     0.4922032186250852
     ],
     "median_abs_pct_ci": [
      2.9560152856152766,
@@ -1496,10 +1496,10 @@
     "max_ratio": 12.538186226576197,
     "gm_ci": [
      0.9537514992156054,
-     1.8163040991468407
+     1.8163040991468404
     ],
     "rms_log_ci": [
-     0.07089275010304275,
+     0.07089275010304276,
      1.17913520403357
     ],
     "median_abs_pct_ci": [
@@ -1514,8 +1514,8 @@
    },
    "paired_closure_vs_adiabat": {
     "n": 15,
-    "rms_log_closure": 0.210272298021406,
-    "rms_log_adiabat": 0.32990433247396794,
+    "rms_log_closure": 0.21027229802140598,
+    "rms_log_adiabat": 0.32990433247396783,
     "rms_difference_ci": [
      -0.2444051185152445,
      -0.048271684664370845
@@ -1523,7 +1523,7 @@
     "closure_better_in": 12,
     "wilcoxon_p": 0.00152587890625,
     "wilcoxon_n": 15,
-    "rms_difference": -0.11963203445256193
+    "rms_difference": -0.11963203445256185
    }
   },
   "eos_in_range": {
@@ -1542,7 +1542,7 @@
     ],
     "rms_log_ci": [
      0.06711901356964581,
-     0.14495083533160502
+     0.144950835331605
     ],
     "median_abs_pct_ci": [
      1.7410020330169695,
@@ -1589,7 +1589,7 @@
    "adiabat_rule": {
     "n": 10,
     "gm": 0.8519749909888812,
-    "rms_log": 0.20954808228729838,
+    "rms_log": 0.2095480822872984,
     "median_abs_pct": 16.73186531404387,
     "within15": 3,
     "max_abs_log": 0.3563910727290711,
@@ -1654,7 +1654,7 @@
      1.1479394850971718
     ],
     "rms_log_ci": [
-     0.06068802908914792,
+     0.06068802908914793,
      0.3033000101410723
     ],
     "median_abs_pct_ci": [
@@ -1697,15 +1697,15 @@
    "paired_closure_vs_adiabat": {
     "n": 10,
     "rms_log_closure": 0.109518236894465,
-    "rms_log_adiabat": 0.20954808228729838,
+    "rms_log_adiabat": 0.2095480822872984,
     "rms_difference_ci": [
-     -0.15304191298527542,
+     -0.15304191298527547,
      -0.03867582594552974
     ],
     "closure_better_in": 8,
     "wilcoxon_p": 0.013671875,
     "wilcoxon_n": 10,
-    "rms_difference": -0.10002984539283338
+    "rms_difference": -0.10002984539283341
    }
   },
   "eos_extrapolated": {
@@ -1720,11 +1720,11 @@
     "max_ratio": 2.0770216107050317,
     "gm_ci": [
      0.8714816885851864,
-     1.267292142355713
+     1.2672921423557133
     ],
     "rms_log_ci": [
      0.08054967181028977,
-     0.45082472579802846
+     0.4508247257980284
     ],
     "median_abs_pct_ci": [
      2.4949080107741994,
@@ -1752,11 +1752,11 @@
     "max_ratio": 2.0770216107050317,
     "gm_ci": [
      0.8714816885851864,
-     1.267292142355713
+     1.2672921423557133
     ],
     "rms_log_ci": [
      0.08054967181028977,
-     0.45082472579802846
+     0.4508247257980284
     ],
     "median_abs_pct_ci": [
      2.4949080107741994,
@@ -1833,11 +1833,11 @@
     "max_ratio": 2.7339455557061996,
     "gm_ci": [
      0.8269947990069525,
-     1.3289449484134337
+     1.3289449484134335
     ],
     "rms_log_ci": [
      0.08640296939702938,
-     0.6054975551801188
+     0.6054975551801189
     ],
     "median_abs_pct_ci": [
      2.9560152856152766,
@@ -1860,7 +1860,7 @@
     "max_ratio": 12.538186226576197,
     "gm_ci": [
      0.8769789148558622,
-     2.5662508010247813
+     2.566250801024782
     ],
     "rms_log_ci": [
      0.14447807155986722,
@@ -1905,8 +1905,8 @@
      1.186906588169127
     ],
     "rms_log_ci": [
-     0.05585175476400169,
-     0.34589040196651544
+     0.0558517547640017,
+     0.3458904019665155
     ],
     "median_abs_pct_ci": [
      2.289378946425513,
@@ -1952,20 +1952,20 @@
    },
    "adiabat_rule": {
     "n": 15,
-    "gm": 0.8625282766805644,
-    "rms_log": 0.31727063795730476,
+    "gm": 0.8625282766805643,
+    "rms_log": 0.31727063795730465,
     "median_abs_pct": 17.93697541399306,
     "within15": 4,
     "max_abs_log": 0.7659608695442667,
     "min_ratio": 0.5467301835362192,
     "max_ratio": 2.151060270269767,
     "gm_ci": [
-     0.7614598740873884,
+     0.7614598740873882,
      1.0114404420909073
     ],
     "rms_log_ci": [
-     0.18609237111362056,
-     0.4357284260139621
+     0.1860923711136206,
+     0.43572842601396217
     ],
     "median_abs_pct_ci": [
      12.280564048726683,
@@ -1975,23 +1975,23 @@
      0.06666666666666667,
      0.5333333333333333
     ],
-    "bias_pct": -13.747172331943558
+    "bias_pct": -13.747172331943569
    },
    "Rln2_rule": {
     "n": 15,
     "gm": 0.9539326475421204,
-    "rms_log": 0.6338836815047896,
+    "rms_log": 0.6338836815047895,
     "median_abs_pct": 33.31440555662481,
     "within15": 6,
     "max_abs_log": 1.5339731171689583,
     "min_ratio": 0.3644413915272998,
     "max_ratio": 4.636561878728405,
     "gm_ci": [
-     0.7002650786646085,
+     0.7002650786646084,
      1.3321325998070526
     ],
     "rms_log_ci": [
-     0.3657119928308123,
+     0.36571199283081235,
      0.8734344977359656
     ],
     "median_abs_pct_ci": [
@@ -2007,7 +2007,7 @@
    "closure_iso_reference": {
     "n": 14,
     "gm": 1.0269389281384935,
-    "rms_log": 0.2835761907031616,
+    "rms_log": 0.28357619070316165,
     "median_abs_pct": 4.81436111152923,
     "within15": 11,
     "max_abs_log": 1.0057458243164237,
@@ -2042,10 +2042,10 @@
     "max_ratio": 12.538186226576197,
     "gm_ci": [
      0.9614530643333312,
-     1.9255197241388688
+     1.9255197241388686
     ],
     "rms_log_ci": [
-     0.049922884671479616,
+     0.04992288467147961,
      1.2194258681373629
     ],
     "median_abs_pct_ci": [
@@ -2061,15 +2061,15 @@
    "paired_closure_vs_adiabat": {
     "n": 14,
     "rms_log_closure": 0.2075144960101192,
-    "rms_log_adiabat": 0.32408279109566507,
+    "rms_log_adiabat": 0.324082791095665,
     "rms_difference_ci": [
-     -0.2498783279050135,
-     -0.050004814252554645
+     -0.24987832790501352,
+     -0.05000481425255459
     ],
     "closure_better_in": 12,
     "wilcoxon_p": 0.0006103515625,
     "wilcoxon_n": 14,
-    "rms_difference": -0.11656829508554586
+    "rms_difference": -0.11656829508554581
    }
   },
   "flexible": {
@@ -2114,7 +2114,7 @@
    "Rln2_rule": {
     "n": 3,
     "gm": 0.39067895438275135,
-    "rms_log": 0.951051685239725,
+    "rms_log": 0.9510516852397249,
     "median_abs_pct": 59.649341393069236,
     "within15": 0,
     "max_abs_log": 1.1319064130912282,
@@ -2222,7 +2222,7 @@
    "closure": {
     "n": 11,
     "gm": 1.0205632468861703,
-    "rms_log": 0.059840202188562286,
+    "rms_log": 0.05984020218856229,
     "median_abs_pct": 4.532797230081997,
     "within15": 11,
     "max_abs_log": 0.10688194180486758,
@@ -2234,7 +2234,7 @@
     ],
     "rms_log_ci": [
      0.037720305536156754,
-     0.07834948585976483
+     0.07834948585976484
     ],
     "median_abs_pct_ci": [
      1.7410020330169695,
@@ -2307,7 +2307,7 @@
    },
    "Rln2_rule": {
     "n": 12,
-    "gm": 1.0792287646694736,
+    "gm": 1.0792287646694738,
     "rms_log": 0.585562551224143,
     "median_abs_pct": 15.429496279445354,
     "within15": 6,
@@ -2320,7 +2320,7 @@
     ],
     "rms_log_ci": [
      0.23628504058224736,
-     0.8774842306247702
+     0.8774842306247701
     ],
     "median_abs_pct_ci": [
      6.655479201156189,
@@ -2330,7 +2330,7 @@
      0.25,
      0.75
     ],
-    "bias_pct": 7.9228764669473595
+    "bias_pct": 7.922876466947382
    },
    "closure_iso_reference": {
     "n": 11,
@@ -2373,7 +2373,7 @@
      2.0224102435492615
     ],
     "rms_log_ci": [
-     0.03059450214048651,
+     0.030594502140486517,
      1.3213275143894307
     ],
     "median_abs_pct_ci": [
@@ -2388,10 +2388,10 @@
    },
    "paired_closure_vs_adiabat": {
     "n": 11,
-    "rms_log_closure": 0.059840202188562286,
+    "rms_log_closure": 0.05984020218856229,
     "rms_log_adiabat": 0.25663967365266965,
     "rms_difference_ci": [
-     -0.2920079106590464,
+     -0.29200791065904635,
      -0.09680645669177379
     ],
     "closure_better_in": 9,
@@ -2652,14 +2652,14 @@
  "null_constant_volume_change": {
   "all": {
    "n": 19,
-   "x_geometric_mean_pct": 8.202306757873275,
+   "x_geometric_mean_pct": 8.20230675787328,
    "rms_log_in_sample": 0.5442153565611767,
    "rms_log_leave_one_out": 0.5744495430367976,
    "within15_leave_one_out": 7
   },
   "class_AB": {
    "n": 18,
-   "x_geometric_mean_pct": 7.763145716764369,
+   "x_geometric_mean_pct": 7.763145716764372,
    "rms_log_in_sample": 0.5050654896949,
    "rms_log_leave_one_out": 0.5347752243828352,
    "within15_leave_one_out": 6
@@ -2723,7 +2723,7 @@
    ],
    "adiabat_n": 18,
    "adiabat_median_abs_pct": 25.681749950862944,
-   "adiabat_mean_abs_pct": 32.15435494250748,
+   "adiabat_mean_abs_pct": 32.15435494250749,
    "adiabat_overestimates": 17,
    "Terr_mean_median_pct": 1.3984333743695003,
    "Terr_mean_max_pct": 9.866176518992363,
@@ -3213,7 +3213,7 @@
    ],
    "adiabat_n": 12,
    "adiabat_median_abs_pct": 24.098391240219918,
-   "adiabat_mean_abs_pct": 28.796893538083406,
+   "adiabat_mean_abs_pct": 28.796893538083413,
    "adiabat_overestimates": 12,
    "Terr_mean_median_pct": 0.7152061312883852,
    "Terr_mean_max_pct": 6.2210383101171125,
@@ -3539,7 +3539,7 @@
    ],
    "adiabat_n": 14,
    "adiabat_median_abs_pct": 24.098391240219918,
-   "adiabat_mean_abs_pct": 28.82648449662682,
+   "adiabat_mean_abs_pct": 28.826484496626822,
    "adiabat_overestimates": 13,
    "Terr_mean_median_pct": 0.7152061312883852,
    "Terr_mean_max_pct": 6.2210383101171125,
@@ -3693,7 +3693,7 @@
    ],
    "adiabat_n": 8,
    "adiabat_median_abs_pct": 33.52841298504856,
-   "adiabat_mean_abs_pct": 41.07559341868963,
+   "adiabat_mean_abs_pct": 41.07559341868962,
    "adiabat_overestimates": 7,
    "Terr_mean_median_pct": 0.969963455092873,
    "Terr_mean_max_pct": 9.866176518992363,
@@ -3960,7 +3960,7 @@
    ],
    "adiabat_n": 11,
    "adiabat_median_abs_pct": 23.536319331919266,
-   "adiabat_mean_abs_pct": 28.58211327128493,
+   "adiabat_mean_abs_pct": 28.582113271284936,
    "adiabat_overestimates": 11,
    "Terr_mean_median_pct": 0.7789002484659735,
    "Terr_mean_max_pct": 6.2210383101171125,
@@ -4087,7 +4087,7 @@
     "log_ratio": 0.0032547790683931615,
     "melt_class": "A",
     "u_pred_pct": 13.784732724096987,
-    "z": 0.02315307877584823
+    "z": 0.023153078775848223
    },
    "Ethane": {
     "S_H": 0.017135942033772552,
@@ -4227,11 +4227,11 @@
     "u_gamma": 0.04127174686128101,
     "u_W": 0.015811602093586122,
     "u_pred": 0.04422321982599128,
-    "u_meas": 0.06,
+    "u_meas": 0.16277930484727637,
     "log_ratio": 0.20870809991466013,
     "melt_class": "U",
     "u_pred_pct": 4.4223219825991285,
-    "z": 2.8000783131407645
+    "z": 1.2373051907380976
    },
    "Neon": {
     "S_H": 0.24499267945337708,
@@ -4249,7 +4249,7 @@
     "log_ratio": 0.08450901706524637,
     "melt_class": "A",
     "u_pred_pct": 4.309671538180291,
-    "z": 1.6519041089103452
+    "z": 1.651904108910345
    },
    "Nitrogen": {
     "S_H": 0.10454946184685794,
@@ -4285,7 +4285,7 @@
     "log_ratio": -0.05944047080121412,
     "melt_class": "A",
     "u_pred_pct": 7.040291877516022,
-    "z": -0.786175254013014
+    "z": -0.7861752540130139
    },
    "Propylene": {
     "S_H": 0.041289927250488016,
@@ -4321,7 +4321,7 @@
     "log_ratio": -0.18679471801840203,
     "melt_class": "B",
     "u_pred_pct": 12.937394003955886,
-    "z": -0.6124792568820163
+    "z": -0.6124792568820162
    },
    "n-Pentane": {
     "S_H": 0.21614313744756186,
@@ -4339,7 +4339,7 @@
     "log_ratio": -0.37592279571024273,
     "melt_class": "B",
     "u_pred_pct": 17.472613923779072,
-    "z": -1.1502770780843288
+    "z": -1.150277078084329
    },
    "n-Propane": {
     "S_H": 0.24136908185233522,
@@ -4357,7 +4357,7 @@
     "log_ratio": -0.1360699055906467,
     "melt_class": "B",
     "u_pred_pct": 3.477509542815218,
-    "z": -0.48882394729576684
+    "z": -0.4888239472957667
    }
   },
   "S_H_median": 0.1267875212548374,
@@ -4397,28 +4397,28 @@
   ],
   "model_scatter_all": {
    "n": 19,
-   "chi2_without_model_term": 29.347763115567297,
-   "s_model": 0.05611021816274575,
-   "s_model_pct": 5.611021816274575
+   "chi2_without_model_term": 23.038248690873505,
+   "s_model": 0.03312427870347734,
+   "s_model_pct": 3.312427870347734
   },
   "model_scatter_class_AB": {
    "n": 18,
-   "chi2_without_model_term": 24.796901442426226,
-   "s_model": 0.03986533164961342,
-   "s_model_pct": 3.986533164961342
+   "chi2_without_model_term": 18.487387017732434,
+   "s_model": 0.009901611863540702,
+   "s_model_pct": 0.9901611863540702
   },
   "model_scatter_class_A": {
    "n": 12,
-   "chi2_without_model_term": 14.53792008398733,
-   "s_model": 0.024916910377530598,
-   "s_model_pct": 2.4916910377530597
+   "chi2_without_model_term": 14.537920083987329,
+   "s_model": 0.02491691037753061,
+   "s_model_pct": 2.491691037753061
   },
   "inside_error_bar": {
    "expected_1": 12.9713,
    "expected_2": 18.1355,
    "n": 19,
    "within_1": 12,
-   "within_2": 16
+   "within_2": 17
   }
  },
  "eos_alternatives": {
@@ -4552,7 +4552,7 @@
    ],
    "rms_log_ci": [
     0.06711901356964581,
-    0.14495083533160502
+    0.144950835331605
    ],
    "median_abs_pct_ci": [
     1.7410020330169695,
@@ -5295,7 +5295,7 @@
   "n_substances_A": 11,
   "n_substances_B": 3,
   "u_meas_pct": {
-   "U": 6.0,
+   "U": 16.277930484727637,
    "A": 2.756574404233229,
    "B": 27.61810547954185,
    "C": 27.61810547954185
@@ -5416,6 +5416,12 @@
      "slope": 7.4,
      "source": "Sadaghiani2022"
     }
+   ],
+   "Methanol": [
+    {
+     "slope": 6.68,
+     "source": "Sun1988"
+    }
    ]
   },
   "rms_dev_A_pct": 2.756574404233229,
@@ -5425,28 +5431,28 @@
   "n_class_A": 12,
   "n_class_B_all": 6,
   "closure_vs_independent": {
-   "n": 13,
-   "gm": 0.9742074574929113,
-   "rms_log": 0.14665546320977543,
-   "median_abs_pct": 5.698654748630238,
-   "within15": 12,
+   "n": 14,
+   "gm": 0.9792347553476644,
+   "rms_log": 0.14185283565746706,
+   "median_abs_pct": 5.55909939417662,
+   "within15": 13,
    "max_abs_log": 0.48199885470885984,
    "min_ratio": 0.6175477690362635,
    "max_ratio": 1.119121378581216,
    "gm_ci": [
-    0.8902448056483356,
-    1.0368556606727475
+    0.9001414019909112,
+    1.0386275192857861
    ],
    "rms_log_ci": [
-    0.0495889942653248,
-    0.23982857703826183
+    0.04912357723300973,
+    0.23141504434418755
    ],
    "median_abs_pct_ci": [
     3.6684582341820926,
     8.015910724056951
    ],
    "within15_frac_ci": [
-    0.7692307692307693,
+    0.7857142857142857,
     1.0
    ],
    "substances": [
@@ -5459,6 +5465,7 @@
     "Isopentane",
     "Krypton",
     "Methane",
+    "Methanol",
     "Neon",
     "Nitrogen",
     "Propylene",
@@ -5474,6 +5481,7 @@
     "Isopentane": 0.9430134525136976,
     "Krypton": 0.961024662454496,
     "Methane": 1.014605737375029,
+    "Methanol": 1.0469998567484056,
     "Neon": 1.036684582341821,
     "Nitrogen": 0.9799289809733538,
     "Propylene": 0.6175477690362635,
@@ -5481,28 +5489,28 @@
    }
   },
   "closure_vs_correlation_same_substances": {
-   "n": 13,
-   "gm": 0.9907655719891864,
-   "rms_log": 0.08417459019640479,
-   "median_abs_pct": 5.459456261835582,
+   "n": 14,
+   "gm": 1.006312901059437,
+   "rms_log": 0.09844098022292802,
+   "median_abs_pct": 7.138860951006704,
    "within15": 12,
-   "max_abs_log": 0.16442945788234092,
+   "max_abs_log": 0.20870809991466013,
    "min_ratio": 0.848377601186107,
-   "max_ratio": 1.1128028712255282,
+   "max_ratio": 1.2320853002305434,
    "gm_ci": [
-    0.9455954483633154,
-    1.034618722111422
+    0.9557207061684522,
+    1.0589012193943537
    ],
    "rms_log_ci": [
-    0.05546154102247665,
-    0.10847684086768516
+    0.0642268683534244,
+    0.12890029014283183
    ],
    "median_abs_pct_ci": [
     2.289378946425513,
-    10.76192859308085
+    11.280287122552824
    ],
    "within15_frac_ci": [
-    0.7692307692307693,
+    0.6428571428571429,
     1.0
    ]
   },
@@ -5590,10 +5598,10 @@
     "state": "triple",
     "T": 63.151,
     "value": 2.525,
-    "u": NaN,
+    "u": 0.013,
     "printed": "90.13 mm\u00b3/g",
     "from_melting_slope": "no",
-    "method": "dilatometric volume change along the melting line up to 79 kg/cm\u00b2, extrapolated to the triple point",
+    "method": "dilatometric volume change along the melting line from 79 kg/cm\u00b2 up, extrapolated by the authors' fit to 1 kg/cm\u00b2 at 63.14 K",
     "source": "GrillyMills1957",
     "Tt": 63.151,
     "V_liquid": 32.30255219464866,
@@ -5601,7 +5609,15 @@
     "from_correlation": 2.4752775981475006,
     "closure_dev_pct": -0.35459201878830227,
     "correlation_dev_pct": -1.9692040337623506,
-    "Hfus_implied_kJ": 0.7242622004666042
+    "Hfus_implied_kJ": 0.7242622004666042,
+    "phase": "beta (hexagonal)",
+    "isotopologue": "natural",
+    "preparation": "bulk sample in a dilatometer",
+    "p_state": "triple",
+    "u_basis": "accuracy of 0.5 % stated by the source",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "volume change at the triple point"
    },
    "CO2-C60": {
     "id": "CO2-C60",
@@ -5621,7 +5637,18 @@
     "from_correlation": 8.905375131453365,
     "closure_dev_pct": -0.5881626557590058,
     "correlation_dev_pct": 10.625778030476575,
-    "Hfus_implied_kJ": 8.1536149716525
+    "Hfus_implied_kJ": 8.1536149716525,
+    "phase": "the only solid phase below 0.5 GPa",
+    "isotopologue": "natural",
+    "preparation": "not stated",
+    "p_state": "triple",
+    "u_basis": "not stated in our record",
+    "failed_rules": [
+     "preparation",
+     "independence"
+    ],
+    "eligible": 0,
+    "comparison": "volume change at the triple point"
    },
    "O2-R78": {
     "id": "O2-R78",
@@ -5641,7 +5668,15 @@
     "from_correlation": 0.9307156071828625,
     "closure_dev_pct": 23.4643795127351,
     "correlation_dev_pct": 16.339450897857798,
-    "Hfus_implied_kJ": 0.3782036072925129
+    "Hfus_implied_kJ": 0.3782036072925129,
+    "phase": "gamma (cubic)",
+    "isotopologue": "natural",
+    "preparation": "polycrystalline sample (the X-ray data used by the source)",
+    "p_state": "triple",
+    "u_basis": "estimated by the source from the precision of the X-ray data",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "volume change at the triple point"
    },
    "Ne-CP": {
     "id": "Ne-CP",
@@ -5666,7 +5701,18 @@
     "at_triple_point_via_closure": 13.975,
     "closure_dev_pct": 1.6108436080295663,
     "correlation_dev_pct_at_tp": 0.38176996471894764,
-    "closure_dev_pct_at_tp": 1.6108436080295663
+    "closure_dev_pct_at_tp": 1.6108436080295663,
+    "phase": "fcc",
+    "isotopologue": "natural",
+    "preparation": "handbook value, original measurement not traced",
+    "p_state": "triple",
+    "u_basis": "not stated",
+    "failed_rules": [
+     "preparation",
+     "independence"
+    ],
+    "eligible": 0,
+    "comparison": "direct, near the triple point"
    },
    "C3H8-K09-88": {
     "id": "C3H8-K09-88",
@@ -5693,7 +5739,17 @@
     "at_triple_point_via_closure": 57.79668775503534,
     "closure_dev_pct": -3.476481999629466,
     "correlation_dev_pct_at_tp": -2.5064465515243106,
-    "closure_dev_pct_at_tp": -3.4646511929433466
+    "closure_dev_pct_at_tp": -3.4646511929433466,
+    "phase": "the stable crystal (monoclinic)",
+    "isotopologue": "natural",
+    "preparation": "bulk sample grown in a constant-volume cell",
+    "p_state": "melting line, pressure not stated",
+    "u_basis": "not stated in our record",
+    "failed_rules": [
+     "state"
+    ],
+    "eligible": 0,
+    "comparison": "off-anchor"
    },
    "C3H8-K09-94": {
     "id": "C3H8-K09-94",
@@ -5720,7 +5776,17 @@
     "at_triple_point_via_closure": 57.67092198610302,
     "closure_dev_pct": -3.292434847112713,
     "correlation_dev_pct_at_tp": -2.293837644069241,
-    "closure_dev_pct_at_tp": -3.2541318886950887
+    "closure_dev_pct_at_tp": -3.2541318886950887,
+    "phase": "the stable crystal (monoclinic)",
+    "isotopologue": "natural",
+    "preparation": "bulk sample grown in a constant-volume cell",
+    "p_state": "melting line, pressure not stated",
+    "u_basis": "not stated in our record",
+    "failed_rules": [
+     "state"
+    ],
+    "eligible": 0,
+    "comparison": "off-anchor"
    },
    "C3H8-K09-102": {
     "id": "C3H8-K09-102",
@@ -5747,7 +5813,17 @@
     "at_triple_point_via_closure": 57.696878223070115,
     "closure_dev_pct": -3.373482446491749,
     "correlation_dev_pct_at_tp": -2.337792956407825,
-    "closure_dev_pct_at_tp": -3.297655191092419
+    "closure_dev_pct_at_tp": -3.297655191092419,
+    "phase": "the stable crystal (monoclinic)",
+    "isotopologue": "natural",
+    "preparation": "bulk sample grown in a constant-volume cell",
+    "p_state": "melting line, pressure not stated",
+    "u_basis": "not stated in our record",
+    "failed_rules": [
+     "state"
+    ],
+    "eligible": 0,
+    "comparison": "off-anchor"
    },
    "C3H8-K09-76": {
     "id": "C3H8-K09-76",
@@ -5772,7 +5848,15 @@
     "at_triple_point_via_closure": 57.89145622327876,
     "closure_dev_pct": -3.6410105903298406,
     "correlation_dev_pct_at_tp": -2.666043758550596,
-    "closure_dev_pct_at_tp": -3.6226798164159413
+    "closure_dev_pct_at_tp": -3.6226798164159413,
+    "phase": "the stable crystal (monoclinic)",
+    "isotopologue": "natural",
+    "preparation": "bulk sample grown in a constant-volume cell",
+    "p_state": "0",
+    "u_basis": "not stated in our record",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "off-anchor"
    },
    "C3H8-K09-67": {
     "id": "C3H8-K09-67",
@@ -5797,7 +5881,15 @@
     "at_triple_point_via_closure": 57.54640622014709,
     "closure_dev_pct": -3.0739861349093345,
     "correlation_dev_pct_at_tp": -2.0824263945496524,
-    "closure_dev_pct_at_tp": -3.0447984713333542
+    "closure_dev_pct_at_tp": -3.0447984713333542,
+    "phase": "the stable crystal (monoclinic)",
+    "isotopologue": "natural",
+    "preparation": "bulk sample grown in a constant-volume cell",
+    "p_state": "0",
+    "u_basis": "not stated in our record",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "off-anchor"
    },
    "C3H8-K09-59": {
     "id": "C3H8-K09-59",
@@ -5822,7 +5914,15 @@
     "at_triple_point_via_closure": 57.159043393277685,
     "closure_dev_pct": -2.419874592249849,
     "correlation_dev_pct_at_tp": -1.4188458679997407,
-    "closure_dev_pct_at_tp": -2.3877398728289867
+    "closure_dev_pct_at_tp": -2.3877398728289867,
+    "phase": "the stable crystal (monoclinic)",
+    "isotopologue": "natural",
+    "preparation": "bulk sample grown in a constant-volume cell",
+    "p_state": "0",
+    "u_basis": "not stated in our record",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "off-anchor"
    },
    "C3H8-K09-tp": {
     "id": "C3H8-K09-tp",
@@ -5833,7 +5933,7 @@
     "value": 58.1,
     "u": NaN,
     "printed": "58.1 cm\u00b3/mol",
-    "from_melting_slope": "no",
+    "from_melting_slope": "not stated",
     "method": "the authors' estimate for the triple point; the method is not stated",
     "source": "Konstantinov2009",
     "Tt": 85.525,
@@ -5847,7 +5947,18 @@
     "at_triple_point_via_closure": 58.1,
     "closure_dev_pct": -3.968615966869593,
     "correlation_dev_pct_at_tp": -3.015413652488841,
-    "closure_dev_pct_at_tp": -3.968615966869593
+    "closure_dev_pct_at_tp": -3.968615966869593,
+    "phase": "the stable crystal (monoclinic)",
+    "isotopologue": "natural",
+    "preparation": "estimate (method not stated)",
+    "p_state": "triple",
+    "u_basis": "not stated",
+    "failed_rules": [
+     "preparation",
+     "independence"
+    ],
+    "eligible": 0,
+    "comparison": "direct, near the triple point"
    },
    "C3H8-SL58": {
     "id": "C3H8-SL58",
@@ -5856,7 +5967,7 @@
     "state": "p0",
     "T": 77.0,
     "value": 57.8,
-    "u": NaN,
+    "u": 0.3,
     "printed": "57.8 cm\u00b3/mol",
     "from_melting_slope": "no",
     "method": "gas condensed into a calibrated flask, as quoted in Konstantinov et al.",
@@ -5872,7 +5983,15 @@
     "at_triple_point_via_closure": 58.061975223486684,
     "closure_dev_pct": -3.9234275090621384,
     "correlation_dev_pct_at_tp": -2.951898465364977,
-    "closure_dev_pct_at_tp": -3.9057250317598324
+    "closure_dev_pct_at_tp": -3.9057250317598324,
+    "phase": "not identified (frozen from the liquid in bulk)",
+    "isotopologue": "natural",
+    "preparation": "bulk sample condensed into a calibrated flask and frozen (pycnometry)",
+    "p_state": "0",
+    "u_basis": "stated by the source",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "off-anchor"
    },
    "C3H8-H21": {
     "id": "C3H8-H21",
@@ -5897,7 +6016,17 @@
     "at_triple_point_via_closure": 55.93071591324458,
     "closure_dev_pct": -0.2466686969018861,
     "correlation_dev_pct_at_tp": 0.7461530714298892,
-    "closure_dev_pct_at_tp": -0.2440193867847329
+    "closure_dev_pct_at_tp": -0.2440193867847329,
+    "phase": "the stable crystal (monoclinic)",
+    "isotopologue": "natural",
+    "preparation": "vapour-deposited film",
+    "p_state": "0",
+    "u_basis": "stated by the source (0.005 g/cm\u00b3)",
+    "failed_rules": [
+     "preparation"
+    ],
+    "eligible": 0,
+    "comparison": "off-anchor"
    },
    "C3D8-F26": {
     "id": "C3D8-F26",
@@ -5922,7 +6051,17 @@
     "at_triple_point_via_closure": 55.27702117952689,
     "closure_dev_pct": 0.9385953066362029,
     "correlation_dev_pct_at_tp": 1.9375564484537922,
-    "closure_dev_pct_at_tp": 0.9356744135001316
+    "closure_dev_pct_at_tp": 0.9356744135001316,
+    "phase": "the stable crystal (monoclinic)",
+    "isotopologue": "C3D8",
+    "preparation": "powder",
+    "p_state": "0",
+    "u_basis": "not stated in our record",
+    "failed_rules": [
+     "isotopologue"
+    ],
+    "eligible": 0,
+    "comparison": "off-anchor"
    },
    "C3H8-F26": {
     "id": "C3H8-F26",
@@ -5947,7 +6086,18 @@
     "at_triple_point_via_closure": 56.2,
     "closure_dev_pct": -0.7220033394150005,
     "correlation_dev_pct_at_tp": 0.26342467598572394,
-    "closure_dev_pct_at_tp": -0.7220033394150005
+    "closure_dev_pct_at_tp": -0.7220033394150005,
+    "phase": "the stable crystal (monoclinic)",
+    "isotopologue": "natural",
+    "preparation": "derived from a melting slope",
+    "p_state": "triple",
+    "u_basis": "not applicable",
+    "failed_rules": [
+     "preparation",
+     "independence"
+    ],
+    "eligible": 0,
+    "comparison": "direct, near the triple point"
    },
    "O2-R78-Vs": {
     "id": "O2-R78-Vs",
@@ -5972,7 +6122,15 @@
     "at_triple_point_via_closure": 23.69,
     "closure_dev_pct": -0.7504332388745927,
     "correlation_dev_pct_at_tp": -0.5098277981020249,
-    "closure_dev_pct_at_tp": -0.7504332388745927
+    "closure_dev_pct_at_tp": -0.7504332388745927,
+    "phase": "gamma (cubic)",
+    "isotopologue": "natural",
+    "preparation": "polycrystalline sample (the X-ray data used by the source)",
+    "p_state": "triple",
+    "u_basis": "estimated by the source from the precision of the X-ray data",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "direct, near the triple point"
    },
    "N2-MHB20": {
     "id": "N2-MHB20",
@@ -5981,7 +6139,7 @@
     "state": "p0",
     "T": 63.15,
     "value": 29.278293393449,
-    "u": NaN,
+    "u": 0.1548,
     "printed": "V_cell = 86.5(3) + 0.170(6) T \u00c5\u00b3, Z = 2",
     "from_melting_slope": "no",
     "method": "neutron powder diffraction, 36\u201364 K; the authors' fit at 63.15 K",
@@ -5997,7 +6155,15 @@
     "at_triple_point_via_closure": 29.277928005045915,
     "closure_dev_pct": 1.7370467302952441,
     "correlation_dev_pct_at_tp": 1.8763164912509067,
-    "closure_dev_pct_at_tp": 1.7370684086302157
+    "closure_dev_pct_at_tp": 1.7370684086302157,
+    "phase": "beta (hexagonal)",
+    "isotopologue": "natural",
+    "preparation": "powder",
+    "p_state": "0",
+    "u_basis": "from the e.s.d.s of the authors' fit, taken as uncorrelated (an upper bound), and the stated wavelength, 1.641(1) \u00c5 (0.18 % in volume)",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "direct, near the triple point"
    },
    "N2-CDC75": {
     "id": "N2-CDC75",
@@ -6022,7 +6188,18 @@
     "at_triple_point_via_closure": 29.72,
     "closure_dev_pct": 0.22377403473441415,
     "correlation_dev_pct_at_tp": 0.3609508630590952,
-    "closure_dev_pct_at_tp": 0.22377403473441415
+    "closure_dev_pct_at_tp": 0.22377403473441415,
+    "phase": "beta (hexagonal)",
+    "isotopologue": "natural",
+    "preparation": "derived from a melting slope",
+    "p_state": "triple",
+    "u_basis": "not applicable",
+    "failed_rules": [
+     "preparation",
+     "independence"
+    ],
+    "eligible": 0,
+    "comparison": "direct, near the triple point"
    },
    "CH4-MHB20": {
     "id": "CH4-MHB20",
@@ -6031,10 +6208,10 @@
     "state": "p0",
     "T": 80.0,
     "value": 31.947456731799996,
-    "u": NaN,
+    "u": 0.324,
     "printed": "V_cell = 200.2(4) + 0.03(1) T + 0.0015(3) T\u00b2 \u00c5\u00b3, Z = 4",
     "from_melting_slope": "no",
-    "method": "neutron powder diffraction, 22\u201380 K; the authors' fit at 80 K",
+    "method": "neutron powder diffraction on hydrogenous methane (deuteration avoided), 22\u201380 K; the authors' fit at 80 K",
     "source": "MaynardCasely2020",
     "Tt": 90.6941,
     "V_liquid": 35.53418476914908,
@@ -6047,7 +6224,15 @@
     "at_triple_point_via_closure": 32.50554870138972,
     "closure_dev_pct": 1.2917389298364945,
     "correlation_dev_pct_at_tp": 1.1294497789466673,
-    "closure_dev_pct_at_tp": 1.2695608970898054
+    "closure_dev_pct_at_tp": 1.2695608970898054,
+    "phase": "phase I (fcc, orientationally disordered)",
+    "isotopologue": "natural",
+    "preparation": "powder",
+    "p_state": "0",
+    "u_basis": "from the e.s.d.s of the authors' fit, taken as uncorrelated (an upper bound), and the stated wavelength, 1.641(1) \u00c5 (0.18 % in volume)",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "off-anchor"
    },
    "CH4-CDC75": {
     "id": "CH4-CDC75",
@@ -6072,7 +6257,18 @@
     "at_triple_point_via_closure": 32.87,
     "closure_dev_pct": 0.1467187012079485,
     "correlation_dev_pct_at_tp": 0.008161087140168277,
-    "closure_dev_pct_at_tp": 0.1467187012079485
+    "closure_dev_pct_at_tp": 0.1467187012079485,
+    "phase": "phase I (fcc, orientationally disordered)",
+    "isotopologue": "natural",
+    "preparation": "derived from a melting slope",
+    "p_state": "triple",
+    "u_basis": "not applicable",
+    "failed_rules": [
+     "preparation",
+     "independence"
+    ],
+    "eligible": 0,
+    "comparison": "direct, near the triple point"
    },
    "CO2-M17-195": {
     "id": "CO2-M17-195",
@@ -6084,7 +6280,7 @@
     "u": NaN,
     "printed": "\u03c1 = 1.72391 \u2212 2.53\u00d710\u207b\u2074 T \u2212 2.87\u00d710\u207b\u2076 T\u00b2 g/cm\u00b3",
     "from_melting_slope": "no",
-    "method": "the authors' fit to their X-ray diffraction densities (80\u2013130 K) together with literature densities, 80\u2013195 K; 195 K is the upper end of the fit",
+    "method": "the authors' fit to their X-ray diffraction densities (80\u2013130 K) together with literature densities above 138 K; 195 K is the upper end of the fit, where it rests on the latter",
     "source": "Mangan2017",
     "Tt": 216.592,
     "V_liquid": 37.345095540345525,
@@ -6097,7 +6293,15 @@
     "at_triple_point_via_closure": 28.37204702669595,
     "closure_dev_pct": 3.4517530385342665,
     "correlation_dev_pct_at_tp": 0.23852132393737957,
-    "closure_dev_pct_at_tp": 3.420252357981446
+    "closure_dev_pct_at_tp": 3.420252357981446,
+    "phase": "the only solid phase below 0.5 GPa (cubic)",
+    "isotopologue": "natural",
+    "preparation": "bulk densities from the literature above 138 K, through the authors' fit",
+    "p_state": "0",
+    "u_basis": "not stated in our record",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "off-anchor"
    },
    "CO2-M17-150": {
     "id": "CO2-M17-150",
@@ -6122,7 +6326,15 @@
     "at_triple_point_via_closure": 27.885607838490227,
     "closure_dev_pct": 5.367227723866619,
     "correlation_dev_pct_at_tp": 1.9870915979715464,
-    "closure_dev_pct_at_tp": 5.224325049974499
+    "closure_dev_pct_at_tp": 5.224325049974499,
+    "phase": "the only solid phase below 0.5 GPa (cubic)",
+    "isotopologue": "natural",
+    "preparation": "bulk densities from the literature above 138 K, through the authors' fit",
+    "p_state": "0",
+    "u_basis": "not stated in our record",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "off-anchor"
    },
    "C2H4-VNV79": {
     "id": "C2H4-VNV79",
@@ -6131,7 +6343,7 @@
     "state": "p0",
     "T": 85.0,
     "value": 37.39233655934744,
-    "u": NaN,
+    "u": 0.023,
     "printed": "a = 4.626, b = 6.620, c = 4.067 \u00c5, \u03b2 = 94.39\u00b0, Z = 2",
     "from_melting_slope": "no",
     "method": "single-crystal X-ray diffraction",
@@ -6147,7 +6359,15 @@
     "at_triple_point_via_closure": 38.367904110807515,
     "closure_dev_pct": 0.15175871098360716,
     "correlation_dev_pct_at_tp": -0.11647635551174096,
-    "closure_dev_pct_at_tp": 0.14789999423798772
+    "closure_dev_pct_at_tp": 0.14789999423798772,
+    "phase": "the stable crystal (monoclinic)",
+    "isotopologue": "natural",
+    "preparation": "single crystal grown in situ",
+    "p_state": "0",
+    "u_basis": "from the e.s.d.s of the cell",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "off-anchor"
    },
    "CH3OH-KDB08": {
     "id": "CH3OH-KDB08",
@@ -6156,7 +6376,7 @@
     "state": "p0",
     "T": 160.0,
     "value": 32.33287374043999,
-    "u": NaN,
+    "u": 0.018,
     "printed": "the recorded cell",
     "from_melting_slope": "no",
     "method": "single-crystal X-ray diffraction of the high-temperature (\u03b2) phase; cell as recorded in the Crystallography Open Database, entry 4503067",
@@ -6172,7 +6392,15 @@
     "at_triple_point_via_closure": 32.585843424466816,
     "closure_dev_pct": 0.6783655665035138,
     "correlation_dev_pct_at_tp": -1.191250148716938,
-    "closure_dev_pct_at_tp": 0.6730992942521663
+    "closure_dev_pct_at_tp": 0.6730992942521663,
+    "phase": "beta (orthorhombic)",
+    "isotopologue": "natural",
+    "preparation": "single crystal grown by zone melting in a sealed capillary",
+    "p_state": "0",
+    "u_basis": "from the e.s.d. of the cell volume, 214.76(12) \u00c5\u00b3",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "off-anchor"
    },
    "C2H5OH-J76": {
     "id": "C2H5OH-J76",
@@ -6181,7 +6409,7 @@
     "state": "p0",
     "T": 87.0,
     "value": 44.9552807734,
-    "u": NaN,
+    "u": 0.06,
     "printed": "the recorded cell",
     "from_melting_slope": "no",
     "method": "single-crystal X-ray diffraction; cell as recorded in the Crystallography Open Database, entry 5910115",
@@ -6197,7 +6425,15 @@
     "at_triple_point_via_closure": 46.78106017303872,
     "closure_dev_pct": 0.24267851550248132,
     "correlation_dev_pct_at_tp": -0.6688698568715012,
-    "closure_dev_pct_at_tp": 0.23320721594877192
+    "closure_dev_pct_at_tp": 0.23320721594877192,
+    "phase": "the stable crystal (monoclinic)",
+    "isotopologue": "natural",
+    "preparation": "single crystal grown near the melting point in a sealed capillary",
+    "p_state": "0",
+    "u_basis": "from the e.s.d. of the cell volume, 298.6(4) \u00c5\u00b3",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "off-anchor"
    },
    "C6H12-BC23": {
     "id": "C6H12-BC23",
@@ -6206,7 +6442,7 @@
     "state": "p0",
     "T": 255.0,
     "value": 99.5309314109,
-    "u": NaN,
+    "u": 0.1371,
     "printed": "cubic, a = 8.712(4) \u00c5, Z = 4",
     "from_melting_slope": "no",
     "method": "single-crystal X-ray diffraction, plastic phase I",
@@ -6222,7 +6458,15 @@
     "at_triple_point_via_closure": 100.47343709484792,
     "closure_dev_pct": 0.9341469925715051,
     "correlation_dev_pct_at_tp": 0.909350630873007,
-    "closure_dev_pct_at_tp": 0.9253840908972188
+    "closure_dev_pct_at_tp": 0.9253840908972188,
+    "phase": "phase I (plastic, cubic)",
+    "isotopologue": "natural",
+    "preparation": "single crystal grown in situ in a sealed capillary",
+    "p_state": "0",
+    "u_basis": "from the e.s.d. of the cell edge, a = 8.712(4) \u00c5",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "off-anchor"
    },
    "C6H12-KFAR73": {
     "id": "C6H12-KFAR73",
@@ -6231,7 +6475,7 @@
     "state": "p0",
     "T": 195.0,
     "value": 96.0949058076537,
-    "u": NaN,
+    "u": 0.6697,
     "printed": "cubic, a = 8.61(2) \u00c5, Z = 4",
     "from_melting_slope": "no",
     "method": "X-ray diffraction, phase I; the cell edge is uncertain by 0.02 \u00c5, 0.7 % in volume",
@@ -6247,7 +6491,15 @@
     "at_triple_point_via_closure": 99.03810313652535,
     "closure_dev_pct": 2.461211799832519,
     "correlation_dev_pct_at_tp": 2.371804101666064,
-    "closure_dev_pct_at_tp": 2.388069930535308
+    "closure_dev_pct_at_tp": 2.388069930535308,
+    "phase": "phase I (plastic, cubic)",
+    "isotopologue": "natural",
+    "preparation": "single crystal (zone-melted)",
+    "p_state": "0",
+    "u_basis": "from the stated uncertainty of the cell edge, 0.02 \u00c5",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "off-anchor"
    },
    "Ar-S73": {
     "id": "Ar-S73",
@@ -6256,7 +6508,7 @@
     "state": "p0",
     "T": 83.0,
     "value": 24.5882939367175,
-    "u": NaN,
+    "u": 0.0003,
     "printed": "a = 5.46612 \u00c5",
     "from_melting_slope": "no",
     "method": "X-ray lattice parameter of the crystal",
@@ -6272,7 +6524,15 @@
     "at_triple_point_via_closure": 24.631723685015427,
     "closure_dev_pct": 1.52472969936166,
     "correlation_dev_pct_at_tp": 0.1282916539606882,
-    "closure_dev_pct_at_tp": 1.522041352094039
+    "closure_dev_pct_at_tp": 1.522041352094039,
+    "phase": "fcc",
+    "isotopologue": "natural",
+    "preparation": "single crystal grown from the melt",
+    "p_state": "0",
+    "u_basis": "scatter about the source's fitted curve, which it equates with the measurement uncertainty (no absolute-scale uncertainty stated)",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "direct, near the triple point"
    },
    "Ar-A72-77": {
     "id": "Ar-A72-77",
@@ -6281,7 +6541,7 @@
     "state": "p0",
     "T": 77.0,
     "value": 24.284,
-    "u": NaN,
+    "u": 0.012,
     "printed": "24.284 cm\u00b3/mol",
     "from_melting_slope": "no",
     "method": "zero-pressure volume of the measured isotherm (piston displacement), normalised to X-ray data",
@@ -6297,7 +6557,15 @@
     "at_triple_point_via_closure": 24.63569507542307,
     "closure_dev_pct": 1.527481592043456,
     "correlation_dev_pct_at_tp": 0.11215050041128993,
-    "closure_dev_pct_at_tp": 1.5056755195102411
+    "closure_dev_pct_at_tp": 1.5056755195102411,
+    "phase": "fcc",
+    "isotopologue": "natural",
+    "preparation": "bulk sample in a piston-cylinder",
+    "p_state": "0",
+    "u_basis": "r.m.s. deviation of the source's fit to the isotherm (a lower bound; the volume scale is that of the X-ray data it was matched to)",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "off-anchor"
    },
    "Ar-A72-60": {
     "id": "Ar-A72-60",
@@ -6306,7 +6574,7 @@
     "state": "p0",
     "T": 60.0,
     "value": 23.627,
-    "u": NaN,
+    "u": 0.02,
     "printed": "23.627 cm\u00b3/mol",
     "from_melting_slope": "no",
     "method": "zero-pressure volume of the measured isotherm (piston displacement), normalised to X-ray data",
@@ -6322,7 +6590,15 @@
     "at_triple_point_via_closure": 24.68642435511973,
     "closure_dev_pct": 1.355247598574394,
     "correlation_dev_pct_at_tp": -0.09357460625917247,
-    "closure_dev_pct_at_tp": 1.2970867935710784
+    "closure_dev_pct_at_tp": 1.2970867935710784,
+    "phase": "fcc",
+    "isotopologue": "natural",
+    "preparation": "bulk sample in a piston-cylinder",
+    "p_state": "0",
+    "u_basis": "r.m.s. deviation of the source's fit to the isotherm (a lower bound; the volume scale is that of the X-ray data it was matched to)",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "off-anchor"
    },
    "Ar-A72-40": {
     "id": "Ar-A72-40",
@@ -6331,7 +6607,7 @@
     "state": "p0",
     "T": 40.0,
     "value": 23.035,
-    "u": NaN,
+    "u": 0.011,
     "printed": "23.035 cm\u00b3/mol",
     "from_melting_slope": "no",
     "method": "zero-pressure volume of the measured isotherm (piston displacement), normalised to X-ray data",
@@ -6347,7 +6623,15 @@
     "at_triple_point_via_closure": 24.741227001020736,
     "closure_dev_pct": 1.1521671552601198,
     "correlation_dev_pct_at_tp": -0.3148706823940639,
-    "closure_dev_pct_at_tp": 1.0727103558898499
+    "closure_dev_pct_at_tp": 1.0727103558898499,
+    "phase": "fcc",
+    "isotopologue": "natural",
+    "preparation": "bulk sample in a piston-cylinder",
+    "p_state": "0",
+    "u_basis": "r.m.s. deviation of the source's fit to the isotherm (a lower bound; the volume scale is that of the X-ray data it was matched to)",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "off-anchor"
    },
    "Kr-A72-110": {
     "id": "Kr-A72-110",
@@ -6356,7 +6640,7 @@
     "state": "p0",
     "T": 110.0,
     "value": 29.686,
-    "u": NaN,
+    "u": 0.012,
     "printed": "29.686 cm\u00b3/mol",
     "from_melting_slope": "no",
     "method": "zero-pressure volume of the measured isotherm (piston displacement), normalised to X-ray data",
@@ -6372,7 +6656,15 @@
     "at_triple_point_via_closure": 30.4731112971857,
     "closure_dev_pct": -2.0157164029260044,
     "correlation_dev_pct_at_tp": -1.6054599220795662,
-    "closure_dev_pct_at_tp": -1.9636510546524932
+    "closure_dev_pct_at_tp": -1.9636510546524932,
+    "phase": "fcc",
+    "isotopologue": "natural",
+    "preparation": "bulk sample in a piston-cylinder",
+    "p_state": "0",
+    "u_basis": "r.m.s. deviation of the source's fit to the isotherm (a lower bound; the volume scale is that of the X-ray data it was matched to)",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "off-anchor"
    },
    "Kr-A72-100": {
     "id": "Kr-A72-100",
@@ -6381,7 +6673,7 @@
     "state": "p0",
     "T": 100.0,
     "value": 29.283,
-    "u": NaN,
+    "u": 0.02,
     "printed": "29.283 cm\u00b3/mol",
     "from_melting_slope": "no",
     "method": "zero-pressure volume of the measured isotherm (piston displacement), normalised to X-ray data",
@@ -6397,7 +6689,15 @@
     "at_triple_point_via_closure": 31.379140930404855,
     "closure_dev_pct": -5.13750368675262,
     "correlation_dev_pct_at_tp": -4.446467241409502,
-    "closure_dev_pct_at_tp": -4.7943160965699505
+    "closure_dev_pct_at_tp": -4.7943160965699505,
+    "phase": "fcc",
+    "isotopologue": "natural",
+    "preparation": "bulk sample in a piston-cylinder",
+    "p_state": "0",
+    "u_basis": "r.m.s. deviation of the source's fit to the isotherm (a lower bound; the volume scale is that of the X-ray data it was matched to)",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "off-anchor"
    },
    "Kr-A72-80": {
     "id": "Kr-A72-80",
@@ -6406,7 +6706,7 @@
     "state": "p0",
     "T": 80.0,
     "value": 28.655,
-    "u": NaN,
+    "u": 0.02,
     "printed": "28.655 cm\u00b3/mol",
     "from_melting_slope": "no",
     "method": "zero-pressure volume of the measured isotherm (piston displacement), normalised to X-ray data",
@@ -6420,7 +6720,15 @@
     "rho_at_p_max_over_rho_s": 1.1845735321489461,
     "closure_tp": 29.874725725813086,
     "from_correlation_tp": 29.98387770829868,
-    "density_g_cm3": 2.924376199616123
+    "density_g_cm3": 2.924376199616123,
+    "phase": "fcc",
+    "isotopologue": "natural",
+    "preparation": "bulk sample in a piston-cylinder",
+    "p_state": "0",
+    "u_basis": "r.m.s. deviation of the source's fit to the isotherm (a lower bound; the volume scale is that of the X-ray data it was matched to)",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "no volume from the model"
    },
    "Ne-A72-19p9": {
     "id": "Ne-A72-19p9",
@@ -6429,7 +6737,7 @@
     "state": "p0",
     "T": 19.9,
     "value": 13.759,
-    "u": NaN,
+    "u": 0.005,
     "printed": "13.759 cm\u00b3/mol",
     "from_melting_slope": "no",
     "method": "zero-pressure volume of the measured isotherm (piston displacement)",
@@ -6445,7 +6753,15 @@
     "at_triple_point_via_closure": 14.300038404277695,
     "closure_dev_pct": -0.7262374449855558,
     "correlation_dev_pct_at_tp": -1.8998973571074496,
-    "closure_dev_pct_at_tp": -0.6987604314801832
+    "closure_dev_pct_at_tp": -0.6987604314801832,
+    "phase": "fcc",
+    "isotopologue": "natural",
+    "preparation": "bulk sample in a piston-cylinder",
+    "p_state": "0",
+    "u_basis": "r.m.s. deviation of the source's fit to the isotherm (a lower bound; the volume scale is that of the X-ray data it was matched to)",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "off-anchor"
    },
    "Ne-A72-13p5": {
     "id": "Ne-A72-13p5",
@@ -6454,7 +6770,7 @@
     "state": "p0",
     "T": 13.5,
     "value": 13.49,
-    "u": NaN,
+    "u": 0.005,
     "printed": "13.490 cm\u00b3/mol",
     "from_melting_slope": "no",
     "method": "zero-pressure volume of the measured isotherm (piston displacement)",
@@ -6470,7 +6786,185 @@
     "at_triple_point_via_closure": 14.513554469434732,
     "closure_dev_pct": -2.3234920327101505,
     "correlation_dev_pct_at_tp": -3.3430963992114093,
-    "closure_dev_pct_at_tp": -2.1596299918996142
+    "closure_dev_pct_at_tp": -2.1596299918996142,
+    "phase": "fcc",
+    "isotopologue": "natural",
+    "preparation": "bulk sample in a piston-cylinder",
+    "p_state": "0",
+    "u_basis": "r.m.s. deviation of the source's fit to the isotherm (a lower bound; the volume scale is that of the X-ray data it was matched to)",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "off-anchor"
+   },
+   "C5H12-NM64": {
+    "id": "C5H12-NM64",
+    "name": "n-Pentane",
+    "quantity": "Vs",
+    "state": "p0",
+    "T": 128.15,
+    "value": 82.05,
+    "u": 0.45,
+    "printed": "a = 4.10, b = 9.04, c = 14.70 \u00c5, V = 545 \u00c5\u00b3, Z = 4 at about \u2212145 \u00b0C",
+    "from_melting_slope": "no",
+    "method": "X-ray diffraction at about \u2212145 \u00b0C (exposures at 123\u2013133 K)",
+    "source": "NormanMathisen1964",
+    "Tt": 143.47,
+    "V_liquid": 94.47905386852977,
+    "closure": 82.66192476703907,
+    "KT_crystal": 4452071466.064128,
+    "p": 0.0,
+    "closure_tp": 83.23880593974081,
+    "from_correlation_tp": 86.76087756333104,
+    "density_g_cm3": 0.8793269957343084,
+    "at_triple_point_via_closure": 82.62688117270174,
+    "closure_dev_pct": 0.7457949628751681,
+    "correlation_dev_pct_at_tp": 5.003210011023729,
+    "closure_dev_pct_at_tp": 0.7405880003628074,
+    "phase": "the only known crystal (orthorhombic, Pbcn)",
+    "isotopologue": "natural",
+    "preparation": "single crystal grown in a sealed capillary",
+    "p_state": "0",
+    "u_basis": "from the stated uncertainty of the cell edges, 0.02 \u00c5",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "off-anchor"
+   },
+   "C5H12-BWB99": {
+    "id": "C5H12-BWB99",
+    "name": "n-Pentane",
+    "quantity": "Vs",
+    "state": "p0",
+    "T": 90.0,
+    "value": 83.256,
+    "u": 0.018,
+    "printed": "a = 4.1357(8), b = 9.025(3), c = 14.816(5) \u00c5, Z = 4",
+    "from_melting_slope": "no",
+    "method": "single-crystal X-ray diffraction at 90 K; cell as recorded in the Cambridge Structural Database (PENTAN01) and in Table 1 of Liu and Pulham (2020)",
+    "source": "Boese1999",
+    "Tt": 143.47,
+    "V_liquid": 94.47905386852977,
+    "closure": 81.3865970198385,
+    "KT_crystal": 5176172344.265456,
+    "p": 0.0,
+    "closure_tp": 83.23880593974081,
+    "from_correlation_tp": 86.76087756333104,
+    "density_g_cm3": 0.8665895551071394,
+    "at_triple_point_via_closure": 85.10820891990231,
+    "closure_dev_pct": -2.2453672770268773,
+    "correlation_dev_pct_at_tp": 1.941843994137038,
+    "closure_dev_pct_at_tp": -2.1965013761725882,
+    "phase": "the only known crystal (orthorhombic, Pbcn)",
+    "isotopologue": "natural",
+    "preparation": "single crystal grown in a capillary",
+    "p_state": "0",
+    "u_basis": "from the e.s.d. of the cell volume, 553.00(12) \u00c5\u00b3",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "off-anchor"
+   },
+   "C3H6-SL58": {
+    "id": "C3H6-SL58",
+    "name": "Propylene",
+    "quantity": "Vs",
+    "state": "p0",
+    "T": 77.0,
+    "value": 52.2,
+    "u": 0.2,
+    "printed": "0.806 \u00b1 0.003 g/cm\u00b3, 52.2 \u00b1 0.2 cm\u00b3/mol",
+    "from_melting_slope": "no",
+    "method": "gas condensed into a calibrated flask at 77 K and frozen; at least eight determinations",
+    "source": "StewartLaRock1958",
+    "Tt": 87.953,
+    "V_liquid": 54.780824499692756,
+    "closure": 50.62620096507675,
+    "KT_crystal": 3302540513.2369003,
+    "p": 0.0,
+    "closure_tp": 51.087033618125076,
+    "from_correlation_tp": 51.450048125999835,
+    "density_g_cm3": 0.8061252873563217,
+    "at_triple_point_via_closure": 52.66083265304833,
+    "closure_dev_pct": -3.014940679929612,
+    "correlation_dev_pct_at_tp": -2.2992126520779754,
+    "closure_dev_pct_at_tp": -2.9885570653470306,
+    "phase": "not identified (frozen from the liquid in bulk)",
+    "isotopologue": "natural",
+    "preparation": "bulk sample condensed into a calibrated flask and frozen (pycnometry)",
+    "p_state": "0",
+    "u_basis": "stated by the source",
+    "failed_rules": [],
+    "eligible": 1,
+    "comparison": "off-anchor"
+   },
+   "C3D6-F26": {
+    "id": "C3D6-F26",
+    "name": "Propylene",
+    "quantity": "Vs",
+    "state": "p0",
+    "T": 85.0,
+    "value": 51.607,
+    "u": 0.0003,
+    "printed": "V = 685.569(4) \u00c5\u00b3, Z = 8 (C\u2083D\u2086)",
+    "from_melting_slope": "no",
+    "method": "neutron powder diffraction on deuterated propylene (96 atom % D), 10\u201385 K",
+    "source": "Fortes2026",
+    "Tt": 87.953,
+    "V_liquid": 54.780824499692756,
+    "closure": 50.960504004592494,
+    "KT_crystal": 3165364973.587229,
+    "p": 0.0,
+    "closure_tp": 51.087033618125076,
+    "from_correlation_tp": 51.450048125999835,
+    "density_g_cm3": 0.8153882225279515,
+    "at_triple_point_via_closure": 51.73352961353258,
+    "closure_dev_pct": -1.2527292720125316,
+    "correlation_dev_pct_at_tp": -0.5479647138914578,
+    "closure_dev_pct_at_tp": -1.2496653528901946,
+    "phase": "beta (orthorhombic, the stable crystal)",
+    "isotopologue": "C3D6",
+    "preparation": "powder (liquid quenched in liquid nitrogen and ground)",
+    "p_state": "0",
+    "u_basis": "from the e.s.d. of the cell volume, 685.569(4) \u00c5\u00b3",
+    "failed_rules": [
+     "isotopologue"
+    ],
+    "eligible": 0,
+    "comparison": "off-anchor"
+   },
+   "C3H6-H21": {
+    "id": "C3H6-H21",
+    "name": "Propylene",
+    "quantity": "Vs",
+    "state": "p0",
+    "T": 65.0,
+    "value": 53.81,
+    "u": 0.34,
+    "printed": "0.782 g/cm\u00b3",
+    "from_melting_slope": "no",
+    "method": "vapour-deposited film; quartz-crystal microbalance and laser interferometry",
+    "source": "Hudson2021",
+    "Tt": 87.953,
+    "V_liquid": 54.780824499692756,
+    "closure": 50.14943107334744,
+    "KT_crystal": 3545724537.515985,
+    "p": 0.0,
+    "closure_tp": 51.087033618125076,
+    "from_correlation_tp": 51.450048125999835,
+    "density_g_cm3": 0.7820059468500278,
+    "at_triple_point_via_closure": 54.747602544777635,
+    "closure_dev_pct": -6.8027670073454,
+    "correlation_dev_pct_at_tp": -6.0231941957289425,
+    "closure_dev_pct_at_tp": -6.68626342798958,
+    "phase": "crystalline, phase not established",
+    "isotopologue": "natural",
+    "preparation": "vapour-deposited film",
+    "p_state": "0",
+    "u_basis": "stated by the source (0.005 g/cm\u00b3)",
+    "failed_rules": [
+     "phase",
+     "preparation"
+    ],
+    "eligible": 0,
+    "comparison": "off-anchor"
    }
   },
   "propane": {
@@ -6546,7 +7040,7 @@
    "p_closure_plus5K_MPa": 23.902404075839915,
    "p_correlation_plus5K_MPa": 12.88811800112084
   },
-  "n_rows": 36,
+  "n_rows": 41,
   "n2_co2_max_abs_pct": 0.5881626557590058,
   "co2_from_correlation_nist": 8.688170859954504,
   "from_slope": [
@@ -6557,10 +7051,10 @@
   "crystal": {
    "nearest": {
     "n-Propane": {
-     "id": "C3H8-K09-tp",
-     "T": 85.525,
-     "T_over_Tt": 1.0,
-     "dev_pct": -3.968615966869593
+     "id": "C3H8-K09-88",
+     "T": 88.0,
+     "T_over_Tt": 1.0289389067524115,
+     "dev_pct": -3.476481999629466
     },
     "Oxygen": {
      "id": "O2-R78-Vs",
@@ -6627,14 +7121,26 @@
      "T": 19.9,
      "T_over_Tt": 0.8102605863192182,
      "dev_pct": -0.7262374449855558
+    },
+    "n-Pentane": {
+     "id": "C5H12-NM64",
+     "T": 128.15,
+     "T_over_Tt": 0.8932180943751308,
+     "dev_pct": 0.7457949628751681
+    },
+    "Propylene": {
+     "id": "C3D6-F26",
+     "T": 85.0,
+     "T_over_Tt": 0.9664252498493513,
+     "dev_pct": -1.2527292720125316
     }
    },
-   "n_substances": 12,
-   "median_abs_pct": 1.1129429612039998,
-   "min_pct": -3.968615966869593,
+   "n_substances": 14,
+   "median_abs_pct": 1.0934381322920184,
+   "min_pct": -3.476481999629466,
    "max_pct": 3.4517530385342665,
-   "n_within1": 6,
-   "n_within2": 9,
+   "n_within1": 7,
+   "n_within2": 11,
    "expansion_ratio": {
     "Argon": 1.0844931349861227,
     "Krypton": 3.2482124893775643,
@@ -6713,10 +7219,10 @@
     "V": 32.286336236519254,
     "dev_pct": -0.14393247038394508
    },
-   "min_abs_pct": 3.968615966869593,
+   "min_abs_pct": 3.476481999629466,
    "max_abs_pct": 3.4517530385342665,
    "n_compiled": 20,
-   "n_independent_rows": 29,
+   "n_independent_rows": 33,
    "kr80": {
     "value": 28.655
    }
@@ -7265,7 +7771,7 @@
      "adiabat_rule": {
       "n": 20,
       "gm": 0.8246902330163521,
-      "rms_log": 0.33847801865421956,
+      "rms_log": 0.3384780186542195,
       "median_abs_pct": 19.50951031203373,
       "within15": 5,
       "bias_pct": -17.530976698364785
@@ -7295,7 +7801,7 @@
      "adiabat_rule": {
       "n": 20,
       "gm": 0.8292345402241453,
-      "rms_log": 0.33856588352081635,
+      "rms_log": 0.3385658835208163,
       "median_abs_pct": 19.36377529258957,
       "within15": 5,
       "bias_pct": -17.076545977585468
@@ -7334,18 +7840,18 @@
      },
      "Rln2_rule": {
       "n": 19,
-      "gm": 0.7486836499688891,
+      "gm": 0.748683649968889,
       "rms_log": 0.7276987093815047,
       "median_abs_pct": 54.27606048882851,
       "within15": 6,
-      "bias_pct": -25.131635003111086
+      "bias_pct": -25.131635003111096
      }
     },
     "new": {
      "closure": {
       "n": 18,
       "gm": 0.9764673609391934,
-      "rms_log": 0.13468526285505564,
+      "rms_log": 0.1346852628550556,
       "median_abs_pct": 9.322980402612197,
       "within15": 14,
       "worst": [
@@ -7388,11 +7894,11 @@
      },
      "adiabat_rule": {
       "n": 13,
-      "gm": 0.7970593832819887,
+      "gm": 0.7970593832819886,
       "rms_log": 0.277331140822185,
       "median_abs_pct": 18.05133835510764,
       "within15": 4,
-      "bias_pct": -20.294061671801135
+      "bias_pct": -20.294061671801146
      },
      "Rln2_rule": {
       "n": 13,
@@ -7439,7 +7945,7 @@
      "closure": {
       "n": 6,
       "gm": 0.9583907536992001,
-      "rms_log": 0.3547413734511809,
+      "rms_log": 0.35474137345118095,
       "median_abs_pct": 16.247939071100976,
       "within15": 2,
       "worst": [
@@ -7469,7 +7975,7 @@
      "closure": {
       "n": 6,
       "gm": 0.9614734803239128,
-      "rms_log": 0.35747485660222417,
+      "rms_log": 0.3574748566022242,
       "median_abs_pct": 16.10041875483987,
       "within15": 2,
       "worst": [
@@ -7489,7 +7995,7 @@
      "Rln2_rule": {
       "n": 6,
       "gm": 0.47695484548518735,
-      "rms_log": 0.878068309074852,
+      "rms_log": 0.8780683090748519,
       "median_abs_pct": 59.50724084708473,
       "within15": 0,
       "bias_pct": -52.30451545148127
@@ -7506,12 +8012,12 @@
    "new": 27.61810547954185
   },
   "model_scatter_all_pct": {
-   "old": 4.052360091615159,
-   "new": 5.611021816274575
+   "old": 2.5386731534377884,
+   "new": 3.312427870347734
   },
   "model_scatter_class_A_pct": {
-   "old": 2.0697981705879767,
-   "new": 2.4916910377530597
+   "old": 2.0697981705879784,
+   "new": 2.491691037753061
   },
   "changed_more_than_1pct": [
    "IsoButane",
@@ -8873,175 +9379,175 @@
     "rho_betaV_cv": -1.0,
     "rho_gamma_W": -0.5,
     "u_pred_median_pct": 7.783827076404112,
-    "s_model_all_pct": 2.8169100871612076,
+    "s_model_all_pct": 0.0,
     "s_model_class_A_pct": 0.0
    },
    {
     "rho_betaV_cv": -1.0,
     "rho_gamma_W": 0.0,
     "u_pred_median_pct": 7.150514846503513,
-    "s_model_all_pct": 4.114687598211332,
+    "s_model_all_pct": 0.0,
     "s_model_class_A_pct": 0.0
    },
    {
     "rho_betaV_cv": -1.0,
     "rho_gamma_W": 0.5,
     "u_pred_median_pct": 6.455366851293003,
-    "s_model_all_pct": 5.162808532440434,
-    "s_model_class_A_pct": 1.5760889755186178
+    "s_model_all_pct": 2.493968695184727,
+    "s_model_class_A_pct": 1.5760889755186198
    },
    {
     "rho_betaV_cv": -1.0,
     "rho_gamma_W": 1.0,
     "u_pred_median_pct": 5.67570786770055,
-    "s_model_all_pct": 6.105219885186945,
+    "s_model_all_pct": 3.9640178227893883,
     "s_model_class_A_pct": 3.2475914663497543
    },
    {
     "rho_betaV_cv": -0.5,
     "rho_gamma_W": -1.0,
     "u_pred_median_pct": 7.773820782533089,
-    "s_model_all_pct": 2.69554000996002,
+    "s_model_all_pct": 0.0,
     "s_model_class_A_pct": 0.0
    },
    {
     "rho_betaV_cv": -0.5,
     "rho_gamma_W": -0.5,
     "u_pred_median_pct": 7.196715194269528,
-    "s_model_all_pct": 3.9156690962989917,
+    "s_model_all_pct": 0.0,
     "s_model_class_A_pct": 0.0
    },
    {
     "rho_betaV_cv": -0.5,
     "rho_gamma_W": 0.0,
     "u_pred_median_pct": 6.5691041714922145,
-    "s_model_all_pct": 4.897485203031309,
-    "s_model_class_A_pct": 0.8097320667600549
+    "s_model_all_pct": 2.0537372112830736,
+    "s_model_class_A_pct": 0.8097320667600559
    },
    {
     "rho_betaV_cv": -0.5,
     "rho_gamma_W": 0.5,
     "u_pred_median_pct": 5.874823371336617,
-    "s_model_all_pct": 5.7742400236880345,
-    "s_model_class_A_pct": 2.7359374695174186
+    "s_model_all_pct": 3.514478133798166,
+    "s_model_class_A_pct": 2.735937469517418
    },
    {
     "rho_betaV_cv": -0.5,
     "rho_gamma_W": 1.0,
     "u_pred_median_pct": 5.041732313970404,
-    "s_model_all_pct": 6.599105168512673,
+    "s_model_all_pct": 4.667842408046418,
     "s_model_class_A_pct": 3.9232520943237774
    },
    {
     "rho_betaV_cv": 0.0,
     "rho_gamma_W": -1.0,
     "u_pred_median_pct": 7.116617075143774,
-    "s_model_all_pct": 3.9548432680300047,
+    "s_model_all_pct": 0.0,
     "s_model_class_A_pct": 0.0
    },
    {
     "rho_betaV_cv": 0.0,
     "rho_gamma_W": -0.5,
     "u_pred_median_pct": 6.550673066792205,
-    "s_model_all_pct": 4.82532329037978,
-    "s_model_class_A_pct": 0.6085040722635332
+    "s_model_all_pct": 1.9841857311943705,
+    "s_model_class_A_pct": 0.6085040722635349
    },
    {
     "rho_betaV_cv": 0.0,
     "rho_gamma_W": 0.0,
     "u_pred_median_pct": 5.930969285181442,
-    "s_model_all_pct": 5.611021816274575,
-    "s_model_class_A_pct": 2.4916910377530597
+    "s_model_all_pct": 3.312427870347734,
+    "s_model_class_A_pct": 2.491691037753061
    },
    {
     "rho_betaV_cv": 0.0,
     "rho_gamma_W": 0.5,
     "u_pred_median_pct": 5.238461195383101,
-    "s_model_all_pct": 6.351429352623675,
-    "s_model_class_A_pct": 3.5725744678573355
+    "s_model_all_pct": 4.3527145956907445,
+    "s_model_class_A_pct": 3.572574467857337
    },
    {
     "rho_betaV_cv": 0.0,
     "rho_gamma_W": 1.0,
     "u_pred_median_pct": 4.134378737810268,
-    "s_model_all_pct": 7.06921593844001,
+    "s_model_all_pct": 5.30535327681995,
     "s_model_class_A_pct": 4.514070065215529
    },
    {
     "rho_betaV_cv": 0.5,
     "rho_gamma_W": -1.0,
     "u_pred_median_pct": 6.373257111990788,
-    "s_model_all_pct": 4.988201486346304,
-    "s_model_class_A_pct": 1.361094952019002
+    "s_model_all_pct": 2.372360131239837,
+    "s_model_class_A_pct": 1.3610949520190028
    },
    {
     "rho_betaV_cv": 0.5,
     "rho_gamma_W": -0.5,
     "u_pred_median_pct": 5.82314648292296,
-    "s_model_all_pct": 5.6516228615569455,
-    "s_model_class_A_pct": 2.6043080184688607
+    "s_model_all_pct": 3.416872118383507,
+    "s_model_class_A_pct": 2.604308018468862
    },
    {
     "rho_betaV_cv": 0.5,
     "rho_gamma_W": 0.0,
     "u_pred_median_pct": 5.2153296835017935,
-    "s_model_all_pct": 6.285150365924349,
+    "s_model_all_pct": 4.291170296225362,
     "s_model_class_A_pct": 3.494442219876173
    },
    {
     "rho_betaV_cv": 0.5,
     "rho_gamma_W": 0.5,
     "u_pred_median_pct": 4.526620422970297,
-    "s_model_all_pct": 6.902640326055495,
+    "s_model_all_pct": 5.100927285528312,
     "s_model_class_A_pct": 4.2811734890957425
    },
    {
     "rho_betaV_cv": 0.5,
     "rho_gamma_W": 1.0,
     "u_pred_median_pct": 3.0821833736478754,
-    "s_model_all_pct": 7.51386138416523,
-    "s_model_class_A_pct": 5.038017450294636
+    "s_model_all_pct": 5.88820051120256,
+    "s_model_class_A_pct": 5.038017450294638
    },
    {
     "rho_betaV_cv": 1.0,
     "rho_gamma_W": -1.0,
     "u_pred_median_pct": 5.4967498369722785,
-    "s_model_all_pct": 5.949238189425331,
+    "s_model_all_pct": 3.8795591018217443,
     "s_model_class_A_pct": 3.1205340754367468
    },
    {
     "rho_betaV_cv": 1.0,
     "rho_gamma_W": -0.5,
     "u_pred_median_pct": 4.971779838434067,
-    "s_model_all_pct": 6.446622898106,
-    "s_model_class_A_pct": 3.74842599072341
+    "s_model_all_pct": 4.536311698709304,
+    "s_model_class_A_pct": 3.7484259907234083
    },
    {
     "rho_betaV_cv": 1.0,
     "rho_gamma_W": 0.0,
     "u_pred_median_pct": 4.384396281526588,
-    "s_model_all_pct": 6.93826554493239,
+    "s_model_all_pct": 5.166990566883123,
     "s_model_class_A_pct": 4.336365988327934
    },
    {
     "rho_betaV_cv": 1.0,
     "rho_gamma_W": 0.5,
     "u_pred_median_pct": 3.7050326240222047,
-    "s_model_all_pct": 7.4287719215485355,
+    "s_model_all_pct": 5.787969903289618,
     "s_model_class_A_pct": 4.910270294586019
    },
    {
     "rho_betaV_cv": 1.0,
     "rho_gamma_W": 1.0,
     "u_pred_median_pct": 2.0790576588700147,
-    "s_model_all_pct": 7.921944348384474,
+    "s_model_all_pct": 6.408552344909643,
     "s_model_class_A_pct": 5.486107977221878
    }
   ],
   "u_pred_median_min_pct": 2.0790576588700147,
   "u_pred_median_max_pct": 8.369352743232682,
   "s_model_all_min_pct": 0.0,
-  "s_model_all_max_pct": 7.921944348384474,
+  "s_model_all_max_pct": 6.408552344909643,
   "s_model_class_A_min_pct": 0.0,
   "s_model_class_A_max_pct": 5.486107977221878,
   "u_pred_median_version2_pct": 5.88560635460605,
@@ -9065,11 +9571,11 @@
      "Ethanol",
      "Methanol"
     ],
-    "s_model_pct": 2.617797665388665
+    "s_model_pct": 2.617797665388667
    },
    "alkanes": {
     "n": 12,
-    "gm": 1.032773966758444,
+    "gm": 1.0327739667584441,
     "rms_log": 0.09254912049906396,
     "median_abs_pct": 7.294551530731036,
     "within15": 11,
@@ -9082,11 +9588,11 @@
      "n-Pentane",
      "n-Propane"
     ],
-    "s_model_pct": 5.611995943639495
+    "s_model_pct": 3.1031045486128104
    },
    "alkenes": {
     "n": 17,
-    "gm": 1.022790889621226,
+    "gm": 1.0227908896212259,
     "rms_log": 0.22355078786457724,
     "median_abs_pct": 10.76192859308085,
     "within15": 12,
@@ -9094,7 +9600,7 @@
      "Ethylene",
      "Propylene"
     ],
-    "s_model_pct": 6.616553413788501
+    "s_model_pct": 4.3845516859681775
    },
    "diatomics": {
     "n": 16,
@@ -9107,7 +9613,7 @@
      "Nitrogen",
      "Oxygen"
     ],
-    "s_model_pct": 6.977691777442696
+    "s_model_pct": 4.653410038881295
    },
    "methane and carbon dioxide": {
     "n": 17,
@@ -9119,7 +9625,7 @@
      "CarbonDioxide",
      "Methane"
     ],
-    "s_model_pct": 5.8575681924647975
+    "s_model_pct": 3.179502292192625
    },
    "noble gases": {
     "n": 16,
@@ -9132,14 +9638,14 @@
      "Krypton",
      "Neon"
     ],
-    "s_model_pct": 5.378085749675934
+    "s_model_pct": 0.0
    }
   },
   "source": {
    "Reeves1964": {
     "n": 14,
     "gm": 1.0948738805609726,
-    "rms_log": 0.2118497316240369,
+    "rms_log": 0.21184973162403686,
     "median_abs_pct": 5.615146841559914,
     "within15": 12,
     "left_out": [
@@ -9149,7 +9655,7 @@
      "n-Pentane",
      "n-Propane"
     ],
-    "s_model_pct": 7.162585312443959
+    "s_model_pct": 4.920819314592027
    }
   },
   "substance": {
@@ -9162,7 +9668,7 @@
     "left_out": [
      "Argon"
     ],
-    "s_model_pct": 4.962685831161225
+    "s_model_pct": 0.0
    },
    "CarbonDioxide": {
     "n": 18,
@@ -9173,7 +9679,7 @@
     "left_out": [
      "CarbonDioxide"
     ],
-    "s_model_pct": 5.303936253843509
+    "s_model_pct": 2.55687620627492
    },
    "CarbonMonoxide": {
     "n": 18,
@@ -9184,7 +9690,7 @@
     "left_out": [
      "CarbonMonoxide"
     ],
-    "s_model_pct": 6.014600552766501
+    "s_model_pct": 3.727458948114795
    },
    "CycloHexane": {
     "n": 18,
@@ -9195,7 +9701,7 @@
     "left_out": [
      "CycloHexane"
     ],
-    "s_model_pct": 6.143202001483779
+    "s_model_pct": 3.8931183395157483
    },
    "Ethane": {
     "n": 18,
@@ -9206,7 +9712,7 @@
     "left_out": [
      "Ethane"
     ],
-    "s_model_pct": 5.961566537080293
+    "s_model_pct": 3.5759681546742623
    },
    "Ethanol": {
     "n": 18,
@@ -9217,7 +9723,7 @@
     "left_out": [
      "Ethanol"
     ],
-    "s_model_pct": 5.47643176568572
+    "s_model_pct": 2.928221661373472
    },
    "Ethylene": {
     "n": 18,
@@ -9228,18 +9734,18 @@
     "left_out": [
      "Ethylene"
     ],
-    "s_model_pct": 6.117558336568643
+    "s_model_pct": 3.858464389858465
    },
    "IsoButane": {
     "n": 18,
     "gm": 0.9764673609391934,
-    "rms_log": 0.13468526285505564,
+    "rms_log": 0.1346852628550556,
     "median_abs_pct": 9.322980402612197,
     "within15": 14,
     "left_out": [
      "IsoButane"
     ],
-    "s_model_pct": 3.986533164961342
+    "s_model_pct": 0.9901611863540702
    },
    "Isopentane": {
     "n": 18,
@@ -9250,7 +9756,7 @@
     "left_out": [
      "Isopentane"
     ],
-    "s_model_pct": 5.96391131828599
+    "s_model_pct": 3.694827157375967
    },
    "Krypton": {
     "n": 18,
@@ -9261,7 +9767,7 @@
     "left_out": [
      "Krypton"
     ],
-    "s_model_pct": 6.118518999702852
+    "s_model_pct": 3.8616376986250716
    },
    "Methane": {
     "n": 18,
@@ -9272,7 +9778,7 @@
     "left_out": [
      "Methane"
     ],
-    "s_model_pct": 6.1194316251279455
+    "s_model_pct": 3.855033239639612
    },
    "Methanol": {
     "n": 18,
@@ -9294,18 +9800,18 @@
     "left_out": [
      "Neon"
     ],
-    "s_model_pct": 5.472494772380908
+    "s_model_pct": 2.653596662732128
    },
    "Nitrogen": {
     "n": 18,
     "gm": 1.0178587083439987,
-    "rms_log": 0.21864750763703766,
+    "rms_log": 0.2186475076370377,
     "median_abs_pct": 10.294811879063708,
     "within15": 13,
     "left_out": [
      "Nitrogen"
     ],
-    "s_model_pct": 6.120789333989459
+    "s_model_pct": 3.8562271162056945
    },
    "Oxygen": {
     "n": 18,
@@ -9316,7 +9822,7 @@
     "left_out": [
      "Oxygen"
     ],
-    "s_model_pct": 5.9350274752479395
+    "s_model_pct": 3.5981230409759353
    },
    "Propylene": {
     "n": 18,
@@ -9327,7 +9833,7 @@
     "left_out": [
      "Propylene"
     ],
-    "s_model_pct": 6.07106776082158
+    "s_model_pct": 3.8135461461952955
    },
    "n-Butane": {
     "n": 18,
@@ -9338,7 +9844,7 @@
     "left_out": [
      "n-Butane"
     ],
-    "s_model_pct": 5.946327045770225
+    "s_model_pct": 3.676146069562547
    },
    "n-Pentane": {
     "n": 18,
@@ -9349,7 +9855,7 @@
     "left_out": [
      "n-Pentane"
     ],
-    "s_model_pct": 5.465169136592916
+    "s_model_pct": 3.1346321277836973
    },
    "n-Propane": {
     "n": 18,
@@ -9360,13 +9866,13 @@
     "left_out": [
      "n-Propane"
     ],
-    "s_model_pct": 6.01827863465089
+    "s_model_pct": 3.755105707462737
    }
   },
   "family_range": {
    "gm": [
     0.9993044584422054,
-    1.032773966758444
+    1.0327739667584441
    ],
    "rms_log": [
     0.09254912049906396,
@@ -9377,8 +9883,8 @@
     10.938935839844088
    ],
    "s_model_pct": [
-    2.617797665388665,
-    6.977691777442696
+    0.0,
+    4.653410038881295
    ],
    "rms_log_min_without": "alkanes",
    "rms_log_max_without": "diatomics"
@@ -9389,7 +9895,7 @@
     1.0383969639648127
    ],
    "rms_log": [
-    0.13468526285505564,
+    0.1346852628550556,
     0.21868006406097423
    ],
    "median_abs_pct": [
@@ -9397,12 +9903,3223 @@
     10.294811879063708
    ],
    "s_model_pct": [
-    3.036577910369637,
-    6.143202001483779
+    0.0,
+    3.8931183395157483
    ],
    "rms_log_min_without": "IsoButane",
    "rms_log_max_without": "CycloHexane"
   }
+ },
+ "v4": {
+  "anchor": {
+   "n": 19,
+   "p_res_max": 7.096237806655935e-15,
+   "mu_res_max": 6.099511075900254e-15,
+   "dS_res_max": 2.3244726078426537e-13,
+   "KT_rel_diff_max": 1.4688886218472419e-08,
+   "dKdf_rel_diff_max": 8.363312598014261e-09,
+   "dKdf_ideal_rel_diff_max": 1.5918288791549884e-06,
+   "psi_over_gamma_max": 1.591828879043966e-06,
+   "dKdf_MPa_min": 153.3307305101391,
+   "dKdf_MPa_max": 625.536781886851,
+   "f_star_over_f_min": 1.318964237869542,
+   "f_star_over_f_min_name": "krypton",
+   "f_star_over_f_max": 6.166318232480999,
+   "n_stable_assigned": 19,
+   "unstable_at_half": [],
+   "unstable_at_double": [
+    "carbon monoxide",
+    "isobutane",
+    "krypton",
+    "neon"
+   ],
+   "n_unstable_at_double": 4,
+   "jacobian_rel_diff_max": 2.6316058783226737e-06,
+   "gibbs_duhem_max": 2.117508037802196e-07,
+   "n_other_states": 5,
+   "n_other_states_unstable": 5,
+   "other_states_dmu_min": 0.4981292189708943,
+   "other_states_substances": [
+    "ethanol",
+    "ethylene",
+    "isobutane",
+    "krypton",
+    "oxygen"
+   ],
+   "per_substance": {
+    "Argon": {
+     "f": 3,
+     "KT_GPa": 1.217173977838345,
+     "dKdf_GPa": -0.323254922378979,
+     "KT_f0_GPa": 2.186938746075155,
+     "f_star": 6.765368737405404,
+     "f_star_over_f": 2.255122912468468,
+     "gamma_s": 4.816807152318042,
+     "KT_double_GPa": 0.24740921070140784,
+     "KT_half_GPa": 1.7020563614068138,
+     "KT_rel_diff": -3.5545222321076153e-10,
+     "dKdf_rel_diff": -6.899014692862693e-10,
+     "KT_liquid_GPa": 0.5190952943512986,
+     "other_states": []
+    },
+    "CarbonDioxide": {
+     "f": 5,
+     "KT_GPa": 5.249623338895862,
+     "dKdf_GPa": -0.24017689031442677,
+     "KT_f0_GPa": 6.450507791639957,
+     "f_star": 26.857320798829964,
+     "f_star_over_f": 5.371464159765993,
+     "gamma_s": 2.7976230900193935,
+     "KT_double_GPa": 4.048738887323728,
+     "KT_half_GPa": 5.85006556468193,
+     "KT_rel_diff": -1.783013736655903e-10,
+     "dKdf_rel_diff": -4.159572686290858e-11,
+     "KT_liquid_GPa": 0.5599936512844271,
+     "other_states": []
+    },
+    "CarbonMonoxide": {
+     "f": 3,
+     "KT_GPa": 0.7192458685789848,
+     "dKdf_GPa": -0.27380387257145955,
+     "KT_f0_GPa": 1.5406574881183213,
+     "f_star": 5.626865221624022,
+     "f_star_over_f": 1.8756217405413407,
+     "gamma_s": 5.3884407965675285,
+     "KT_double_GPa": -0.10216574913539354,
+     "KT_half_GPa": 1.1299516774361744,
+     "KT_rel_diff": -2.856744840684655e-10,
+     "dKdf_rel_diff": -1.9550090435416223e-09,
+     "KT_liquid_GPa": 0.49518137036661186,
+     "other_states": []
+    },
+    "CycloHexane": {
+     "f": 3,
+     "KT_GPa": 2.3514827937243923,
+     "dKdf_GPa": -0.5496364610016594,
+     "KT_f0_GPa": 4.00039218515324,
+     "f_star": 7.278251115042315,
+     "f_star_over_f": 2.426083705014105,
+     "gamma_s": 6.92618175315339,
+     "KT_double_GPa": 0.7025734107194141,
+     "KT_half_GPa": 3.1759374852268816,
+     "KT_rel_diff": -6.18062934165664e-10,
+     "dKdf_rel_diff": -4.227342476070817e-09,
+     "KT_liquid_GPa": 1.0310360908108074,
+     "other_states": []
+    },
+    "Ethane": {
+     "f": 3,
+     "KT_GPa": 2.6071531169128046,
+     "dKdf_GPa": -0.3095604010622267,
+     "KT_f0_GPa": 3.5358343423722687,
+     "f_star": 11.422114489577458,
+     "f_star_over_f": 3.8073714965258194,
+     "gamma_s": 6.099951356517872,
+     "KT_double_GPa": 1.6784719137261244,
+     "KT_half_GPa": 3.0714937185061446,
+     "KT_rel_diff": -9.596456296279143e-09,
+     "dKdf_rel_diff": 2.9662523548523723e-09,
+     "KT_liquid_GPa": 1.814189678447781,
+     "other_states": []
+    },
+    "Ethanol": {
+     "f": 6,
+     "KT_GPa": 3.998057854709484,
+     "dKdf_GPa": -0.15333073051013907,
+     "KT_f0_GPa": 4.918042242137388,
+     "f_star": 32.07473300215041,
+     "f_star_over_f": 5.345788833691735,
+     "gamma_s": 3.2969927842291353,
+     "KT_double_GPa": 3.0780734716486493,
+     "KT_half_GPa": 4.458050046239902,
+     "KT_rel_diff": 8.282847741014621e-10,
+     "dKdf_rel_diff": -8.363312598014261e-09,
+     "KT_liquid_GPa": 1.9281049608621148,
+     "other_states": [
+      {
+       "rho_ratio": 1.6062773564965014,
+       "KT_GPa": -223.46625013995046,
+       "dmu": 21.272230792390506
+      }
+     ]
+    },
+    "Ethylene": {
+     "f": 6,
+     "KT_GPa": 2.2038121882427637,
+     "dKdf_GPa": -0.18935732880553385,
+     "KT_f0_GPa": 3.3399561625086323,
+     "f_star": 17.638378105442644,
+     "f_star_over_f": 2.9397296842404406,
+     "gamma_s": 4.102503851093621,
+     "KT_double_GPa": 1.0676682154095605,
+     "KT_half_GPa": 2.7718841746593657,
+     "KT_rel_diff": 9.165483927375817e-10,
+     "dKdf_rel_diff": -2.976338508986487e-09,
+     "KT_liquid_GPa": 1.36389825036932,
+     "other_states": [
+      {
+       "rho_ratio": 1.7507533148568917,
+       "KT_GPa": -13.09510501709177,
+       "dmu": 4.258056457573127
+      }
+     ]
+    },
+    "IsoButane": {
+     "f": 6,
+     "KT_GPa": 1.360787659720518,
+     "dKdf_GPa": -0.3755886511376364,
+     "KT_f0_GPa": 3.614319577627997,
+     "f_star": 9.623079841950577,
+     "f_star_over_f": 1.6038466403250962,
+     "gamma_s": 7.46552315560559,
+     "KT_double_GPa": -0.8927442471053009,
+     "KT_half_GPa": 2.487553613133424,
+     "KT_rel_diff": -8.026093234470011e-09,
+     "dKdf_rel_diff": -5.713018946806869e-11,
+     "KT_liquid_GPa": 2.0584218265678222,
+     "other_states": [
+      {
+       "rho_ratio": 1.52036188454932,
+       "KT_GPa": -45.391825190421905,
+       "dmu": 10.745917579551419
+      }
+     ]
+    },
+    "Isopentane": {
+     "f": 6,
+     "KT_GPa": 4.016342770292372,
+     "dKdf_GPa": -0.20675962495663738,
+     "KT_f0_GPa": 5.256900525302197,
+     "f_star": 25.425179245728945,
+     "f_star_over_f": 4.237529874288158,
+     "gamma_s": 6.122025476125377,
+     "KT_double_GPa": 2.7757850205525485,
+     "KT_half_GPa": 4.636621645162285,
+     "KT_rel_diff": -7.555316372531706e-10,
+     "dKdf_rel_diff": -1.8573067528393494e-09,
+     "KT_liquid_GPa": 2.252209184988732,
+     "other_states": []
+    },
+    "Krypton": {
+     "f": 3,
+     "KT_GPa": 0.5985715855811149,
+     "dKdf_GPa": -0.625536781886851,
+     "KT_f0_GPa": 2.4751819343422694,
+     "f_star": 3.9568927136086263,
+     "f_star_over_f": 1.318964237869542,
+     "gamma_s": 6.231290958491373,
+     "KT_double_GPa": -1.2780387600794372,
+     "KT_half_GPa": 1.5368767584113923,
+     "KT_rel_diff": 8.892238057001123e-10,
+     "dKdf_rel_diff": -1.961823259399864e-09,
+     "KT_liquid_GPa": 0.5854891950767527,
+     "other_states": [
+      {
+       "rho_ratio": 1.5033868863798285,
+       "KT_GPa": -3.4157677709498504,
+       "dmu": 0.4981292189708943
+      }
+     ]
+    },
+    "Methane": {
+     "f": 3,
+     "KT_GPa": 1.27003312159307,
+     "dKdf_GPa": -0.33102566220483304,
+     "KT_f0_GPa": 2.2631101086220236,
+     "f_star": 6.836660618842444,
+     "f_star_over_f": 2.2788868729474814,
+     "gamma_s": 5.375962012712895,
+     "KT_double_GPa": 0.276956134978571,
+     "KT_half_GPa": 1.7665716149003199,
+     "KT_rel_diff": 2.8653746042550665e-11,
+     "dKdf_rel_diff": -4.428595268279878e-10,
+     "KT_liquid_GPa": 0.6879243530030928,
+     "other_states": []
+    },
+    "Methanol": {
+     "f": 3,
+     "KT_GPa": 2.409467435283167,
+     "dKdf_GPa": -0.15545999819009876,
+     "KT_f0_GPa": 2.875847463783207,
+     "f_star": 18.498954697442997,
+     "f_star_over_f": 6.166318232480999,
+     "gamma_s": 2.6430398266595985,
+     "KT_double_GPa": 1.9430874407128702,
+     "KT_half_GPa": 2.642657432568314,
+     "KT_rel_diff": -1.4688886218472419e-08,
+     "dKdf_rel_diff": 3.1480578144282845e-09,
+     "KT_liquid_GPa": 1.925134442722892,
+     "other_states": []
+    },
+    "Neon": {
+     "f": 3,
+     "KT_GPa": 0.49357687239679043,
+     "dKdf_GPa": -0.21521921069881875,
+     "KT_f0_GPa": 1.1392345051327353,
+     "f_star": 5.29336810331025,
+     "f_star_over_f": 1.7644560344367501,
+     "gamma_s": 5.471044564025478,
+     "KT_double_GPa": -0.15208075969966586,
+     "KT_half_GPa": 0.8164056884450186,
+     "KT_rel_diff": -7.700999837823019e-10,
+     "dKdf_rel_diff": -3.8685588066300625e-10,
+     "KT_liquid_GPa": 0.2549444014315071,
+     "other_states": []
+    },
+    "Nitrogen": {
+     "f": 3,
+     "KT_GPa": 0.8261211094581644,
+     "dKdf_GPa": -0.22326712149638314,
+     "KT_f0_GPa": 1.4959224756701894,
+     "f_star": 6.70014673743363,
+     "f_star_over_f": 2.23338224581121,
+     "gamma_s": 5.033020518559184,
+     "KT_double_GPa": 0.15631974496901485,
+     "KT_half_GPa": 1.1610217917027397,
+     "KT_rel_diff": -1.524590453882979e-09,
+     "dKdf_rel_diff": -7.146095937216046e-10,
+     "KT_liquid_GPa": 0.5051777098353543,
+     "other_states": []
+    },
+    "Oxygen": {
+     "f": 3,
+     "KT_GPa": 1.9562938976620716,
+     "dKdf_GPa": -0.29678944567045296,
+     "KT_f0_GPa": 2.8466622338024083,
+     "f_star": 9.591521111445674,
+     "f_star_over_f": 3.1971737038152246,
+     "gamma_s": 5.5568485794911995,
+     "KT_double_GPa": 1.065925560650713,
+     "KT_half_GPa": 2.4014780661677513,
+     "KT_rel_diff": 2.436656876270149e-09,
+     "dKdf_rel_diff": -4.384174356886206e-09,
+     "KT_liquid_GPa": 1.1775606876091194,
+     "other_states": [
+      {
+       "rho_ratio": 1.2115683807934559,
+       "KT_GPa": -23.705804859648822,
+       "dmu": 1.091247227345406
+      }
+     ]
+    },
+    "Propylene": {
+     "f": 6,
+     "KT_GPa": 3.1189491045179083,
+     "dKdf_GPa": -0.18319847810168782,
+     "KT_f0_GPa": 4.2181399826205945,
+     "f_star": 23.024972839999442,
+     "f_star_over_f": 3.8374954733332403,
+     "gamma_s": 5.059279607319648,
+     "KT_double_GPa": 2.0197582359077813,
+     "KT_half_GPa": 3.6685445388229705,
+     "KT_rel_diff": -2.3716466568401984e-09,
+     "dKdf_rel_diff": -1.9809187623565094e-09,
+     "KT_liquid_GPa": 2.237013205364045,
+     "other_states": []
+    },
+    "n-Butane": {
+     "f": 6,
+     "KT_GPa": 3.0873367186116356,
+     "dKdf_GPa": -0.2900602148266824,
+     "KT_f0_GPa": 4.827698008582462,
+     "f_star": 16.643778642538482,
+     "f_star_over_f": 2.773963107089747,
+     "gamma_s": 6.106818006462106,
+     "KT_double_GPa": 1.3469754296515413,
+     "KT_half_GPa": 3.957517363091683,
+     "KT_rel_diff": -6.561646781477748e-10,
+     "dKdf_rel_diff": 5.600568897534686e-10,
+     "KT_liquid_GPa": 1.792145368991531,
+     "other_states": []
+    },
+    "n-Pentane": {
+     "f": 6,
+     "KT_GPa": 4.14886982305278,
+     "dKdf_GPa": -0.27299286265496736,
+     "KT_f0_GPa": 5.786827004988109,
+     "f_star": 21.197722712267446,
+     "f_star_over_f": 3.5329537853779076,
+     "gamma_s": 6.172427484980881,
+     "KT_double_GPa": 2.5109126471229795,
+     "KT_half_GPa": 4.967848411017681,
+     "KT_rel_diff": -1.1196904514676476e-09,
+     "dKdf_rel_diff": -7.716403072066669e-10,
+     "KT_liquid_GPa": 1.8163819275728992,
+     "other_states": []
+    },
+    "n-Propane": {
+     "f": 6,
+     "KT_GPa": 4.702969519800685,
+     "dKdf_GPa": -0.20607988406504776,
+     "KT_f0_GPa": 5.939448822913389,
+     "f_star": 28.821099399680563,
+     "f_star_over_f": 4.803516566613427,
+     "gamma_s": 5.686743197017511,
+     "KT_double_GPa": 3.466490215410399,
+     "KT_half_GPa": 5.321209171995828,
+     "KT_rel_diff": 5.1442849979821403e-11,
+     "dKdf_rel_diff": 8.533997952753225e-10,
+     "KT_liquid_GPa": 2.367053032053289,
+     "other_states": []
+    }
+   },
+   "unstable_at_double_text": "carbon monoxide, isobutane, krypton and neon",
+   "other_states_substances_text": "ethanol, ethylene, isobutane, krypton and oxygen"
+  },
+  "search": {
+   "n": 20,
+   "n_grid": 400,
+   "n_grid_fine": 1600,
+   "n_table": 220,
+   "n_table_fine": 440,
+   "lo": 1.001,
+   "spacing_max": 0.0019979949874687525,
+   "spacing_fine_max": 0.0004985616010007149,
+   "same_count": 1,
+   "roots_rel_diff_max": 1.0743479617048024e-07,
+   "n_roots_total": 25,
+   "hidden_pairs": 0,
+   "n_extrema": 20,
+   "min_abs_F_extrema": 2.343285604620562,
+   "gap_sign_changes": 0,
+   "F_at_rho_l_dev_max": 6.903633220645133e-11,
+   "F_lo_min": 0.7409215781780116,
+   "end_positive": [
+    "ethane",
+    "ethanol",
+    "fluorine",
+    "isobutane",
+    "isopentane",
+    "n-butane",
+    "oxygen"
+   ],
+   "fluorine": {
+    "table_end_ratio": 1.0146118721461188,
+    "F_end": 0.6450821298331045,
+    "F_min": 0.6450821298331045
+   },
+   "below": {
+    "n": 20,
+    "n_with_root": 0,
+    "rho_min_ratio_min": 0.8508403361344539,
+    "rho_min_ratio_max": 0.9915966386554622,
+    "F_min_min": 0.8109401021429159,
+    "n_spinodal": 9,
+    "n_applicability": 6,
+    "n_no_temperature": 5,
+    "per_substance": {
+     "Argon": {
+      "rho_min_ratio": 0.9579831932773109,
+      "reason": "liquid mechanically unstable (spinodal)",
+      "F_min": 1.704647859189511
+     },
+     "CarbonDioxide": {
+      "rho_min_ratio": 0.9642857142857143,
+      "reason": "temperature on the adiabat not found",
+      "F_min": 5.020192253703607
+     },
+     "CarbonMonoxide": {
+      "rho_min_ratio": 0.9390756302521008,
+      "reason": "liquid mechanically unstable (spinodal)",
+      "F_min": 1.4852708079715782
+     },
+     "CycloHexane": {
+      "rho_min_ratio": 0.9390756302521008,
+      "reason": "liquid mechanically unstable (spinodal)",
+      "F_min": 1.1755868336009456
+     },
+     "Ethane": {
+      "rho_min_ratio": 0.9810924369747899,
+      "reason": "gamma or residual heat capacity not positive",
+      "F_min": 0.8109401021429159
+     },
+     "Ethanol": {
+      "rho_min_ratio": 0.9894957983193278,
+      "reason": "temperature on the adiabat not found",
+      "F_min": 3.7551204400483544
+     },
+     "Ethylene": {
+      "rho_min_ratio": 0.9390756302521008,
+      "reason": "gamma or residual heat capacity not positive",
+      "F_min": 3.901472875182756
+     },
+     "Fluorine": {
+      "rho_min_ratio": 0.9915966386554622,
+      "reason": "gamma or residual heat capacity not positive",
+      "F_min": 1.1719555456986834
+     },
+     "IsoButane": {
+      "rho_min_ratio": 0.9516806722689076,
+      "reason": "gamma or residual heat capacity not positive",
+      "F_min": 4.847428885753853
+     },
+     "Isopentane": {
+      "rho_min_ratio": 0.9327731092436975,
+      "reason": "liquid mechanically unstable (spinodal)",
+      "F_min": 5.567549917750368
+     },
+     "Krypton": {
+      "rho_min_ratio": 0.9474789915966387,
+      "reason": "liquid mechanically unstable (spinodal)",
+      "F_min": 1.7146269395628044
+     },
+     "Methane": {
+      "rho_min_ratio": 0.9453781512605042,
+      "reason": "liquid mechanically unstable (spinodal)",
+      "F_min": 1.2601944897552981
+     },
+     "Methanol": {
+      "rho_min_ratio": 0.9705882352941176,
+      "reason": "temperature on the adiabat not found",
+      "F_min": 2.2291549745915447
+     },
+     "Neon": {
+      "rho_min_ratio": 0.9348739495798319,
+      "reason": "liquid mechanically unstable (spinodal)",
+      "F_min": 1.6155746078523803
+     },
+     "Nitrogen": {
+      "rho_min_ratio": 0.957983193277311,
+      "reason": "liquid mechanically unstable (spinodal)",
+      "F_min": 1.36693695902991
+     },
+     "Oxygen": {
+      "rho_min_ratio": 0.9411764705882354,
+      "reason": "gamma or residual heat capacity not positive",
+      "F_min": 0.9985249251281398
+     },
+     "Propylene": {
+      "rho_min_ratio": 0.8508403361344539,
+      "reason": "gamma or residual heat capacity not positive",
+      "F_min": 4.1629331057743695
+     },
+     "n-Butane": {
+      "rho_min_ratio": 0.9726890756302521,
+      "reason": "temperature on the adiabat not found",
+      "F_min": 4.196810219300805
+     },
+     "n-Pentane": {
+      "rho_min_ratio": 0.9054621848739497,
+      "reason": "liquid mechanically unstable (spinodal)",
+      "F_min": 7.087987234634584
+     },
+     "n-Propane": {
+      "rho_min_ratio": 0.957983193277311,
+      "reason": "temperature on the adiabat not found",
+      "F_min": 4.976462452712674
+     }
+    }
+   },
+   "per_substance": {
+    "Argon": {
+     "interval": [
+      1.001,
+      1.7982
+     ],
+     "spacing": 0.001997994987468661,
+     "spacing_fine": 0.0004985616010005812,
+     "rho_end_ratio": 1.8,
+     "F_end": -20.83969233815807,
+     "roots": [
+      1.1275658239403434
+     ],
+     "n_roots": 1,
+     "n_roots_fine": 1,
+     "n_extrema": 0,
+     "min_abs_F_extrema": NaN
+    },
+    "CarbonDioxide": {
+     "interval": [
+      1.001,
+      1.7982
+     ],
+     "spacing": 0.0019979949874686436,
+     "spacing_fine": 0.000498561601000674,
+     "rho_end_ratio": 1.8,
+     "F_end": -25.04188418469075,
+     "roots": [
+      1.2727330170154918
+     ],
+     "n_roots": 1,
+     "n_roots_fine": 1,
+     "n_extrema": 0,
+     "min_abs_F_extrema": NaN
+    },
+    "CarbonMonoxide": {
+     "interval": [
+      1.001,
+      1.7982
+     ],
+     "spacing": 0.0019979949874686887,
+     "spacing_fine": 0.0004985616010005779,
+     "rho_end_ratio": 1.8,
+     "F_end": -0.3225363653629251,
+     "roots": [
+      1.0972633878323288
+     ],
+     "n_roots": 1,
+     "n_roots_fine": 1,
+     "n_extrema": 2,
+     "min_abs_F_extrema": 3.316438742218147
+    },
+    "CycloHexane": {
+     "interval": [
+      1.001,
+      1.7982
+     ],
+     "spacing": 0.0019979949874687525,
+     "spacing_fine": 0.0004985616010006982,
+     "rho_end_ratio": 1.8000000000000003,
+     "F_end": -16.98360999343193,
+     "roots": [
+      1.0487302197757613
+     ],
+     "n_roots": 1,
+     "n_roots_fine": 1,
+     "n_extrema": 2,
+     "min_abs_F_extrema": 17.018636304646073
+    },
+    "Ethane": {
+     "interval": [
+      1.001,
+      1.7982
+     ],
+     "spacing": 0.0019979949874686814,
+     "spacing_fine": 0.0004985616010005632,
+     "rho_end_ratio": 1.8000000000000003,
+     "F_end": 12.926186863674973,
+     "roots": [
+      1.022018060579363,
+      1.618585186546465
+     ],
+     "n_roots": 2,
+     "n_roots_fine": 2,
+     "n_extrema": 2,
+     "min_abs_F_extrema": 10.679029903293014
+    },
+    "Ethanol": {
+     "interval": [
+      1.001,
+      1.7982000000000002
+     ],
+     "spacing": 0.0019979949874686775,
+     "spacing_fine": 0.0004985616010005871,
+     "rho_end_ratio": 1.8,
+     "F_end": 82.33646970468864,
+     "roots": [
+      1.0809628343332915,
+      1.5499294947750009
+     ],
+     "n_roots": 2,
+     "n_roots_fine": 2,
+     "n_extrema": 2,
+     "min_abs_F_extrema": 10.0176218593692
+    },
+    "Ethylene": {
+     "interval": [
+      1.001,
+      1.7982
+     ],
+     "spacing": 0.001997994987468674,
+     "spacing_fine": 0.0004985616010006064,
+     "rho_end_ratio": 1.8000000000000003,
+     "F_end": -1.16835943757593,
+     "roots": [
+      1.1153089640356026
+     ],
+     "n_roots": 1,
+     "n_roots_fine": 1,
+     "n_extrema": 2,
+     "min_abs_F_extrema": 4.850466588654271
+    },
+    "Fluorine": {
+     "interval": [
+      1.001,
+      1.0135972602739727
+     ],
+     "spacing": 3.157208088714196e-05,
+     "spacing_fine": 8.995941370023365e-06,
+     "rho_end_ratio": 1.0146118721461188,
+     "F_end": 0.6450821298331045,
+     "roots": [],
+     "n_roots": 0,
+     "n_roots_fine": 0,
+     "n_extrema": 0,
+     "min_abs_F_extrema": NaN
+    },
+    "IsoButane": {
+     "interval": [
+      1.001,
+      1.7982
+     ],
+     "spacing": 0.0019979949874686124,
+     "spacing_fine": 0.0004985616010005846,
+     "rho_end_ratio": 1.8000000000000003,
+     "F_end": 173.86936085908874,
+     "roots": [
+      1.1189837400373397,
+      1.499649073301252
+     ],
+     "n_roots": 2,
+     "n_roots_fine": 2,
+     "n_extrema": 2,
+     "min_abs_F_extrema": 6.933158851442875
+    },
+    "Isopentane": {
+     "interval": [
+      1.001,
+      1.7982
+     ],
+     "spacing": 0.001997994987468597,
+     "spacing_fine": 0.0004985616010005931,
+     "rho_end_ratio": 1.8000000000000003,
+     "F_end": 45.87109536030806,
+     "roots": [
+      1.0771731161502915,
+      1.6094101253548452
+     ],
+     "n_roots": 2,
+     "n_roots_fine": 2,
+     "n_extrema": 2,
+     "min_abs_F_extrema": 13.540286010232803
+    },
+    "Krypton": {
+     "interval": [
+      1.001,
+      1.7982
+     ],
+     "spacing": 0.0019979949874687187,
+     "spacing_fine": 0.0004985616010006166,
+     "rho_end_ratio": 1.8,
+     "F_end": -0.8239434748106284,
+     "roots": [
+      1.1464445331108761
+     ],
+     "n_roots": 1,
+     "n_roots_fine": 1,
+     "n_extrema": 2,
+     "min_abs_F_extrema": 2.666662785875772
+    },
+    "Methane": {
+     "interval": [
+      1.001,
+      1.7982
+     ],
+     "spacing": 0.001997994987468611,
+     "spacing_fine": 0.0004985616010005676,
+     "rho_end_ratio": 1.8,
+     "F_end": -28.37216120726888,
+     "roots": [
+      1.079468386216421
+     ],
+     "n_roots": 1,
+     "n_roots_fine": 1,
+     "n_extrema": 0,
+     "min_abs_F_extrema": NaN
+    },
+    "Methanol": {
+     "interval": [
+      1.001,
+      1.6157342465753426
+     ],
+     "spacing": 0.0015406873347752882,
+     "spacing_fine": 0.00038470912201677847,
+     "rho_end_ratio": 1.617351598173516,
+     "F_end": -20095.924039376354,
+     "roots": [
+      1.0797932665341026
+     ],
+     "n_roots": 1,
+     "n_roots_fine": 1,
+     "n_extrema": 0,
+     "min_abs_F_extrema": NaN
+    },
+    "Neon": {
+     "interval": [
+      1.001,
+      1.7982
+     ],
+     "spacing": 0.0019979949874686493,
+     "spacing_fine": 0.0004985616010006447,
+     "rho_end_ratio": 1.8,
+     "F_end": -11.930292669175728,
+     "roots": [
+      1.1371685890044296
+     ],
+     "n_roots": 1,
+     "n_roots_fine": 1,
+     "n_extrema": 0,
+     "min_abs_F_extrema": NaN
+    },
+    "Nitrogen": {
+     "interval": [
+      1.001,
+      1.7982
+     ],
+     "spacing": 0.001997994987468667,
+     "spacing_fine": 0.0004985616010005949,
+     "rho_end_ratio": 1.8,
+     "F_end": -32.62338489138628,
+     "roots": [
+      1.0844693426503516
+     ],
+     "n_roots": 1,
+     "n_roots_fine": 1,
+     "n_extrema": 0,
+     "min_abs_F_extrema": NaN
+    },
+    "Oxygen": {
+     "interval": [
+      1.001,
+      1.2508027397260273
+     ],
+     "spacing": 0.0006260720293885077,
+     "spacing_fine": 0.00015700416404898184,
+     "rho_end_ratio": 1.252054794520548,
+     "F_end": 4.725508022731236,
+     "roots": [
+      1.0420085783784663,
+      1.2169881529809434
+     ],
+     "n_roots": 2,
+     "n_roots_fine": 2,
+     "n_extrema": 2,
+     "min_abs_F_extrema": 2.343285604620562
+    },
+    "Propylene": {
+     "interval": [
+      1.001,
+      1.7982000000000002
+     ],
+     "spacing": 0.0019979949874685734,
+     "spacing_fine": 0.0004985616010006203,
+     "rho_end_ratio": 1.8000000000000003,
+     "F_end": -35.07849527137274,
+     "roots": [
+      1.0723038826090143
+     ],
+     "n_roots": 1,
+     "n_roots_fine": 1,
+     "n_extrema": 0,
+     "min_abs_F_extrema": NaN
+    },
+    "n-Butane": {
+     "interval": [
+      1.001,
+      1.7982
+     ],
+     "spacing": 0.0019979949874686133,
+     "spacing_fine": 0.0004985616010005973,
+     "rho_end_ratio": 1.8,
+     "F_end": 20.736908065156364,
+     "roots": [
+      1.0968234069095704,
+      1.6885291370972781
+     ],
+     "n_roots": 2,
+     "n_roots_fine": 2,
+     "n_extrema": 2,
+     "min_abs_F_extrema": 13.380693515913233
+    },
+    "n-Pentane": {
+     "interval": [
+      1.001,
+      1.7982
+     ],
+     "spacing": 0.001997994987468717,
+     "spacing_fine": 0.0004985616010006789,
+     "rho_end_ratio": 1.8000000000000003,
+     "F_end": -45.43865199365531,
+     "roots": [
+      1.1350361505298117
+     ],
+     "n_roots": 1,
+     "n_roots_fine": 1,
+     "n_extrema": 0,
+     "min_abs_F_extrema": NaN
+    },
+    "n-Propane": {
+     "interval": [
+      1.001,
+      1.7982
+     ],
+     "spacing": 0.001997994987468677,
+     "spacing_fine": 0.0004985616010007149,
+     "rho_end_ratio": 1.8,
+     "F_end": -138.03627886499902,
+     "roots": [
+      1.0780228899429078
+     ],
+     "n_roots": 1,
+     "n_roots_fine": 1,
+     "n_extrema": 0,
+     "min_abs_F_extrema": NaN
+    }
+   },
+   "end_positive_text": "ethane, ethanol, fluorine, isobutane, isopentane, n-butane and oxygen"
+  },
+  "branches": {
+   "per_case": {
+    "Argon_half": {
+     "name": "argon",
+     "change": "half",
+     "f": 1.5,
+     "KT_anchor_GPa": 1.7020563614068138,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 1.7020563614068138,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 425.0790134808014,
+     "end_p_MPa": 4320.311066066795,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "Argon_primary": {
+     "name": "argon",
+     "change": "primary",
+     "f": 3.0,
+     "KT_anchor_GPa": 1.217173977838345,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 1.217173977838345,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 510.09481617696173,
+     "end_p_MPa": 5550.8113767396135,
+     "fine_reason": "continues",
+     "fine_dT_K": 0.0
+    },
+    "Argon_double": {
+     "name": "argon",
+     "change": "double",
+     "f": 6.0,
+     "KT_anchor_GPa": 0.24740921070140784,
+     "stable_to_cap": 0,
+     "reached_cap": 0,
+     "KT_min_to_cap_GPa": 0.13105249410891331,
+     "first_unstable_T": null,
+     "reason": "branch merges with another root",
+     "label": "fold: merges with a second solution",
+     "end_above_Tt_K": 3.864650969005311,
+     "end_p_MPa": 17.077999009651887,
+     "fine_reason": "branch merges with another root",
+     "fine_dT_K": 0.0009592468410914989
+    },
+    "CarbonDioxide_half": {
+     "name": "carbon dioxide",
+     "change": "half",
+     "f": 2.5,
+     "KT_anchor_GPa": 5.85006556468193,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 5.850065564681929,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 277.4255696160267,
+     "end_p_MPa": 4874.699188157476,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "CarbonDioxide_primary": {
+     "name": "carbon dioxide",
+     "change": "primary",
+     "f": 5.0,
+     "KT_anchor_GPa": 5.249623338895862,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 5.249623338895862,
+     "first_unstable_T": null,
+     "reason": "end of the tabulated adiabat",
+     "label": "search limit: crystal density reaches the end of the adiabat table",
+     "end_above_Tt_K": 297.38060704449026,
+     "end_p_MPa": 5429.682220688589,
+     "fine_reason": "end of the tabulated adiabat",
+     "fine_dT_K": 0.00011473607753487158
+    },
+    "CarbonDioxide_double": {
+     "name": "carbon dioxide",
+     "change": "double",
+     "f": 10.0,
+     "KT_anchor_GPa": 4.048738887323728,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 4.0487388873237276,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 277.4255696160267,
+     "end_p_MPa": 4615.782929647224,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "CarbonMonoxide_half": {
+     "name": "carbon monoxide",
+     "change": "half",
+     "f": 1.5,
+     "KT_anchor_GPa": 1.1299516774361744,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 1.1299516774361744,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 48.67784974958266,
+     "end_p_MPa": 240.41162054723605,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "CarbonMonoxide_primary": {
+     "name": "carbon monoxide",
+     "change": "primary",
+     "f": 3.0,
+     "KT_anchor_GPa": 0.7192458685789848,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 0.7192458685789848,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 58.41341969949919,
+     "end_p_MPa": 294.3099820373869,
+     "fine_reason": "continues",
+     "fine_dT_K": 0.0
+    },
+    "CarbonMonoxide_double": {
+     "name": "carbon monoxide",
+     "change": "double",
+     "f": 6.0,
+     "KT_anchor_GPa": -0.10216574913539354,
+     "stable_to_cap": 0,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": -0.29502275453086496,
+     "first_unstable_T": 68.16,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 48.67784974958266,
+     "end_p_MPa": 240.75457870196522,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "CycloHexane_half": {
+     "name": "cyclohexane",
+     "change": "half",
+     "f": 1.5,
+     "KT_anchor_GPa": 3.1759374852268816,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 3.1759374852268816,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 298.5146615191985,
+     "end_p_MPa": 728.8534723296491,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "CycloHexane_primary": {
+     "name": "cyclohexane",
+     "change": "primary",
+     "f": 3.0,
+     "KT_anchor_GPa": 2.3514827937243923,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 2.3514827937243923,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 358.2175938230382,
+     "end_p_MPa": 897.8463450091042,
+     "fine_reason": "continues",
+     "fine_dT_K": 0.0
+    },
+    "CycloHexane_double": {
+     "name": "cyclohexane",
+     "change": "double",
+     "f": 6.0,
+     "KT_anchor_GPa": 0.7025734107194141,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 0.7025734107194141,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 298.5146615191985,
+     "end_p_MPa": 716.5036668232233,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "Ethane_half": {
+     "name": "ethane",
+     "change": "half",
+     "f": 1.5,
+     "KT_anchor_GPa": 3.0714937185061446,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 3.0714937185061446,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 237.90360467445743,
+     "end_p_MPa": 2336.6185873395925,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "Ethane_primary": {
+     "name": "ethane",
+     "change": "primary",
+     "f": 3.0,
+     "KT_anchor_GPa": 2.6071531169128046,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 2.6071531169128046,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 285.48432560934896,
+     "end_p_MPa": 2844.5311583010102,
+     "fine_reason": "continues",
+     "fine_dT_K": 0.0
+    },
+    "Ethane_double": {
+     "name": "ethane",
+     "change": "double",
+     "f": 6.0,
+     "KT_anchor_GPa": 1.6784719137261244,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 1.6784719137261244,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 237.90360467445743,
+     "end_p_MPa": 2329.8038600031255,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "Ethanol_half": {
+     "name": "ethanol",
+     "change": "half",
+     "f": 3.0,
+     "KT_anchor_GPa": 4.458050046239902,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 4.458050046239902,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 79.54999999999998,
+     "end_p_MPa": 754.1205191045341,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "Ethanol_primary": {
+     "name": "ethanol",
+     "change": "primary",
+     "f": 6.0,
+     "KT_anchor_GPa": 3.998057854709484,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 3.998057854709484,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 95.45999999999998,
+     "end_p_MPa": 909.4358996595834,
+     "fine_reason": "continues",
+     "fine_dT_K": 0.0
+    },
+    "Ethanol_double": {
+     "name": "ethanol",
+     "change": "double",
+     "f": 12.0,
+     "KT_anchor_GPa": 3.0780734716486493,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 2.511010005547167,
+     "first_unstable_T": null,
+     "reason": "branch merges with another root",
+     "label": "fold: merges with a second solution",
+     "end_above_Tt_K": 49.39258601760889,
+     "end_p_MPa": 455.4971052405639,
+     "fine_reason": "branch merges with another root",
+     "fine_dT_K": 0.00020199000832121783
+    },
+    "Ethylene_half": {
+     "name": "ethylene",
+     "change": "half",
+     "f": 3.0,
+     "KT_anchor_GPa": 2.7718841746593657,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 2.7718841746593657,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 15.949999999999989,
+     "end_p_MPa": 121.52463728999489,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "Ethylene_primary": {
+     "name": "ethylene",
+     "change": "primary",
+     "f": 6.0,
+     "KT_anchor_GPa": 2.2038121882427637,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 2.2038121882427637,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 19.139999999999986,
+     "end_p_MPa": 146.58245379100205,
+     "fine_reason": "continues",
+     "fine_dT_K": 0.0
+    },
+    "Ethylene_double": {
+     "name": "ethylene",
+     "change": "double",
+     "f": 12.0,
+     "KT_anchor_GPa": 1.0676682154095605,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 1.0202718475917962,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 15.949999999999989,
+     "end_p_MPa": 121.50622433460191,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "IsoButane_half": {
+     "name": "isobutane",
+     "change": "half",
+     "f": 3.0,
+     "KT_anchor_GPa": 2.487553613133424,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 2.487553613133424,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 29.146191151919865,
+     "end_p_MPa": 142.0171383819444,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "IsoButane_primary": {
+     "name": "isobutane",
+     "change": "primary",
+     "f": 6.0,
+     "KT_anchor_GPa": 1.360787659720518,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 1.360787659720518,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 34.97542938230383,
+     "end_p_MPa": 171.59150531730006,
+     "fine_reason": "continues",
+     "fine_dT_K": 0.0
+    },
+    "IsoButane_double": {
+     "name": "isobutane",
+     "change": "double",
+     "f": 12.0,
+     "KT_anchor_GPa": -0.8927442471053009,
+     "stable_to_cap": 0,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": -0.8927442471053009,
+     "first_unstable_T": 113.73,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 29.146191151919865,
+     "end_p_MPa": 142.05538605667834,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "Isopentane_half": {
+     "name": "isopentane",
+     "change": "half",
+     "f": 3.0,
+     "KT_anchor_GPa": 4.636621645162285,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 4.636621645162285,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 247.94906719532557,
+     "end_p_MPa": 2296.931590646305,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "Isopentane_primary": {
+     "name": "isopentane",
+     "change": "primary",
+     "f": 6.0,
+     "KT_anchor_GPa": 4.016342770292372,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 4.016342770292372,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 297.5388806343907,
+     "end_p_MPa": 2812.425300060251,
+     "fine_reason": "continues",
+     "fine_dT_K": 0.0
+    },
+    "Isopentane_double": {
+     "name": "isopentane",
+     "change": "double",
+     "f": 12.0,
+     "KT_anchor_GPa": 2.7757850205525485,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 2.7757850205525485,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 247.94906719532557,
+     "end_p_MPa": 2296.8799046225145,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "Krypton_half": {
+     "name": "krypton",
+     "change": "half",
+     "f": 1.5,
+     "KT_anchor_GPa": 1.5368767584113923,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 1.5368767584113923,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 132.44012479131885,
+     "end_p_MPa": 524.3804365558252,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "Krypton_primary": {
+     "name": "krypton",
+     "change": "primary",
+     "f": 3.0,
+     "KT_anchor_GPa": 0.5985715855811149,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 0.5985715855811149,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 158.92814974958264,
+     "end_p_MPa": 640.976844444494,
+     "fine_reason": "continues",
+     "fine_dT_K": 0.0
+    },
+    "Krypton_double": {
+     "name": "krypton",
+     "change": "double",
+     "f": 6.0,
+     "KT_anchor_GPa": -1.2780387600794372,
+     "stable_to_cap": 0,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": -2.37809555983956,
+     "first_unstable_T": 115.77,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 132.44012479131885,
+     "end_p_MPa": 525.999593231652,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "Methane_half": {
+     "name": "methane",
+     "change": "half",
+     "f": 1.5,
+     "KT_anchor_GPa": 1.7665716149003199,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 1.7665716149003199,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 411.01898047996656,
+     "end_p_MPa": 3460.036335350283,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "Methane_primary": {
+     "name": "methane",
+     "change": "primary",
+     "f": 3.0,
+     "KT_anchor_GPa": 1.27003312159307,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 1.27003312159307,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 493.2227765759599,
+     "end_p_MPa": 4412.594233840551,
+     "fine_reason": "continues",
+     "fine_dT_K": 0.0
+    },
+    "Methane_double": {
+     "name": "methane",
+     "change": "double",
+     "f": 6.0,
+     "KT_anchor_GPa": 0.276956134978571,
+     "stable_to_cap": 0,
+     "reached_cap": 0,
+     "KT_min_to_cap_GPa": 0.19304528381401634,
+     "first_unstable_T": null,
+     "reason": "branch merges with another root",
+     "label": "fold: merges with a second solution",
+     "end_above_Tt_K": 5.221071830937419,
+     "end_p_MPa": 20.654809429663704,
+     "fine_reason": "branch merges with another root",
+     "fine_dT_K": 0.0006477440502976606
+    },
+    "Methanol_half": {
+     "name": "methanol",
+     "change": "half",
+     "f": 1.5,
+     "KT_anchor_GPa": 2.642657432568314,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 2.642657432568314,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 175.53209724540898,
+     "end_p_MPa": 3894.241338654353,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "Methanol_primary": {
+     "name": "methanol",
+     "change": "primary",
+     "f": 3.0,
+     "KT_anchor_GPa": 2.409467435283167,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 2.409467435283167,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 210.63851669449082,
+     "end_p_MPa": 6683.226392517653,
+     "fine_reason": "continues",
+     "fine_dT_K": 0.0
+    },
+    "Methanol_double": {
+     "name": "methanol",
+     "change": "double",
+     "f": 6.0,
+     "KT_anchor_GPa": 1.9430874407128702,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 1.9430874407128702,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 175.53209724540898,
+     "end_p_MPa": 3803.3989332124506,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "Neon_half": {
+     "name": "neon",
+     "change": "half",
+     "f": 1.5,
+     "KT_anchor_GPa": 0.8164056884450186,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 0.8164056884450186,
+     "first_unstable_T": null,
+     "reason": "end of the tabulated adiabat",
+     "label": "search limit: crystal density reaches the end of the adiabat table",
+     "end_above_Tt_K": 195.83473492896,
+     "end_p_MPa": 3187.1308247975835,
+     "fine_reason": "end of the tabulated adiabat",
+     "fine_dT_K": 0.0010252706506719278
+    },
+    "Neon_primary": {
+     "name": "neon",
+     "change": "primary",
+     "f": 3.0,
+     "KT_anchor_GPa": 0.49357687239679043,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 0.49357687239679043,
+     "first_unstable_T": null,
+     "reason": "end of the tabulated adiabat",
+     "label": "search limit: crystal density reaches the end of the adiabat table",
+     "end_above_Tt_K": 207.4903640214755,
+     "end_p_MPa": 3355.3782946217325,
+     "fine_reason": "end of the tabulated adiabat",
+     "fine_dT_K": 0.00032714593433524897
+    },
+    "Neon_double": {
+     "name": "neon",
+     "change": "double",
+     "f": 6.0,
+     "KT_anchor_GPa": -0.15208075969966586,
+     "stable_to_cap": 0,
+     "reached_cap": 0,
+     "KT_min_to_cap_GPa": -0.15208075969966586,
+     "first_unstable_T": 24.560000000000002,
+     "reason": "crystal mechanically unstable",
+     "label": "crystal mechanically unstable (K_T <= 0)",
+     "end_above_Tt_K": 0.7032205131850446,
+     "end_p_MPa": 5.017923491745866,
+     "fine_reason": "crystal mechanically unstable",
+     "fine_dT_K": 0.0
+    },
+    "Nitrogen_half": {
+     "name": "nitrogen",
+     "change": "half",
+     "f": 1.5,
+     "KT_anchor_GPa": 1.1610217917027397,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 1.1610217917027397,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 318.92309595158594,
+     "end_p_MPa": 3066.994456599801,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "Nitrogen_primary": {
+     "name": "nitrogen",
+     "change": "primary",
+     "f": 3.0,
+     "KT_anchor_GPa": 0.8261211094581644,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 0.8261211094581644,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 382.7077151419031,
+     "end_p_MPa": 4021.540873444204,
+     "fine_reason": "continues",
+     "fine_dT_K": 0.0
+    },
+    "Nitrogen_double": {
+     "name": "nitrogen",
+     "change": "double",
+     "f": 6.0,
+     "KT_anchor_GPa": 0.15631974496901485,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 0.15631974496901485,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 318.92309595158594,
+     "end_p_MPa": 2701.4002487567013,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "Oxygen_half": {
+     "name": "oxygen",
+     "change": "half",
+     "f": 1.5,
+     "KT_anchor_GPa": 2.4014780661677513,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 2.4014780661677513,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 21.670805613522546,
+     "end_p_MPa": 209.5861049356062,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "Oxygen_primary": {
+     "name": "oxygen",
+     "change": "primary",
+     "f": 3.0,
+     "KT_anchor_GPa": 1.9562938976620716,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 1.9562938976620716,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 26.004966736227047,
+     "end_p_MPa": 255.72200539628088,
+     "fine_reason": "continues",
+     "fine_dT_K": 0.0
+    },
+    "Oxygen_double": {
+     "name": "oxygen",
+     "change": "double",
+     "f": 6.0,
+     "KT_anchor_GPa": 1.065925560650713,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 1.065925560650713,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 21.670805613522546,
+     "end_p_MPa": 207.30923749122482,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "Propylene_half": {
+     "name": "propylene",
+     "change": "half",
+     "f": 3.0,
+     "KT_anchor_GPa": 3.6685445388229705,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 3.6685445388229705,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 102.61749999999998,
+     "end_p_MPa": 1209.6911049638056,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "Propylene_primary": {
+     "name": "propylene",
+     "change": "primary",
+     "f": 6.0,
+     "KT_anchor_GPa": 3.1189491045179083,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 3.1189491045179083,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 123.14099999999999,
+     "end_p_MPa": 1496.6181043649474,
+     "fine_reason": "continues",
+     "fine_dT_K": 0.0
+    },
+    "Propylene_double": {
+     "name": "propylene",
+     "change": "double",
+     "f": 12.0,
+     "KT_anchor_GPa": 2.0197582359077813,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 2.0197582359077813,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 102.61749999999998,
+     "end_p_MPa": 1206.512830424185,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "n-Pentane_half": {
+     "name": "n-pentane",
+     "change": "half",
+     "f": 3.0,
+     "KT_anchor_GPa": 4.967848411017681,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 4.967848411017681,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 216.71559828881473,
+     "end_p_MPa": 1520.182367543144,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "n-Pentane_primary": {
+     "name": "n-pentane",
+     "change": "primary",
+     "f": 6.0,
+     "KT_anchor_GPa": 4.14886982305278,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 4.14886982305278,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 260.05871794657776,
+     "end_p_MPa": 1877.98151168014,
+     "fine_reason": "continues",
+     "fine_dT_K": 0.0
+    },
+    "n-Pentane_double": {
+     "name": "n-pentane",
+     "change": "double",
+     "f": 12.0,
+     "KT_anchor_GPa": 2.5109126471229795,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 2.5109126471229795,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 216.71559828881473,
+     "end_p_MPa": 1488.9391581825062,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "n-Propane_half": {
+     "name": "propane",
+     "change": "half",
+     "f": 3.0,
+     "KT_anchor_GPa": 5.321209171995828,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 5.321209171995828,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 208.07819386477465,
+     "end_p_MPa": 3959.2694391872305,
+     "fine_reason": null,
+     "fine_dT_K": null
+    },
+    "n-Propane_primary": {
+     "name": "propane",
+     "change": "primary",
+     "f": 6.0,
+     "KT_anchor_GPa": 4.702969519800685,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 4.702969519800685,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 249.6938326377295,
+     "end_p_MPa": 5141.394870178906,
+     "fine_reason": "continues",
+     "fine_dT_K": 0.0
+    },
+    "n-Propane_double": {
+     "name": "propane",
+     "change": "double",
+     "f": 12.0,
+     "KT_anchor_GPa": 3.466490215410399,
+     "stable_to_cap": 1,
+     "reached_cap": 1,
+     "KT_min_to_cap_GPa": 3.466490215410399,
+     "first_unstable_T": null,
+     "reason": "continues",
+     "label": "reaches the requested temperature",
+     "end_above_Tt_K": 208.07819386477465,
+     "end_p_MPa": 3818.9626021738873,
+     "fine_reason": null,
+     "fine_dT_K": null
+    }
+   },
+   "folds": {
+    "Argon_double": {
+     "name": "argon",
+     "change": "double",
+     "T_fold_above_Tt_K": 3.8656571563001307,
+     "p_fold_MPa": 17.082325259500596,
+     "rho_s_fold_ratio": 1.1015158882894927,
+     "n_states_above": 0,
+     "n_pairs": 3,
+     "opposite_signs": 1,
+     "KT_closest_MPa": 2.709322377215285,
+     "det_rel_diff_max": 2.0742606960943988e-05
+    },
+    "Ethanol_double": {
+     "name": "ethanol",
+     "change": "double",
+     "T_fold_above_Tt_K": 49.39288203087253,
+     "p_fold_MPa": 455.49972470693126,
+     "rho_s_fold_ratio": 1.2055389181196254,
+     "n_states_above": 0,
+     "n_pairs": 3,
+     "opposite_signs": 1,
+     "KT_closest_MPa": 37.005775699644744,
+     "det_rel_diff_max": 0.00017769455133587186
+    },
+    "Methane_double": {
+     "name": "methane",
+     "change": "double",
+     "T_fold_above_Tt_K": 5.221772703090778,
+     "p_fold_MPa": 20.657526522299992,
+     "rho_s_fold_ratio": 1.0628151961761858,
+     "n_states_above": 0,
+     "n_pairs": 3,
+     "opposite_signs": 1,
+     "KT_closest_MPa": 3.017798059143629,
+     "det_rel_diff_max": 1.2625902329310712e-05
+    }
+   },
+   "n_folds": 3,
+   "folds_all_opposite": 1,
+   "folds_none_above": 1,
+   "folds_det_rel_diff_max": 0.00017769455133587186,
+   "folds_KT_closest_max_MPa": 37.005775699644744,
+   "n_primary": 18,
+   "primary_stable_to_cap": 18,
+   "primary_reasons": {
+    "continues": [
+     "argon",
+     "carbon monoxide",
+     "cyclohexane",
+     "ethane",
+     "ethanol",
+     "ethylene",
+     "isobutane",
+     "isopentane",
+     "krypton",
+     "methane",
+     "methanol",
+     "n-pentane",
+     "nitrogen",
+     "oxygen",
+     "propane",
+     "propylene"
+    ],
+    "end of the tabulated adiabat": [
+     "carbon dioxide",
+     "neon"
+    ],
+    "continues_text": "argon, carbon monoxide, cyclohexane, ethane, ethanol, ethylene, isobutane, isopentane, krypton, methane, methanol, n-pentane, nitrogen, oxygen, propane and propylene",
+    "end of the tabulated adiabat_text": "carbon dioxide and neon"
+   },
+   "half_stable_to_cap": 18,
+   "n_half": 18,
+   "double_stable_to_cap": 12,
+   "n_double": 18,
+   "double_unstable_anchor": [
+    "carbon monoxide",
+    "isobutane",
+    "krypton",
+    "neon"
+   ],
+   "double_fold": [
+    "argon",
+    "methane"
+   ],
+   "double_fold_above_Tt_max_K": 5.221071830937419,
+   "double_fold_beyond_cap": [
+    "ethanol"
+   ],
+   "double_unstable_continues": [
+    "carbon monoxide",
+    "isobutane",
+    "krypton"
+   ],
+   "n_fine": 23,
+   "fine_same_reason": 1,
+   "fine_dT_max_K": 0.0010252706506719278,
+   "table_end_primary": [
+    "carbon dioxide",
+    "neon"
+   ],
+   "double_unstable_anchor_text": "carbon monoxide, isobutane, krypton and neon",
+   "double_fold_text": "argon and methane",
+   "double_fold_beyond_cap_text": "ethanol",
+   "double_unstable_continues_text": "carbon monoxide, isobutane and krypton",
+   "table_end_primary_text": "carbon dioxide and neon"
+  },
+  "fsens": {
+   "half": {
+    "n": 18,
+    "median_pct": 0.1791975398167364,
+    "max_pct": 2.149601342933764,
+    "max_name": "neon",
+    "excluded": [],
+    "n_excluded": 0,
+    "v3_n": 18,
+    "v3_median_pct": 0.1791975398167364
+   },
+   "double": {
+    "n": 12,
+    "median_pct": 0.5861104918121272,
+    "max_pct": 5.778854691565508,
+    "max_name": "nitrogen",
+    "excluded": [
+     "argon",
+     "carbon monoxide",
+     "isobutane",
+     "krypton",
+     "methane",
+     "neon"
+    ],
+    "n_excluded": 6,
+    "v3_n": 15,
+    "v3_median_pct": 0.47113248013438186,
+    "excluded_text": "argon, carbon monoxide, isobutane, krypton, methane and neon"
+   }
+  },
+  "reach": {
+   "n": 18,
+   "per_substance": {
+    "Argon": {
+     "p_ref_max_MPa": 1646.857689150192,
+     "T_ref_max": 371.0082261946644,
+     "p_ref_max_over_pmax": 1.646857689150192,
+     "T_ref_max_over_Tmax": 0.1855041130973322,
+     "p_cap_over_pmax": 0.9986129729566597,
+     "pmax_MPa": 1000.0,
+     "Tmax": 2000.0
+    },
+    "CarbonDioxide": {
+     "p_ref_max_MPa": 2113.154713861366,
+     "T_ref_max": 614.6834715797911,
+     "p_ref_max_over_pmax": 2.6414433923267073,
+     "T_ref_max_over_Tmax": 0.30734173578989554,
+     "p_cap_over_pmax": 0.9986534663039259,
+     "pmax_MPa": 800.0,
+     "Tmax": 2000.0
+    },
+    "CarbonMonoxide": {
+     "p_ref_max_MPa": 367.4817979048132,
+     "T_ref_max": 141.47102540754537,
+     "p_ref_max_over_pmax": 3.6748179790481323,
+     "T_ref_max_over_Tmax": 0.2829420508150907,
+     "p_cap_over_pmax": 0.9998893806907324,
+     "pmax_MPa": 100.0,
+     "Tmax": 500.0
+    },
+    "CycloHexane": {
+     "p_ref_max_MPa": 545.492615327035,
+     "T_ref_max": 534.8160849274099,
+     "p_ref_max_over_pmax": 2.18197046130814,
+     "T_ref_max_over_Tmax": 0.7640229784677284,
+     "p_cap_over_pmax": 0.9989866256679393,
+     "pmax_MPa": 250.0,
+     "Tmax": 700.0
+    },
+    "Ethane": {
+     "p_ref_max_MPa": 1039.1930509689455,
+     "T_ref_max": 215.10909328466798,
+     "p_ref_max_over_pmax": 1.1546589455210505,
+     "T_ref_max_over_Tmax": 0.31868013819950813,
+     "p_cap_over_pmax": 0.9996920224458097,
+     "pmax_MPa": 900.0,
+     "Tmax": 675.0
+    },
+    "Ethanol": {
+     "p_ref_max_MPa": 864.1053261086572,
+     "T_ref_max": 256.90619771147755,
+     "p_ref_max_over_pmax": 3.0860904503880615,
+     "T_ref_max_over_Tmax": 0.3952403041715039,
+     "p_cap_over_pmax": 0.9970215842333745,
+     "pmax_MPa": 280.0,
+     "Tmax": 650.0
+    },
+    "Ethylene": {
+     "p_ref_max_MPa": 528.4481108609845,
+     "T_ref_max": 180.88752550957358,
+     "p_ref_max_over_pmax": 1.7614937028699484,
+     "T_ref_max_over_Tmax": 0.4019722789101635,
+     "p_cap_over_pmax": 0.1560163990136128,
+     "pmax_MPa": 300.0,
+     "Tmax": 450.0
+    },
+    "IsoButane": {
+     "p_ref_max_MPa": 859.7455882843213,
+     "T_ref_max": 258.3840942866111,
+     "p_ref_max_over_pmax": 24.564159665266324,
+     "T_ref_max_over_Tmax": 0.44936364223758457,
+     "p_cap_over_pmax": 0.9988515877000453,
+     "pmax_MPa": 35.0,
+     "Tmax": 575.0
+    },
+    "Isopentane": {
+     "p_ref_max_MPa": 2115.5881877353277,
+     "T_ref_max": 352.67143785502856,
+     "p_ref_max_over_pmax": 2.1155881877353275,
+     "T_ref_max_over_Tmax": 0.7053428757100572,
+     "p_cap_over_pmax": 0.9991208985360327,
+     "pmax_MPa": 1000.0,
+     "Tmax": 500.0
+    },
+    "Krypton": {
+     "p_ref_max_MPa": 888.5016698022347,
+     "T_ref_max": 354.600759571787,
+     "p_ref_max_over_pmax": 4.442508349011173,
+     "T_ref_max_over_Tmax": 0.4728010127623827,
+     "p_cap_over_pmax": 0.9982307966004984,
+     "pmax_MPa": 200.0,
+     "Tmax": 750.0
+    },
+    "Methane": {
+     "p_ref_max_MPa": 1376.8795106864097,
+     "T_ref_max": 354.1864809808574,
+     "p_ref_max_over_pmax": 1.3768795106864098,
+     "T_ref_max_over_Tmax": 0.5666983695693719,
+     "p_cap_over_pmax": 0.9961971716206203,
+     "pmax_MPa": 1000.0,
+     "Tmax": 625.0
+    },
+    "Methanol": {
+     "p_ref_max_MPa": 1169.5113593416625,
+     "T_ref_max": 282.29033543286926,
+     "p_ref_max_over_pmax": 1.461889199177078,
+     "T_ref_max_over_Tmax": 0.4553069926336601,
+     "p_cap_over_pmax": 0.9978956661027159,
+     "pmax_MPa": 800.0,
+     "Tmax": 620.0
+    },
+    "Neon": {
+     "p_ref_max_MPa": 1567.8398936534968,
+     "T_ref_max": 196.2893142805895,
+     "p_ref_max_over_pmax": 1.5678398936534967,
+     "T_ref_max_over_Tmax": 0.27074388176633035,
+     "p_cap_over_pmax": 0.9928785334022033,
+     "pmax_MPa": 1000.0,
+     "Tmax": 725.0
+    },
+    "Nitrogen": {
+     "p_ref_max_MPa": 1386.5795360027828,
+     "T_ref_max": 282.39585816472055,
+     "p_ref_max_over_pmax": 0.6302634254558104,
+     "T_ref_max_over_Tmax": 0.14119792908236029,
+     "p_cap_over_pmax": 0.4537763609005229,
+     "pmax_MPa": 2200.0,
+     "Tmax": 2000.0
+    },
+    "Oxygen": {
+     "p_ref_max_MPa": 202.9081470564277,
+     "T_ref_max": 78.06905427365297,
+     "p_ref_max_over_pmax": 2.5363518382053463,
+     "T_ref_max_over_Tmax": 0.03903452713682648,
+     "p_cap_over_pmax": 0.9996201466493588,
+     "pmax_MPa": 80.0,
+     "Tmax": 2000.0
+    },
+    "Propylene": {
+     "p_ref_max_MPa": 1253.27675946966,
+     "T_ref_max": 200.23177011458648,
+     "p_ref_max_over_pmax": 1.25327675946966,
+     "T_ref_max_over_Tmax": 0.34822916541667215,
+     "p_cap_over_pmax": 0.6219626850894644,
+     "pmax_MPa": 1000.0,
+     "Tmax": 575.0
+    },
+    "n-Pentane": {
+     "p_ref_max_MPa": 2322.5425323716677,
+     "T_ref_max": 537.819473436531,
+     "p_ref_max_over_pmax": 2.9776186312457282,
+     "T_ref_max_over_Tmax": 0.8274145745177399,
+     "p_cap_over_pmax": 0.9985463798210448,
+     "pmax_MPa": 780.0,
+     "Tmax": 650.0
+    },
+    "n-Propane": {
+     "p_ref_max_MPa": 1587.8479286762993,
+     "T_ref_max": 229.72795209921614,
+     "p_ref_max_over_pmax": 1.5878479286762994,
+     "T_ref_max_over_Tmax": 0.35342761861417865,
+     "p_cap_over_pmax": 0.9992104322514412,
+     "pmax_MPa": 1000.0,
+     "Tmax": 650.0
+    }
+   },
+   "n_p_ref_above_pmax": 17,
+   "p_ref_over_pmax_max": 24.564159665266324,
+   "p_ref_over_pmax_max_name": "isobutane",
+   "T_ref_over_Tmax_max": 0.8274145745177399,
+   "T_ref_over_Tmax_max_name": "n-pentane"
+  },
+  "supported": {
+   "coolprop": {
+    "P_supported_MPa": {
+     "Argon": 511.3428847573324,
+     "CarbonDioxide": 0.0,
+     "CarbonMonoxide": 0.0,
+     "CycloHexane": 26.141963320913145,
+     "Ethane": 770.2811581196528,
+     "Ethanol": 0.0,
+     "Ethylene": 0.0,
+     "IsoButane": 0.0,
+     "Isopentane": 330.5346622910163,
+     "Krypton": 0.0,
+     "Methane": 680.2312244632758,
+     "Methanol": 440.05311390466574,
+     "Neon": 589.0890203564776,
+     "Nitrogen": 998.3079939811504,
+     "Oxygen": 0.0,
+     "Propylene": 439.86735739027324,
+     "n-Pentane": 0.0,
+     "n-Propane": 481.5054224748604
+    },
+    "n_substances": 18,
+    "n_unsupported_at_anchor": 8,
+    "unsupported_at_anchor": [
+     "carbon dioxide",
+     "carbon monoxide",
+     "ethanol",
+     "ethylene",
+     "isobutane",
+     "krypton",
+     "n-pentane",
+     "oxygen"
+    ],
+    "by_pressure": {
+     "10": {
+      "P_MPa": 10.0,
+      "n_all": 18,
+      "n": 10,
+      "substances": [
+       "argon",
+       "cyclohexane",
+       "ethane",
+       "isopentane",
+       "methane",
+       "methanol",
+       "neon",
+       "nitrogen",
+       "propane",
+       "propylene"
+      ],
+      "closure_median_abs_pct": 7.0557493148939665,
+      "adiabat_median_abs_pct": 20.117652095280302,
+      "scaled_median_abs_pct": 7.1069077113352535,
+      "closure_better_than_adiabat": 8,
+      "closure_better_than_scaled": 3,
+      "substances_text": "argon, cyclohexane, ethane, isopentane, methane, methanol, neon, nitrogen, propane and propylene"
+     },
+     "20": {
+      "P_MPa": 20.0,
+      "n_all": 18,
+      "n": 10,
+      "substances": [
+       "argon",
+       "cyclohexane",
+       "ethane",
+       "isopentane",
+       "methane",
+       "methanol",
+       "neon",
+       "nitrogen",
+       "propane",
+       "propylene"
+      ],
+      "closure_median_abs_pct": 6.884554091462725,
+      "adiabat_median_abs_pct": 20.370691953336063,
+      "scaled_median_abs_pct": 7.033698649084558,
+      "closure_better_than_adiabat": 8,
+      "closure_better_than_scaled": 4,
+      "substances_text": "argon, cyclohexane, ethane, isopentane, methane, methanol, neon, nitrogen, propane and propylene"
+     },
+     "50": {
+      "P_MPa": 50.0,
+      "n_all": 16,
+      "n": 9,
+      "substances": [
+       "argon",
+       "ethane",
+       "isopentane",
+       "methane",
+       "methanol",
+       "neon",
+       "nitrogen",
+       "propane",
+       "propylene"
+      ],
+      "closure_median_abs_pct": 6.586912045026915,
+      "adiabat_median_abs_pct": 21.917667160106546,
+      "scaled_median_abs_pct": 10.76262085722478,
+      "closure_better_than_adiabat": 7,
+      "closure_better_than_scaled": 4,
+      "substances_text": "argon, ethane, isopentane, methane, methanol, neon, nitrogen, propane and propylene"
+     },
+     "100": {
+      "P_MPa": 100.0,
+      "n_all": 14,
+      "n": 9,
+      "substances": [
+       "argon",
+       "ethane",
+       "isopentane",
+       "methane",
+       "methanol",
+       "neon",
+       "nitrogen",
+       "propane",
+       "propylene"
+      ],
+      "closure_median_abs_pct": 4.1917240287515645,
+      "adiabat_median_abs_pct": 21.98403356452252,
+      "scaled_median_abs_pct": 11.434415735032166,
+      "closure_better_than_adiabat": 9,
+      "closure_better_than_scaled": 2,
+      "substances_text": "argon, ethane, isopentane, methane, methanol, neon, nitrogen, propane and propylene"
+     },
+     "200": {
+      "P_MPa": 200.0,
+      "n_all": 13,
+      "n": 9,
+      "substances": [
+       "argon",
+       "ethane",
+       "isopentane",
+       "methane",
+       "methanol",
+       "neon",
+       "nitrogen",
+       "propane",
+       "propylene"
+      ],
+      "closure_median_abs_pct": 6.391902016759277,
+      "adiabat_median_abs_pct": 22.136960301152886,
+      "scaled_median_abs_pct": 9.3357568609572,
+      "closure_better_than_adiabat": 9,
+      "closure_better_than_scaled": 4,
+      "substances_text": "argon, ethane, isopentane, methane, methanol, neon, nitrogen, propane and propylene"
+     },
+     "500": {
+      "P_MPa": 500.0,
+      "n_all": 11,
+      "n": 5,
+      "substances": [
+       "argon",
+       "ethane",
+       "methane",
+       "neon",
+       "nitrogen"
+      ],
+      "closure_median_abs_pct": 4.0850400488884775,
+      "adiabat_median_abs_pct": 22.93986355348916,
+      "scaled_median_abs_pct": 7.549600432916037,
+      "closure_better_than_adiabat": 5,
+      "closure_better_than_scaled": 2,
+      "substances_text": "argon, ethane, methane, neon and nitrogen"
+     }
+    },
+    "summary": {
+     "P_min_MPa": 10.0,
+     "P_max_MPa": 500.0,
+     "n_min": 5,
+     "n_max": 10,
+     "closure_min": 4.0850400488884775,
+     "closure_max": 7.0557493148939665,
+     "adiabat_min": 20.117652095280302,
+     "adiabat_max": 22.93986355348916,
+     "scaled_min": 7.033698649084558,
+     "scaled_max": 11.434415735032166,
+     "closure_beats_adiabat_all": 1,
+     "better_than_adiabat_min_pct": 77.77777777777779,
+     "better_than_scaled_max_pct": 44.44444444444444,
+     "n_pressures": 6
+    },
+    "unsupported_at_anchor_text": "carbon dioxide, carbon monoxide, ethanol, ethylene, isobutane, krypton, n-pentane and oxygen"
+   },
+   "data": {
+    "P_supported_MPa": {
+     "Argon": 548.3091523319728,
+     "CarbonDioxide": 0.0,
+     "Ethane": 770.2811581196528,
+     "Methane": 680.2312244632758,
+     "Nitrogen": 998.3079939811504,
+     "n-Propane": 542.868365179434
+    },
+    "n_substances": 6,
+    "n_unsupported_at_anchor": 1,
+    "unsupported_at_anchor": [
+     "carbon dioxide"
+    ],
+    "by_pressure": {
+     "10": {
+      "P_MPa": 10.0,
+      "n_all": 18,
+      "n": 5,
+      "substances": [
+       "argon",
+       "ethane",
+       "methane",
+       "nitrogen",
+       "propane"
+      ],
+      "closure_median_abs_pct": 3.952787510335598,
+      "adiabat_median_abs_pct": 20.094066855524282,
+      "scaled_median_abs_pct": 4.166870657910837,
+      "closure_better_than_adiabat": 4,
+      "closure_better_than_scaled": 1,
+      "substances_text": "argon, ethane, methane, nitrogen and propane"
+     },
+     "20": {
+      "P_MPa": 20.0,
+      "n_all": 18,
+      "n": 5,
+      "substances": [
+       "argon",
+       "ethane",
+       "methane",
+       "nitrogen",
+       "propane"
+      ],
+      "closure_median_abs_pct": 3.5326221575233463,
+      "adiabat_median_abs_pct": 19.860329957706856,
+      "scaled_median_abs_pct": 3.845378538245503,
+      "closure_better_than_adiabat": 4,
+      "closure_better_than_scaled": 2,
+      "substances_text": "argon, ethane, methane, nitrogen and propane"
+     },
+     "50": {
+      "P_MPa": 50.0,
+      "n_all": 16,
+      "n": 5,
+      "substances": [
+       "argon",
+       "ethane",
+       "methane",
+       "nitrogen",
+       "propane"
+      ],
+      "closure_median_abs_pct": 2.936322213568121,
+      "adiabat_median_abs_pct": 19.138585662910668,
+      "scaled_median_abs_pct": 2.895947518440112,
+      "closure_better_than_adiabat": 4,
+      "closure_better_than_scaled": 2,
+      "substances_text": "argon, ethane, methane, nitrogen and propane"
+     },
+     "100": {
+      "P_MPa": 100.0,
+      "n_all": 14,
+      "n": 5,
+      "substances": [
+       "argon",
+       "ethane",
+       "methane",
+       "nitrogen",
+       "propane"
+      ],
+      "closure_median_abs_pct": 4.1917240287515645,
+      "adiabat_median_abs_pct": 18.864825040798337,
+      "scaled_median_abs_pct": 1.6091984010817906,
+      "closure_better_than_adiabat": 5,
+      "closure_better_than_scaled": 1,
+      "substances_text": "argon, ethane, methane, nitrogen and propane"
+     },
+     "200": {
+      "P_MPa": 200.0,
+      "n_all": 13,
+      "n": 5,
+      "substances": [
+       "argon",
+       "ethane",
+       "methane",
+       "nitrogen",
+       "propane"
+      ],
+      "closure_median_abs_pct": 6.391902016759277,
+      "adiabat_median_abs_pct": 20.611371957403012,
+      "scaled_median_abs_pct": 2.6408282066954447,
+      "closure_better_than_adiabat": 5,
+      "closure_better_than_scaled": 3,
+      "substances_text": "argon, ethane, methane, nitrogen and propane"
+     },
+     "500": {
+      "P_MPa": 500.0,
+      "n_all": 11,
+      "n": 5,
+      "substances": [
+       "argon",
+       "ethane",
+       "methane",
+       "nitrogen",
+       "propane"
+      ],
+      "closure_median_abs_pct": 4.0850400488884775,
+      "adiabat_median_abs_pct": 22.93986355348916,
+      "scaled_median_abs_pct": 7.549600432916037,
+      "closure_better_than_adiabat": 5,
+      "closure_better_than_scaled": 3,
+      "substances_text": "argon, ethane, methane, nitrogen and propane"
+     }
+    },
+    "summary": {
+     "P_min_MPa": 10.0,
+     "P_max_MPa": 500.0,
+     "n_min": 5,
+     "n_max": 5,
+     "closure_min": 2.936322213568121,
+     "closure_max": 6.391902016759277,
+     "adiabat_min": 18.864825040798337,
+     "adiabat_max": 22.93986355348916,
+     "scaled_min": 1.6091984010817906,
+     "scaled_max": 7.549600432916037,
+     "closure_beats_adiabat_all": 1,
+     "better_than_adiabat_min_pct": 80.0,
+     "better_than_scaled_max_pct": 60.0,
+     "n_pressures": 6
+    },
+    "unsupported_at_anchor_text": "carbon dioxide"
+   }
+  },
+  "clusters": {
+   "experiment": {
+    "n_clusters": 9,
+    "largest": 6,
+    "sizes": [
+     6,
+     5,
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "gm": 1.016036905422898,
+    "rms_log": 0.21284885434277392,
+    "gm_ci": [
+     0.9841818596669754,
+     1.0900696938581933
+    ],
+    "rms_log_ci": [
+     0.05937708103454861,
+     0.30646804192522603
+    ],
+    "clusters": {
+     "Hardy, Crawford and Daniels (Harvard)": [
+      "argon",
+      "krypton"
+     ],
+     "Clusius (Zurich) and later data": [
+      "carbon dioxide"
+     ],
+     "NBS Boulder melting apparatus": [
+      "carbon monoxide",
+      "ethane",
+      "ethylene",
+      "methane",
+      "oxygen"
+     ],
+     "cyclohexane: basis not established": [
+      "cyclohexane"
+     ],
+     "Sun, Schouten, Trappeniers and Biswas (Amsterdam)": [
+      "ethanol"
+     ],
+     "Reeves, Scott and Babb (Oklahoma)": [
+      "isobutane",
+      "isopentane",
+      "n-butane",
+      "n-pentane",
+      "propane",
+      "propylene"
+     ],
+     "methanol: basis not established": [
+      "methanol"
+     ],
+     "neon: Clausius-Clapeyron from a handbook solid density": [
+      "neon"
+     ],
+     "Mills and Grilly (Los Alamos)": [
+      "nitrogen"
+     ],
+     "Hardy, Crawford and Daniels (Harvard)_text": "argon and krypton",
+     "Clusius (Zurich) and later data_text": "carbon dioxide",
+     "NBS Boulder melting apparatus_text": "carbon monoxide, ethane, ethylene, methane and oxygen",
+     "cyclohexane: basis not established_text": "cyclohexane",
+     "Sun, Schouten, Trappeniers and Biswas (Amsterdam)_text": "ethanol",
+     "Reeves, Scott and Babb (Oklahoma)_text": "isobutane, isopentane, n-butane, n-pentane, propane and propylene",
+     "methanol: basis not established_text": "methanol",
+     "neon: Clausius-Clapeyron from a handbook solid density_text": "neon",
+     "Mills and Grilly (Los Alamos)_text": "nitrogen"
+    },
+    "cluster_gm": {
+     "Hardy, Crawford and Daniels (Harvard)": 1.0392233656135916,
+     "Clusius (Zurich) and later data": 1.1128028712255282,
+     "NBS Boulder melting apparatus": 0.9937485554034102,
+     "cyclohexane: basis not established": 1.003260081613095,
+     "Sun, Schouten, Trappeniers and Biswas (Amsterdam)": 1.1111594308660733,
+     "Reeves, Scott and Babb (Oklahoma)": 0.9614734803239128,
+     "methanol: basis not established": 1.2320853002305434,
+     "neon: Clausius-Clapeyron from a handbook solid density": 1.0881826564017782,
+     "Mills and Grilly (Los Alamos)": 0.9837964232603827
+    }
+   },
+   "family": {
+    "n_clusters": 6,
+    "largest": 7,
+    "sizes": [
+     7,
+     3,
+     3,
+     2,
+     2,
+     2
+    ],
+    "gm": 1.016036905422898,
+    "rms_log": 0.21284885434277392,
+    "gm_ci": [
+     0.9798884102265729,
+     1.0792097541073835
+    ],
+    "rms_log_ci": [
+     0.0667275892954004,
+     0.290235759976838
+    ],
+    "clusters": {
+     "noble gases": [
+      "argon",
+      "krypton",
+      "neon"
+     ],
+     "methane and carbon dioxide": [
+      "carbon dioxide",
+      "methane"
+     ],
+     "diatomics": [
+      "carbon monoxide",
+      "nitrogen",
+      "oxygen"
+     ],
+     "alkanes": [
+      "cyclohexane",
+      "ethane",
+      "isobutane",
+      "isopentane",
+      "n-butane",
+      "n-pentane",
+      "propane"
+     ],
+     "alcohols": [
+      "ethanol",
+      "methanol"
+     ],
+     "alkenes": [
+      "ethylene",
+      "propylene"
+     ],
+     "noble gases_text": "argon, krypton and neon",
+     "methane and carbon dioxide_text": "carbon dioxide and methane",
+     "diatomics_text": "carbon monoxide, nitrogen and oxygen",
+     "alkanes_text": "cyclohexane, ethane, isobutane, isopentane, n-butane, n-pentane and propane",
+     "alcohols_text": "ethanol and methanol",
+     "alkenes_text": "ethylene and propylene"
+    },
+    "cluster_gm": {
+     "noble gases": 1.0552933508172808,
+     "methane and carbon dioxide": 1.064037965411496,
+     "diatomics": 0.9569800602485301,
+     "alkanes": 0.9879734098033831,
+     "alcohols": 1.1700611954007472,
+     "alkenes": 0.9603993471330116
+    }
+   },
+   "substance": {
+    "gm_ci": [
+     0.9325836612622173,
+     1.1270788993264487
+    ],
+    "rms_log_ci": [
+     0.09263497021530735,
+     0.32549126914976867
+    ]
+   }
+  },
+  "volume": {
+   "rules": [
+    {
+     "name": "phase",
+     "text": "the crystal that coexists with the liquid at the triple point"
+    },
+    {
+     "name": "isotopologue",
+     "text": "natural isotopic composition"
+    },
+    {
+     "name": "preparation",
+     "text": "a bulk sample (single crystal, powder or condensed bulk sample) of traceable origin, not a film"
+    },
+    {
+     "name": "independence",
+     "text": "not derived from a melting slope or a melting curve, by the stated method"
+    },
+    {
+     "name": "state",
+     "text": "temperature and pressure of the measured state known (zero or saturation pressure, or the triple point)"
+    }
+   ],
+   "near_fraction": 0.02,
+   "n_values": 41,
+   "n_eligible": 28,
+   "failed": {
+    "phase": [
+     "C3H6-H21"
+    ],
+    "isotopologue": [
+     "C3D6-F26",
+     "C3D8-F26"
+    ],
+    "preparation": [
+     "C3H6-H21",
+     "C3H8-F26",
+     "C3H8-H21",
+     "C3H8-K09-tp",
+     "CH4-CDC75",
+     "CO2-C60",
+     "N2-CDC75",
+     "Ne-CP"
+    ],
+    "independence": [
+     "C3H8-F26",
+     "C3H8-K09-tp",
+     "CH4-CDC75",
+     "CO2-C60",
+     "N2-CDC75",
+     "Ne-CP"
+    ],
+    "state": [
+     "C3H8-K09-102",
+     "C3H8-K09-88",
+     "C3H8-K09-94"
+    ],
+    "phase_text": "C3H6-H21",
+    "isotopologue_text": "C3D6-F26 and C3D8-F26",
+    "preparation_text": "C3H6-H21, C3H8-F26, C3H8-H21, C3H8-K09-tp, CH4-CDC75, CO2-C60, N2-CDC75 and Ne-CP",
+    "independence_text": "C3H8-F26, C3H8-K09-tp, CH4-CDC75, CO2-C60, N2-CDC75 and Ne-CP",
+    "state_text": "C3H8-K09-102, C3H8-K09-88 and C3H8-K09-94"
+   },
+   "no_volume": [
+    {
+     "id": "Kr-A72-80",
+     "name": "Krypton",
+     "T": 80.0,
+     "p_max_MPa": -27.771181216594577
+    }
+   ],
+   "direct": {
+    "n": 3,
+    "n_substances": 3,
+    "median_abs_pct": 1.52472969936166,
+    "min_pct": -0.7504332388745927,
+    "max_pct": 1.7370467302952441,
+    "n_within1": 1,
+    "n_within2": 3,
+    "ids": [
+     "O2-R78-Vs",
+     "N2-MHB20",
+     "Ar-S73"
+    ],
+    "min_abs_pct": 0.7504332388745927,
+    "max_abs_pct": 1.7370467302952441,
+    "ids_text": "O2-R78-Vs, N2-MHB20 and Ar-S73"
+   },
+   "off_anchor": {
+    "n": 22,
+    "n_substances": 12,
+    "median_abs_pct": 2.130541839976441,
+    "min_pct": -5.13750368675262,
+    "max_pct": 5.367227723866619,
+    "n_within1": 6,
+    "n_within2": 10,
+    "ids": [
+     "C3H8-K09-76",
+     "C3H8-K09-67",
+     "C3H8-K09-59",
+     "C3H8-SL58",
+     "CH4-MHB20",
+     "CO2-M17-195",
+     "CO2-M17-150",
+     "C2H4-VNV79",
+     "CH3OH-KDB08",
+     "C2H5OH-J76",
+     "C6H12-BC23",
+     "C6H12-KFAR73",
+     "Ar-A72-77",
+     "Ar-A72-60",
+     "Ar-A72-40",
+     "Kr-A72-110",
+     "Kr-A72-100",
+     "Ne-A72-19p9",
+     "Ne-A72-13p5",
+     "C5H12-NM64",
+     "C5H12-BWB99",
+     "C3H6-SL58"
+    ],
+    "min_abs_pct": 5.13750368675262,
+    "max_abs_pct": 5.367227723866619,
+    "ids_text": "C3H8-K09-76, C3H8-K09-67, C3H8-K09-59, C3H8-SL58, CH4-MHB20, CO2-M17-195, CO2-M17-150, C2H4-VNV79, CH3OH-KDB08, C2H5OH-J76, C6H12-BC23, C6H12-KFAR73, Ar-A72-77, Ar-A72-60, Ar-A72-40, Kr-A72-110, Kr-A72-100, Ne-A72-19p9, Ne-A72-13p5, C5H12-NM64, C5H12-BWB99 and C3H6-SL58"
+   },
+   "all_states": {
+    "n": 25,
+    "n_substances": 14,
+    "median_abs_pct": 1.7370467302952441,
+    "min_pct": -5.13750368675262,
+    "max_pct": 5.367227723866619,
+    "n_within1": 7,
+    "n_within2": 13,
+    "ids": [
+     "C3H8-K09-76",
+     "C3H8-K09-67",
+     "C3H8-K09-59",
+     "C3H8-SL58",
+     "O2-R78-Vs",
+     "N2-MHB20",
+     "CH4-MHB20",
+     "CO2-M17-195",
+     "CO2-M17-150",
+     "C2H4-VNV79",
+     "CH3OH-KDB08",
+     "C2H5OH-J76",
+     "C6H12-BC23",
+     "C6H12-KFAR73",
+     "Ar-S73",
+     "Ar-A72-77",
+     "Ar-A72-60",
+     "Ar-A72-40",
+     "Kr-A72-110",
+     "Kr-A72-100",
+     "Ne-A72-19p9",
+     "Ne-A72-13p5",
+     "C5H12-NM64",
+     "C5H12-BWB99",
+     "C3H6-SL58"
+    ],
+    "min_abs_pct": 5.13750368675262,
+    "max_abs_pct": 5.367227723866619,
+    "ids_text": "C3H8-K09-76, C3H8-K09-67, C3H8-K09-59, C3H8-SL58, O2-R78-Vs, N2-MHB20, CH4-MHB20, CO2-M17-195, CO2-M17-150, C2H4-VNV79, CH3OH-KDB08, C2H5OH-J76, C6H12-BC23, C6H12-KFAR73, Ar-S73, Ar-A72-77, Ar-A72-60, Ar-A72-40, Kr-A72-110, Kr-A72-100, Ne-A72-19p9, Ne-A72-13p5, C5H12-NM64, C5H12-BWB99 and C3H6-SL58"
+   },
+   "nearest": {
+    "n": 14,
+    "n_substances": 14,
+    "median_abs_pct": 1.1129429612039998,
+    "min_pct": -3.9234275090621384,
+    "max_pct": 3.4517530385342665,
+    "n_within1": 7,
+    "n_within2": 10,
+    "ids": [
+     "C3H8-SL58",
+     "O2-R78-Vs",
+     "N2-MHB20",
+     "CH4-MHB20",
+     "CO2-M17-195",
+     "C2H4-VNV79",
+     "CH3OH-KDB08",
+     "C2H5OH-J76",
+     "C6H12-BC23",
+     "Ar-S73",
+     "Kr-A72-110",
+     "Ne-A72-19p9",
+     "C5H12-NM64",
+     "C3H6-SL58"
+    ],
+    "min_abs_pct": 3.9234275090621384,
+    "max_abs_pct": 3.4517530385342665,
+    "ids_text": "C3H8-SL58, O2-R78-Vs, N2-MHB20, CH4-MHB20, CO2-M17-195, C2H4-VNV79, CH3OH-KDB08, C2H5OH-J76, C6H12-BC23, Ar-S73, Kr-A72-110, Ne-A72-19p9, C5H12-NM64 and C3H6-SL58"
+   },
+   "dV_direct": [
+    {
+     "id": "N2-GM57",
+     "name": "Nitrogen",
+     "value": 2.525,
+     "closure": 2.516046551525595,
+     "closure_dev_pct": -0.35459201878830227,
+     "correlation_dev_pct": -1.9692040337623506,
+     "eligible": 1
+    },
+    {
+     "id": "CO2-C60",
+     "name": "CarbonDioxide",
+     "value": 8.05,
+     "closure": 8.0026529062114,
+     "closure_dev_pct": -0.5881626557590058,
+     "correlation_dev_pct": 10.625778030476575,
+     "eligible": 0
+    },
+    {
+     "id": "O2-R78",
+     "name": "Oxygen",
+     "value": 0.8,
+     "closure": 0.9877150361018808,
+     "closure_dev_pct": 23.4643795127351,
+     "correlation_dev_pct": 16.339450897857798,
+     "eligible": 1
+    }
+   ],
+   "transport": {
+    "Argon": {
+     "id": "Ar-S73",
+     "T": 83.0,
+     "value": 24.5882939367175,
+     "V_tp": 24.631723685015427,
+     "correction": 0.04342974829792823,
+     "u_transport": 0.00366951558535018,
+     "transport_err_basis": "own pair",
+     "u_measurement": 0.0003,
+     "u_total": 0.0036817583613170317,
+     "u_total_is_lower_bound": 0,
+     "dV": 3.564896214973011,
+     "amplification": 6.909520558146714,
+     "u_dV_rel": 0.00103278136004442,
+     "slope_ratio_eq1": 0.9911356617952002,
+     "slope_ratio_closure": 1.1076192859308085,
+     "closure_vs_measured_pct": 1.522041352094039,
+     "correlation_vs_measured_pct": 0.1282916539606882,
+     "slope_ratio_eq1_u": 0.001023626436777373,
+     "closure_within_u": 0,
+     "correlation_within_u": 0
+    },
+    "CarbonDioxide": {
+     "id": "CO2-M17-195",
+     "T": 195.0,
+     "value": 28.113123870827,
+     "V_tp": 28.37204702669595,
+     "correction": 0.2589231558689491,
+     "u_transport": 0.12984954836049464,
+     "transport_err_basis": "own pair",
+     "u_measurement": NaN,
+     "u_total": 0.12984954836049464,
+     "u_total_is_lower_bound": 1,
+     "dV": 8.973048513649577,
+     "amplification": 3.161918380752885,
+     "u_dV_rel": 0.014471062779051152,
+     "slope_ratio_eq1": 0.9924581504164088,
+     "slope_ratio_closure": 1.1128028712255282,
+     "closure_vs_measured_pct": 3.420252357981446,
+     "correlation_vs_measured_pct": 0.23852132393737957,
+     "slope_ratio_eq1_u": 0.014361924200256842,
+     "closure_within_u": 0,
+     "correlation_within_u": 1
+    },
+    "CycloHexane": {
+     "id": "C6H12-BC23",
+     "T": 255.0,
+     "value": 99.5309314109,
+     "V_tp": 100.47343709484792,
+     "correction": 0.9425056839479282,
+     "u_transport": 0.5752527127269987,
+     "transport_err_basis": "median of the pairs",
+     "u_measurement": 0.1371,
+     "u_total": 0.5913646028464765,
+     "u_total_is_lower_bound": 0,
+     "dV": 5.8711655363722315,
+     "amplification": 17.11303087477415,
+     "u_dV_rel": 0.100723544444955,
+     "slope_ratio_eq1": 0.8443825457787497,
+     "slope_ratio_closure": 1.003260081613095,
+     "closure_vs_measured_pct": 0.9253840908972188,
+     "correlation_vs_measured_pct": 0.909350630873007,
+     "slope_ratio_eq1_u": 0.08504920287829015,
+     "closure_within_u": 0,
+     "correlation_within_u": 0
+    },
+    "Ethanol": {
+     "id": "C2H5OH-J76",
+     "T": 87.0,
+     "value": 44.9552807734,
+     "V_tp": 46.78106017303872,
+     "correction": 1.8257793996387193,
+     "u_transport": 1.1143535475392112,
+     "transport_err_basis": "median of the pairs",
+     "u_measurement": 0.06,
+     "u_total": 1.1159676648152603,
+     "u_total_is_lower_bound": 0,
+     "dV": 3.9054568195404187,
+     "amplification": 11.978383665382264,
+     "u_dV_rel": 0.2857457440655006,
+     "slope_ratio_eq1": 1.0801197976781618,
+     "slope_ratio_closure": 1.1111594308660733,
+     "closure_vs_measured_pct": 0.23320721594877192,
+     "correlation_vs_measured_pct": -0.6688698568715012,
+     "slope_ratio_eq1_u": 0.3086396352674243,
+     "closure_within_u": 1,
+     "correlation_within_u": 1
+    },
+    "Ethylene": {
+     "id": "C2H4-VNV79",
+     "T": 85.0,
+     "value": 37.39233655934744,
+     "V_tp": 38.367904110807515,
+     "correction": 0.9755675514600739,
+     "u_transport": 0.5954318260184079,
+     "transport_err_basis": "median of the pairs",
+     "u_measurement": 0.023,
+     "u_total": 0.5958758758630992,
+     "u_total_is_lower_bound": 0,
+     "dV": 4.487452740432822,
+     "amplification": 8.550040820509425,
+     "u_dV_rel": 0.1327871089302271,
+     "slope_ratio_eq1": 1.0099587759424953,
+     "slope_ratio_closure": 1.0228937894642551,
+     "closure_vs_measured_pct": 0.14789999423798772,
+     "correlation_vs_measured_pct": -0.11647635551174096,
+     "slope_ratio_eq1_u": 0.13410950599611496,
+     "closure_within_u": 1,
+     "correlation_within_u": 1
+    },
+    "Krypton": {
+     "id": "Kr-A72-110",
+     "T": 110.0,
+     "value": 29.686,
+     "V_tp": 30.4731112971857,
+     "correction": 0.7871112971856995,
+     "u_transport": 1.7695934488630654,
+     "transport_err_basis": "own pair",
+     "u_measurement": 0.012,
+     "u_total": 1.7696341357068919,
+     "u_total_is_lower_bound": 0,
+     "dV": 3.776604689359562,
+     "amplification": 8.068917401665711,
+     "u_dV_rel": 0.46857806979183386,
+     "slope_ratio_eq1": 1.1295432350294474,
+     "slope_ratio_closure": 0.975050919892258,
+     "closure_vs_measured_pct": -1.9636510546524932,
+     "correlation_vs_measured_pct": -1.6054599220795662,
+     "slope_ratio_eq1_u": 0.5292791888165223,
+     "closure_within_u": 1,
+     "correlation_within_u": 1
+    },
+    "Methane": {
+     "id": "CH4-MHB20",
+     "T": 80.0,
+     "value": 31.947456731799996,
+     "V_tp": 32.50554870138972,
+     "correction": 0.5580919695897251,
+     "u_transport": 0.34062809904006913,
+     "transport_err_basis": "median of the pairs",
+     "u_measurement": 0.324,
+     "u_total": 0.4701100954623833,
+     "u_total_is_lower_bound": 0,
+     "dV": 3.028636067759358,
+     "amplification": 10.732735123714598,
+     "u_dV_rel": 0.15522171860357578,
+     "slope_ratio_eq1": 0.8787791468702729,
+     "slope_ratio_closure": 1.0174100203301697,
+     "closure_vs_measured_pct": 1.2695608970898054,
+     "correlation_vs_measured_pct": 1.1294497789466673,
+     "slope_ratio_eq1_u": 0.1364056094501879,
+     "closure_within_u": 1,
+     "correlation_within_u": 1
+    },
+    "Methanol": {
+     "id": "CH3OH-KDB08",
+     "T": 160.0,
+     "value": 32.33287374043999,
+     "V_tp": 32.585843424466816,
+     "correction": 0.25296968402682296,
+     "u_transport": 0.15439853515213542,
+     "transport_err_basis": "median of the pairs",
+     "u_measurement": 0.018,
+     "u_total": 0.15544422683755482,
+     "u_total_is_lower_bound": 0,
+     "dV": 2.836967434390793,
+     "amplification": 11.486153499489944,
+     "u_dV_rel": 0.054792390266169805,
+     "slope_ratio_eq1": 1.1368288206445312,
+     "slope_ratio_closure": 1.2320853002305434,
+     "closure_vs_measured_pct": 0.6730992942521663,
+     "correlation_vs_measured_pct": -1.191250148716938,
+     "slope_ratio_eq1_u": 0.06228956840658471,
+     "closure_within_u": 0,
+     "correlation_within_u": 0
+    },
+    "Neon": {
+     "id": "Ne-A72-19p9",
+     "T": 19.9,
+     "value": 13.759,
+     "V_tp": 14.300038404277695,
+     "correction": 0.5410384042776943,
+     "u_transport": 0.42944383338370123,
+     "transport_err_basis": "own pair",
+     "u_measurement": 0.005,
+     "u_total": 0.4294729398126128,
+     "u_total_is_lower_bound": 0,
+     "dV": 1.8478867822699687,
+     "amplification": 7.738590124396765,
+     "u_dV_rel": 0.23241301573954792,
+     "slope_ratio_eq1": 1.1470252692507923,
+     "slope_ratio_closure": 1.0881826564017782,
+     "closure_vs_measured_pct": -0.6987604314801832,
+     "correlation_vs_measured_pct": -1.8998973571074496,
+     "slope_ratio_eq1_u": 0.2665836019560436,
+     "closure_within_u": 1,
+     "correlation_within_u": 1
+    },
+    "Nitrogen": {
+     "id": "N2-MHB20",
+     "T": 63.15,
+     "value": 29.278293393449,
+     "V_tp": 29.277928005045915,
+     "correction": -0.00036538840308608656,
+     "u_transport": 0.00022301262862821103,
+     "transport_err_basis": "median of the pairs",
+     "u_measurement": 0.1548,
+     "u_total": 0.15480016064149457,
+     "u_total_is_lower_bound": 0,
+     "dV": 3.024624189602747,
+     "amplification": 9.679856461404306,
+     "u_dV_rel": 0.051179965158523036,
+     "slope_ratio_eq1": 0.8183752568852539,
+     "slope_ratio_closure": 0.9837964232603827,
+     "closure_vs_measured_pct": 1.7370684086302157,
+     "correlation_vs_measured_pct": 1.8763164912509067,
+     "slope_ratio_eq1_u": 0.041884417133984636,
+     "closure_within_u": 0,
+     "correlation_within_u": 0
+    },
+    "Oxygen": {
+     "id": "O2-R78-Vs",
+     "T": 54.361,
+     "value": 23.69,
+     "V_tp": 23.69,
+     "correction": 0.0,
+     "u_transport": 0.0,
+     "transport_err_basis": "median of the pairs",
+     "u_measurement": 0.05,
+     "u_total": 0.05,
+     "u_total_is_lower_bound": 0,
+     "dV": 0.8099374018124905,
+     "amplification": 29.249174006517233,
+     "u_dV_rel": 0.061733165906537005,
+     "slope_ratio_eq1": 1.1491204198004596,
+     "slope_ratio_closure": 0.9422916257871575,
+     "closure_vs_measured_pct": -0.7504332388745927,
+     "correlation_vs_measured_pct": -0.5098277981020249,
+     "slope_ratio_eq1_u": 0.07093884152213123,
+     "closure_within_u": 0,
+     "correlation_within_u": 0
+    },
+    "Propylene": {
+     "id": "C3H6-SL58",
+     "T": 77.0,
+     "value": 52.2,
+     "V_tp": 52.66083265304833,
+     "correction": 0.4608326530483282,
+     "u_transport": 0.281266456313357,
+     "transport_err_basis": "median of the pairs",
+     "u_measurement": 0.2,
+     "u_total": 0.34512435359892174,
+     "u_total_is_lower_bound": 0,
+     "dV": 2.1199918466444245,
+     "amplification": 24.840110935521377,
+     "u_dV_rel": 0.16279513251203917,
+     "slope_ratio_eq1": 1.5711269734197129,
+     "slope_ratio_closure": 0.9017230483495343,
+     "closure_vs_measured_pct": -2.9885570653470306,
+     "correlation_vs_measured_pct": -2.2992126520779754,
+     "slope_ratio_eq1_u": 0.2557718238311012,
+     "closure_within_u": 0,
+     "correlation_within_u": 0
+    },
+    "n-Pentane": {
+     "id": "C5H12-NM64",
+     "T": 128.15,
+     "value": 82.05,
+     "V_tp": 82.62688117270174,
+     "correction": 0.5768811727017464,
+     "u_transport": 0.3520959768940196,
+     "transport_err_basis": "median of the pairs",
+     "u_measurement": 0.45,
+     "u_total": 0.57137691320612,
+     "u_total_is_lower_bound": 0,
+     "dV": 11.852172695828031,
+     "amplification": 6.9714543732379495,
+     "u_dV_rel": 0.04820862198601316,
+     "slope_ratio_eq1": 0.651203496884208,
+     "slope_ratio_closure": 0.6866553437340693,
+     "closure_vs_measured_pct": 0.7405880003628074,
+     "correlation_vs_measured_pct": 5.003210011023729,
+     "slope_ratio_eq1_u": 0.031393623217260684,
+     "closure_within_u": 0,
+     "correlation_within_u": 0
+    },
+    "n-Propane": {
+     "id": "C3H8-SL58",
+     "T": 77.0,
+     "value": 57.8,
+     "V_tp": 58.061975223486684,
+     "correction": 0.26197522348668656,
+     "u_transport": 0.15989501235337295,
+     "transport_err_basis": "own pair",
+     "u_measurement": 0.3,
+     "u_total": 0.339950606670271,
+     "u_total_is_lower_bound": 0,
+     "dV": 2.085486288209161,
+     "amplification": 27.840976731304906,
+     "u_dV_rel": 0.1630078359144676,
+     "slope_ratio_eq1": 1.8218373648740116,
+     "slope_ratio_closure": 0.8727816180416039,
+     "closure_vs_measured_pct": -3.9057250317598324,
+     "correlation_vs_measured_pct": -2.951898465364977,
+     "slope_ratio_eq1_u": 0.29697376623622895,
+     "closure_within_u": 0,
+     "correlation_within_u": 0
+    }
+   },
+   "expansion_error_median": 0.6103440250008937,
+   "expansion_error": {
+    "Argon": 0.08449313498612265,
+    "Krypton": 2.2482124893775643,
+    "Neon": 0.7937400191711421,
+    "CarbonDioxide": 0.501498399881301,
+    "n-Propane": 0.6103440250008937
+   },
+   "n_failed": 13,
+   "failed_counts": {
+    "phase": 1,
+    "isotopologue": 2,
+    "preparation": 8,
+    "independence": 6,
+    "state": 3
+   },
+   "dV_eligible": [
+    {
+     "id": "N2-GM57",
+     "name": "Nitrogen",
+     "value": 2.525,
+     "closure": 2.516046551525595,
+     "closure_dev_pct": -0.35459201878830227,
+     "correlation_dev_pct": -1.9692040337623506,
+     "eligible": 1
+    },
+    {
+     "id": "O2-R78",
+     "name": "Oxygen",
+     "value": 0.8,
+     "closure": 0.9877150361018808,
+     "closure_dev_pct": 23.4643795127351,
+     "correlation_dev_pct": 16.339450897857798,
+     "eligible": 1
+    }
+   ],
+   "n_transport": 14,
+   "transport_lower_bounds": 1,
+   "amplification_min": 3.161918380752885,
+   "amplification_max": 29.249174006517233,
+   "amplification_max_name": "oxygen",
+   "u_dV_rel_min_pct": 0.10327813600444201,
+   "u_dV_rel_max_pct": 46.85780697918339,
+   "u_dV_rel_max_name": "krypton",
+   "n_closure_within_u": 5,
+   "n_correlation_within_u": 6,
+   "closure_within_u": [
+    "ethanol",
+    "ethylene",
+    "krypton",
+    "methane",
+    "neon"
+   ],
+   "correlation_within_u": [
+    "carbon dioxide",
+    "ethanol",
+    "ethylene",
+    "krypton",
+    "methane",
+    "neon"
+   ],
+   "o2": {
+    "dV": 0.8,
+    "dV_closure": 0.9877150361018808,
+    "dV_dev_pct": 23.4643795127351,
+    "Vs_dev_pct": -0.7504332388745927,
+    "amplification": 29.249174006517233
+   },
+   "n2": {
+    "dV_dev_pct": -0.35459201878830227
+   },
+   "co2_excluded_dV_dev_pct": -0.5881626557590058,
+   "expansion_error_median_pct": 61.03440250008937,
+   "off_anchor_T_min_over_Tt": 0.4772927952652555,
+   "off_anchor_T_max_over_Tt": 0.9501597996026605,
+   "closure_within_u_text": "ethanol, ethylene, krypton, methane and neon",
+   "correlation_within_u_text": "carbon dioxide, ethanol, ethylene, krypton, methane and neon"
+  },
+  "plain": {
+   "n": 19,
+   "median_abs_pct_dTdP": 9.71627049996413,
+   "c3c5_high_in_dTdP": [
+    "isopentane",
+    "n-butane",
+    "n-pentane",
+    "propane",
+    "propylene"
+   ],
+   "c3c5_high_in_dTdP_text": "isopentane, n-butane, n-pentane, propane and propylene"
+  },
+  "isobutane120": {
+   "T": 120.0,
+   "Tt": 113.73,
+   "p_closure_MPa": 29.982268173340902,
+   "p_correlation_MPa": 16.633890360764823,
+   "n_states": 12,
+   "p_min_MPa": 1.6672,
+   "p_max_MPa": 34.7208,
+   "n_beyond_closure": 2,
+   "n_beyond_correlation": 6,
+   "max_excess_closure_MPa": 4.738531826659095,
+   "max_excess_correlation_MPa": 18.086909639235174,
+   "max_below_Tm_closure_K": 0.9886881500705726,
+   "max_below_Tm_correlation_K": 5.3254092014248755,
+   "eos_dev_pct_min": -0.28182040856463697,
+   "eos_dev_pct_max": -0.1250053831920117,
+   "p_if_stable_min_MPa": 34.7208,
+   "betaV": {
+    "n": 4,
+    "data_min": 2.2559202985074602,
+    "data_max": 2.267252363636368,
+    "eos_min": 2.4060011842856506,
+    "eos_max": 2.4240009887247727,
+    "eos_over_data_mean": 1.0669044662537979,
+    "rho_min": 735.99,
+    "rho_max": 740.21,
+    "at_tp_eos": 2.626196184798671,
+    "slope_correlation": 2.3023131748902244,
+    "ratio_tp": 0.8766721954044435,
+    "at_tp_scaled": 2.4615101612799366,
+    "ratio_tp_scaled": 0.9353254807175231,
+    "eos_excess_pct_min": 6.119690197466499,
+    "eos_excess_pct_max": 7.450648426210638,
+    "tp_excess_over_slope_pct": 14.067721691419743,
+    "tp_scaled_excess_over_slope_pct": 6.914653841448093
+   },
+   "density_along": {
+    "correlation_min_change_pct": -0.01993087897098622,
+    "correlation_T_at_min": 116.2380006,
+    "correlation_p_at_min_MPa": 6.11022165853651,
+    "correlation_change_120_pct": 0.027046087012472242,
+    "closure_change_120_pct": 0.6542612351027266,
+    "closure_monotonic": 1,
+    "rho_tp": 740.3387562933215
+   }
+  },
+  "methanol_sun": {
+   "Tt": 175.61,
+   "T0_fit": 175.17,
+   "Tt_minus_T0": 0.44000000000002615,
+   "p_fit_at_Tt_MPa": 2.930541797875086,
+   "P_min_MPa": 9.1,
+   "P_max_MPa": 265.0,
+   "T_min": 176.52829836025805,
+   "T_max": 207.7431956774287,
+   "max_dev_fit_K": 0.12,
+   "slope_sun_tt": 6.679081696684961,
+   "slope_sun_pmin": 6.757721685876542,
+   "slope_pred": 6.993959043079352,
+   "slope_correlation": 5.676521781219748,
+   "ratio_tt": 1.0471438081900801,
+   "ratio_correlation": 1.2320853002305434,
+   "sun_over_correlation_pct": 17.661517987689066,
+   "closure_minus_sun_K_min": 0.20185722435923026,
+   "closure_minus_sun_K_max": 0.3789385965143879,
+   "closure_minus_sun_K_at_pmax": 0.20185722435923026,
+   "correlation_minus_sun_K_min": 0.568650656808984,
+   "correlation_minus_sun_K_max": 0.8775884645438055,
+   "rise_err_pct_at_pmax": -0.7311004360736284,
+   "rise_err_correlation_pct_at_pmax": 1.2111431677576112,
+   "rise_err_pct_abs_max": 4.495433792177828,
+   "n": 41
+  },
+  "claims_n": 23
  },
  "sub": {
   "Argon": {
@@ -9739,7 +13456,10 @@
    "Tcap_ratio": 1.3998225550832162,
    "Pcap": 798.3165328821727,
    "Tcap": 245.8228388981636,
-   "rise_half_pct": -1.7699668637043087
+   "rise_half_pct": -1.7699668637043087,
+   "slope_indep": 6.680000000000002,
+   "ratio_indep": 1.0469998567484056,
+   "dev_indep_pct": 4.699985674840557
   },
   "Neon": {
    "gamma": 7.61047231370847,

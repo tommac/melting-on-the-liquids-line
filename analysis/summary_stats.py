@@ -173,7 +173,7 @@ INDEP = {}
 if os.path.exists("data/melting_independent.csv"):
     for r_ in csv.DictReader(open("data/melting_independent.csv")):
         INDEP.setdefault(r_["name"], []).append(dict(slope=fnum(r_["slope"]) * 1e6, source=r_["source"], note=r_["note"]))
-MEAS_DEV = {"A": [], "B": []}
+MEAS_DEV = {"A": [], "B": [], "U": []}
 for r in rows:
     vals = [v["slope"] for v in INDEP.get(r["name"], [])]
     r["slope_indep"] = math.exp(sum(math.log(v) for v in vals) / len(vals)) if vals else float("nan")
@@ -183,6 +183,9 @@ rms_ = lambda v: math.sqrt(sum(x * x for x in v) / len(v)) if v else float("nan"
 U_MEAS["A"] = max(0.02, rms_(MEAS_DEV["A"]))
 U_MEAS["B"] = rms_(MEAS_DEV["B"])
 U_MEAS["C"] = U_MEAS["B"]
+# Version 4: class U (methanol) now has an independent determination (Sun et al.); the same rule as for A and B, but
+# never below the 6 % that the curvature of its correlation within 0.4 K of the triple point implies
+U_MEAS["U"] = max(U_MEAS["U"], rms_(MEAS_DEV["U"])) if MEAS_DEV["U"] else U_MEAS["U"]
 test = [r for r in rows if ok(r["slope_exp"])]                                   # a melting correlation exists
 appl = [r for r in test if r["applicable"] == 1]                                 # inside the domain of the theory
 solved = [r for r in appl if ok(r["slope_pred"])]                                # Eq. (7) has a solution
@@ -919,6 +922,300 @@ for kind in ("family", "substance"):
                                            s_model_pct=[min(v["s_model_pct"] for v in L.values()), max(v["s_model_pct"] for v in L.values())],
                                            rms_log_min_without=min(L, key=lambda k_: L[k_]["rms_log"]),
                                            rms_log_max_without=max(L, key=lambda k_: L[k_]["rms_log"]))
+
+# ==== Version 4 ====================================================================================================
+# The checks asked for by the review of the paper's v2 (manuscript Version 3), computed by analysis/revision4.py.
+S["v4"] = {}
+if os.path.exists("results/revision4.json"):
+    r4 = json.load(open("results/revision4.json"))
+    A4 = {n: v["anchor"] for n, v in r4.items() if "anchor" in v}
+    # ---- Proposition 3: what the anchor imposes and what it does not -------------------------------------------------
+    jac_dev = [abs(a["jacobian"]["det_numeric"] / a["jacobian"]["det_analytic"] - 1) for a in A4.values()]
+    others4 = [o for a in A4.values() for o in a["other_states_at_pt"]]
+    S["v4"]["anchor"] = dict(
+        n=len(A4), p_res_max=max(abs(a["p_res"]) for a in A4.values()), mu_res_max=max(abs(a["mu_res"]) for a in A4.values()),
+        dS_res_max=max(abs(a["dS_res"]) for a in A4.values()),
+        KT_rel_diff_max=max(abs(a["KT_rel_diff"]) for a in A4.values()),
+        dKdf_rel_diff_max=max(abs(a["dKdf_rel_diff"]) for a in A4.values()),
+        dKdf_ideal_rel_diff_max=max(abs(a["dKdf_analytic"] / a["dKdf_ideal"] - 1) for a in A4.values()),
+        psi_over_gamma_max=max(abs(a["psi_over_gamma"]) for a in A4.values()),
+        dKdf_MPa_min=min(-a["dKdf_analytic"] for a in A4.values()) / 1e6, dKdf_MPa_max=max(-a["dKdf_analytic"] for a in A4.values()) / 1e6,
+        f_star_over_f_min=min(a["f_star_over_f"] for a in A4.values()),
+        f_star_over_f_min_name=low(min(A4, key=lambda n: A4[n]["f_star_over_f"])),
+        f_star_over_f_max=max(a["f_star_over_f"] for a in A4.values()),
+        n_stable_assigned=sum(1 for a in A4.values() if a["KT_analytic"] > 0),
+        unstable_at_half=sorted(low(n) for n, a in A4.items() if a["f_star"] < 0.5 * a["f"]),
+        unstable_at_double=sorted(low(n) for n, a in A4.items() if a["f_star"] < 2.0 * a["f"]),
+        n_unstable_at_double=sum(1 for a in A4.values() if a["f_star"] < 2.0 * a["f"]),
+        jacobian_rel_diff_max=max(jac_dev),
+        gibbs_duhem_max=max(max(abs(a["jacobian"]["gibbs_duhem_liquid"]), abs(a["jacobian"]["gibbs_duhem_crystal"])) for a in A4.values()),
+        n_other_states=len(others4), n_other_states_unstable=sum(1 for o in others4 if o["KT_crystal"] < 0),
+        other_states_dmu_min=min([o["dmu_vs_anchor"] for o in others4] or [float("nan")]),
+        other_states_substances=sorted(low(n) for n, a in A4.items() if a["other_states_at_pt"]),
+        per_substance={n: dict(f=a["f"], KT_GPa=a["KT_analytic"] / 1e9, dKdf_GPa=a["dKdf_analytic"] / 1e9, KT_f0_GPa=a["KT_f0"] / 1e9,
+                               f_star=a["f_star"], f_star_over_f=a["f_star_over_f"], gamma_s=a["gamma_s"],
+                               KT_double_GPa=r4[n]["anchor_KT_by_f"]["double"] / 1e9, KT_half_GPa=r4[n]["anchor_KT_by_f"]["half"] / 1e9,
+                               KT_rel_diff=a["KT_rel_diff"], dKdf_rel_diff=a["dKdf_rel_diff"], KT_liquid_GPa=a["KT_liquid"] / 1e9,
+                               other_states=[dict(rho_ratio=o["rho_ratio"], KT_GPa=o["KT_crystal"] / 1e9, dmu=o["dmu_vs_anchor"])
+                                             for o in a["other_states_at_pt"]]) for n, a in A4.items()})
+    # ---- the search for roots of Eq. (7) --------------------------------------------------------------------------
+    srch = {n: v["search"] for n, v in r4.items()}
+    srchf = {n: v["search_fine"] for n, v in r4.items()}
+    same_count = all(len(srch[n]["roots"]) == len(srchf[n]["roots"]) for n in srch)
+    ext = [e for s_ in list(srch.values()) + list(srchf.values()) for e in s_["extrema"]]
+    below = {n: v["search_below"] for n, v in r4.items()}
+    S["v4"]["search"] = dict(
+        n=len(srch), n_grid=srch[next(iter(srch))]["n_grid"], n_grid_fine=srchf[next(iter(srchf))]["n_grid"],
+        n_table=max(s_["n_table"] for s_ in srch.values()), n_table_fine=max(s_["n_table"] for s_ in srchf.values()),
+        lo=srch[next(iter(srch))]["interval"][0], spacing_max=max(s_["spacing"] for s_ in srch.values()),
+        spacing_fine_max=max(s_["spacing"] for s_ in srchf.values()),
+        same_count=int(same_count),
+        roots_rel_diff_max=max(abs(a / b - 1) for n in srch for a, b in zip(srch[n]["roots"], srchf[n]["roots"])),
+        n_roots_total=sum(len(s_["roots"]) for s_ in srch.values()),
+        hidden_pairs=sum(s_["n_hidden_pairs"] for s_ in list(srch.values()) + list(srchf.values())),
+        n_extrema=len(ext), min_abs_F_extrema=min([abs(e["F_refined"]) for e in ext] or [float("nan")]),
+        gap_sign_changes=sum(s_["gap_lo_sign_changes"] + s_["gap_hi_sign_changes"] for s_ in list(srch.values()) + list(srchf.values())),
+        F_at_rho_l_dev_max=max(abs(s_["F_at_rho_l"] - s_["Hfus_over_RT"]) for s_ in srch.values()),
+        F_lo_min=min(s_["F_lo"] for s_ in srch.values()),
+        end_positive=sorted(low(n) for n, s_ in srch.items() if s_["F_end"] > 0),
+        fluorine=dict(table_end_ratio=srch["Fluorine"]["rho_end_ratio"], F_end=srch["Fluorine"]["F_end"],
+                      F_min=min([e["F_refined"] for e in srch["Fluorine"]["extrema"]] + [srch["Fluorine"]["F_end"], srch["Fluorine"]["F_lo"]]))
+        if "Fluorine" in srch else {},
+        below=dict(n=len(below), n_with_root=sum(1 for b in below.values() if b["roots"]),
+                   rho_min_ratio_min=min(b["rho_min_ratio"] for b in below.values()), rho_min_ratio_max=max(b["rho_min_ratio"] for b in below.values()),
+                   F_min_min=min(b["F_min"] for b in below.values() if b["F_min"] is not None),
+                   n_spinodal=sum(1 for b in below.values() if "spinodal" in b["end_reason"]),
+                   n_applicability=sum(1 for b in below.values() if "not positive" in b["end_reason"]),
+                   n_no_temperature=sum(1 for b in below.values() if "not found" in b["end_reason"]),
+                   per_substance={n: dict(rho_min_ratio=b["rho_min_ratio"], reason=b["end_reason"], F_min=b["F_min"]) for n, b in below.items()}),
+        per_substance={n: dict(interval=srch[n]["interval"], spacing=srch[n]["spacing"], spacing_fine=srchf[n]["spacing"],
+                               rho_end_ratio=srch[n]["rho_end_ratio"], F_end=srch[n]["F_end"], roots=srch[n]["roots"],
+                               n_roots=len(srch[n]["roots"]), n_roots_fine=len(srchf[n]["roots"]),
+                               n_extrema=len(srch[n]["extrema"]) + len(srchf[n]["extrema"]),
+                               min_abs_F_extrema=min([abs(e["F_refined"]) for e in srch[n]["extrema"] + srchf[n]["extrema"]] or [float("nan")]))
+                       for n in srch})
+    # ---- the predicted branches for f/2, f and 2f ----------------------------------------------------------------
+    br4, folds = {}, {}
+    for n, v in r4.items():
+        for lab, b in v.get("branches", {}).items():
+            e_, ef_ = b["end"], b.get("end_fine")
+            br4[n + "_" + lab] = dict(name=low(n), change=lab, f=b["f"], KT_anchor_GPa=b["KT_anchor"] / 1e9, stable_to_cap=b.get("stable_to_cap"),
+                                      reached_cap=b.get("reached_cap"), KT_min_to_cap_GPa=(b["KT_min_to_cap"] or float("nan")) / 1e9 if b.get("KT_min_to_cap") is not None else float("nan"),
+                                      first_unstable_T=b.get("first_unstable_T"), reason=e_["reason"], label=e_["label"],
+                                      end_above_Tt_K=e_["T_end"] - v["Tt"], end_p_MPa=e_["p_end"] / 1e6,
+                                      fine_reason=ef_["reason"] if ef_ else None, fine_dT_K=(ef_["T_end"] - e_["T_end"]) if ef_ else None)
+            fo = b.get("fold")
+            if fo and fo.get("status") == "fold located":
+                app = fo["approach"]
+                pairs = [a_ for a_ in app if len(a_["states"]) == 2]
+                folds[n + "_" + lab] = dict(name=low(n), change=lab, T_fold_above_Tt_K=fo["T_fold"] - v["Tt"], p_fold_MPa=fo["p_fold"] / 1e6,
+                                            rho_s_fold_ratio=fo["rho_s_fold_ratio"], n_states_above=fo["n_states_above"],
+                                            n_pairs=len(pairs), opposite_signs=int(all(s_["states"][0]["KT_crystal"] * s_["states"][1]["KT_crystal"] < 0 for s_ in pairs)),
+                                            KT_closest_MPa=max(abs(s_["KT_crystal"]) for s_ in app[-1]["states"]) / 1e6 if app[-1]["states"] else float("nan"),
+                                            det_rel_diff_max=max(abs(s_["det_J"] / s_["det_J_analytic"] - 1) for a_ in app for s_ in a_["states"]))
+    prim = {k: v for k, v in br4.items() if v["change"] == "primary"}
+    dbl = {k: v for k, v in br4.items() if v["change"] == "double"}
+    half = {k: v for k, v in br4.items() if v["change"] == "half"}
+    fine_cmp = [v for v in br4.values() if v["fine_reason"] is not None]
+    S["v4"]["branches"] = dict(
+        per_case=br4, folds=folds, n_folds=len(folds), folds_all_opposite=int(all(f_["opposite_signs"] for f_ in folds.values())),
+        folds_none_above=int(all(f_["n_states_above"] == 0 for f_ in folds.values())),
+        folds_det_rel_diff_max=max([f_["det_rel_diff_max"] for f_ in folds.values()] or [float("nan")]),
+        folds_KT_closest_max_MPa=max([f_["KT_closest_MPa"] for f_ in folds.values()] or [float("nan")]),
+        n_primary=len(prim), primary_stable_to_cap=sum(1 for v in prim.values() if v["stable_to_cap"]),
+        primary_reasons={r_: sorted(v["name"] for v in prim.values() if v["reason"] == r_) for r_ in sorted({v["reason"] for v in prim.values()})},
+        half_stable_to_cap=sum(1 for v in half.values() if v["stable_to_cap"]), n_half=len(half),
+        double_stable_to_cap=sum(1 for v in dbl.values() if v["stable_to_cap"]), n_double=len(dbl),
+        double_unstable_anchor=sorted(v["name"] for v in dbl.values() if v["KT_anchor_GPa"] <= 0),
+        double_fold=sorted(v["name"] for v in dbl.values() if v["reason"] == "branch merges with another root" and not v["stable_to_cap"]),
+        double_fold_above_Tt_max_K=max([v["end_above_Tt_K"] for v in dbl.values() if v["reason"] == "branch merges with another root" and not v["stable_to_cap"]] or [float("nan")]),
+        double_fold_beyond_cap=sorted(v["name"] for v in dbl.values() if v["reason"] == "branch merges with another root" and v["stable_to_cap"]),
+        double_unstable_continues=sorted(v["name"] for v in dbl.values() if v["KT_anchor_GPa"] <= 0 and v["reason"] == "continues"),
+        n_fine=len(fine_cmp), fine_same_reason=int(all(v["fine_reason"] == v["reason"] for v in fine_cmp)),
+        fine_dT_max_K=max(abs(v["fine_dT_K"]) for v in fine_cmp if v["reason"] != "continues"),
+        table_end_primary=sorted(v["name"] for v in prim.values() if v["reason"] == "end of the tabulated adiabat"))
+    # ---- the effect of f on the curves, counted only where the changed crystal is stable throughout the compared range
+    fs4 = {}
+    for side in ("half", "double"):
+        vals = {}
+        for r in cur:
+            b = r4.get(r["name"], {}).get("branches", {}).get(side, {})
+            if b.get("stable_to_cap") and ok(r["curve_fsens_rise_" + side]):
+                vals[r["name"]] = abs(r["curve_fsens_rise_" + side])
+        excl = sorted(low(r["name"]) for r in cur if not r4.get(r["name"], {}).get("branches", {}).get(side, {}).get("stable_to_cap"))
+        fs4[side] = dict(n=len(vals), median_pct=100 * median(list(vals.values())) if vals else float("nan"),
+                         max_pct=100 * max(vals.values()) if vals else float("nan"), max_name=low(max(vals, key=vals.get)) if vals else "",
+                         excluded=excl, n_excluded=len(excl),
+                         v3_n=S["curves"]["all"].get(f"fsens_{side}_n"), v3_median_pct=S["curves"]["all"].get(f"fsens_{side}_median_pct"))
+    S["v4"]["fsens"] = fs4
+    # ---- the liquid states the crystal uses along each compared curve (reference adiabat) ------------------------------
+    reach = {n: v["reference_path"] for n, v in r4.items() if "reference_path" in v}
+    S["v4"]["reach"] = dict(
+        n=len(reach), per_substance={n: dict(p_ref_max_MPa=rp["p_ref_max"] / 1e6, T_ref_max=rp["T_ref_max"], p_ref_max_over_pmax=rp["p_ref_max_over_pmax"],
+                                             T_ref_max_over_Tmax=rp["T_ref_max_over_Tmax"], p_cap_over_pmax=rp["liquid_p_max_over_pmax"],
+                                             pmax_MPa=r4[n]["eos_pmax"] / 1e6, Tmax=r4[n]["eos_Tmax"]) for n, rp in reach.items()},
+        n_p_ref_above_pmax=sum(1 for rp in reach.values() if rp["p_ref_max_over_pmax"] > 1),
+        p_ref_over_pmax_max=max(rp["p_ref_max_over_pmax"] for rp in reach.values()),
+        p_ref_over_pmax_max_name=low(max(reach, key=lambda n: reach[n]["p_ref_max_over_pmax"])),
+        T_ref_over_Tmax_max=max(rp["T_ref_max_over_Tmax"] for rp in reach.values()),
+        T_ref_over_Tmax_max_name=low(max(reach, key=lambda n: reach[n]["T_ref_max_over_Tmax"])))
+
+    # ---- the curve comparison restricted to supported paths ---------------------------------------------------------
+    # A point of a compared curve at melting pressure P is "supported" by a pair of limits (p_lim, T_lim) when the liquid
+    # at P and every reference state the crystal has used up to P (p_ref, T_ref along the curve) lie within them.  Two
+    # pairs of limits: CoolProp's software limits of each equation of state, and the extent of the p-rho-T data in its
+    # original publication (data/eos_coverage.csv, where available).  At each common pressure the closure, the adiabat
+    # rule and the scaled adiabat are compared on the same (paired) supported substances.
+    def supported_P(rp, p_lim, T_lim):
+        pressures = rp["P_melt"]
+        columns = (pressures, rp["p_ref"], rp["T_melt"], rp["T_ref"])
+        if any(len(col) != len(pressures) for col in columns):
+            raise ValueError("EOS reference path columns have different lengths")
+        states = tuple(zip(*columns))
+        limits = (p_lim, p_lim, T_lim, T_lim)
+        if any(value > limit for value, limit in zip(states[0], limits)):
+            return 0.0
+        for i, (prev, curr) in enumerate(zip(states, states[1:])):
+            crossings = [(limit - a) / (b - a)
+                         for a, b, limit in zip(prev, curr, limits) if b > limit]
+            if crossings:
+                return pressures[i] + min(crossings) * (pressures[i + 1] - pressures[i])
+        return pressures[-1]
+
+    COVER = {}
+    if os.path.exists("data/eos_coverage.csv"):
+        for row_ in csv.DictReader(open("data/eos_coverage.csv", encoding="utf-8")):
+            if fnum(row_.get("data_pmax_MPa")) > 0:
+                COVER[row_["name"]] = dict(p=fnum(row_["data_pmax_MPa"]) * 1e6, T=fnum(row_["data_Tmax_K"]) if ok(fnum(row_.get("data_Tmax_K"))) else float("inf"))
+    limits = {"coolprop": {n: dict(p=r4[n]["eos_pmax"], T=r4[n]["eos_Tmax"]) for n in reach}}
+    if COVER:
+        limits["data"] = {n: COVER[n] for n in reach if n in COVER}
+    sup = {}
+    for lim_name, lim in limits.items():
+        Psup = {n: supported_P(reach[n], lim[n]["p"], lim[n]["T"]) for n in lim}
+        rows_ = {}
+        for Pk, d_ in S.get("common_pressures", {}).items():
+            P_ = d_["P_MPa"] * 1e6
+            keep = [n for n, values in d_["per_substance"].items()
+                    if n in Psup and P_ <= Psup[n] * (1 + 1e-9)
+                    and all(ok(values[m]) for m in ("closure", "adiabat", "scaled"))]
+            e_ = {m: [abs(d_["per_substance"][n][m]) for n in keep if ok(d_["per_substance"][n][m])] for m in ("closure", "adiabat", "scaled")}
+            rows_[Pk] = dict(P_MPa=d_["P_MPa"], n_all=d_["n"], n=len(keep), substances=sorted(low(n) for n in keep),
+                             **{m + "_median_abs_pct": median(v) if v else float("nan") for m, v in e_.items()},
+                             closure_better_than_adiabat=sum(1 for n in keep if abs(d_["per_substance"][n]["closure"]) < abs(d_["per_substance"][n]["adiabat"])),
+                             closure_better_than_scaled=sum(1 for n in keep if abs(d_["per_substance"][n]["closure"]) < abs(d_["per_substance"][n]["scaled"])))
+        sup[lim_name] = dict(P_supported_MPa={n: v / 1e6 for n, v in Psup.items()}, n_substances=len(Psup),
+                             n_unsupported_at_anchor=sum(1 for v in Psup.values() if v <= 0),
+                             unsupported_at_anchor=sorted(low(n) for n, v in Psup.items() if v <= 0), by_pressure=rows_)
+        used = [v_ for v_ in rows_.values() if v_["n_all"] >= 3 and v_["n"] >= 3]
+        if used:
+            sup[lim_name]["summary"] = dict(
+                P_min_MPa=min(v_["P_MPa"] for v_ in used), P_max_MPa=max(v_["P_MPa"] for v_ in used),
+                n_min=min(v_["n"] for v_ in used), n_max=max(v_["n"] for v_ in used),
+                closure_min=min(v_["closure_median_abs_pct"] for v_ in used), closure_max=max(v_["closure_median_abs_pct"] for v_ in used),
+                adiabat_min=min(v_["adiabat_median_abs_pct"] for v_ in used), adiabat_max=max(v_["adiabat_median_abs_pct"] for v_ in used),
+                scaled_min=min(v_["scaled_median_abs_pct"] for v_ in used), scaled_max=max(v_["scaled_median_abs_pct"] for v_ in used),
+                closure_beats_adiabat_all=int(all(v_["closure_median_abs_pct"] < v_["adiabat_median_abs_pct"] for v_ in used)),
+                better_than_adiabat_min_pct=100 * min(v_["closure_better_than_adiabat"] / v_["n"] for v_ in used),
+                better_than_scaled_max_pct=100 * max(v_["closure_better_than_scaled"] / v_["n"] for v_ in used),
+                n_pressures=len(used))
+    S["v4"]["supported"] = sup
+
+# ---- grouping of the slope determinations by the experiment behind them and by fluid family (Version 4) ------------------
+# The 19 measured slopes are not 19 independent experiments: one laboratory's measurements underlie six of the class-B
+# correlations, and several class-A correlations rest on measurements from one cryogenic laboratory.  The experiment of each
+# slope is recorded in data/melting_sources.csv (column experiment).  A cluster bootstrap resamples experiments (or families)
+# instead of substances.
+EXPER = {n: (m.get("experiment") or n) for n, m in MSRC.items()}
+
+
+def cluster_describe(groups, nboot=NBOOT, seed=SEED):
+    names = [r["name"] for r in solved]
+    logs = {r["name"]: math.log(r["slope_pred"] / r["slope_exp"]) for r in solved}
+    cl = {}
+    for n in names:
+        cl.setdefault(groups.get(n, n), []).append(n)
+    keys = sorted(cl)
+    rng = random.Random(seed + 7 * len(keys))
+    g, r_ = [], []
+    for _ in range(nboot):
+        s_ = [logs[n] for _k in range(len(keys)) for n in cl[keys[int(rng.random() * len(keys))]]]
+        g.append(gm(s_))
+        r_.append(rms(s_))
+    sizes = sorted((len(v) for v in cl.values()), reverse=True)
+    return dict(n_clusters=len(keys), largest=sizes[0], sizes=sizes, gm=gm(list(logs.values())), rms_log=rms(list(logs.values())),
+                gm_ci=ci(g), rms_log_ci=ci(r_), clusters={k: sorted(low(n) for n in v) for k, v in cl.items()},
+                cluster_gm={k: gm([logs[n] for n in v]) for k, v in cl.items()})
+
+
+S["v4"]["clusters"] = dict(experiment=cluster_describe(EXPER), family=cluster_describe(FAMILY),
+                           substance=dict(gm_ci=S["slope"]["all"]["closure"]["gm_ci"], rms_log_ci=S["slope"]["all"]["closure"]["rms_log_ci"]))
+
+# ---- Table 10 under eligibility rules fixed before the summaries (Version 4), from analysis/volume_evidence.py ------------
+if os.path.exists("results/volume_evidence.json"):
+    v4v = json.load(open("results/volume_evidence.json")).get("v4")
+    if v4v:
+        tr_ = v4v["transport"]
+        dvd = {x["id"]: x for x in v4v["dV_direct"]}
+        v4v.update(
+            n_failed=len([x for x in json.load(open("results/volume_evidence.json"))["rows"] if not x["eligible"]]),
+            failed_counts={k: len(v) for k, v in v4v["failed"].items()},
+            dV_eligible=[x for x in v4v["dV_direct"] if x["eligible"]],
+            n_transport=len(tr_), transport_lower_bounds=sum(t["u_total_is_lower_bound"] for t in tr_.values()),
+            amplification_min=min(t["amplification"] for t in tr_.values()), amplification_max=max(t["amplification"] for t in tr_.values()),
+            amplification_max_name=low(max(tr_, key=lambda n: tr_[n]["amplification"])),
+            u_dV_rel_min_pct=100 * min(t["u_dV_rel"] for t in tr_.values()), u_dV_rel_max_pct=100 * max(t["u_dV_rel"] for t in tr_.values()),
+            u_dV_rel_max_name=low(max(tr_, key=lambda n: tr_[n]["u_dV_rel"])),
+            n_closure_within_u=sum(t["closure_within_u"] for t in tr_.values()),
+            n_correlation_within_u=sum(t["correlation_within_u"] for t in tr_.values()),
+            closure_within_u=sorted(low(n) for n, t in tr_.items() if t["closure_within_u"]),
+            correlation_within_u=sorted(low(n) for n, t in tr_.items() if t["correlation_within_u"]),
+            o2=dict(dV=dvd["O2-R78"]["value"], dV_closure=dvd["O2-R78"]["closure"], dV_dev_pct=dvd["O2-R78"]["closure_dev_pct"],
+                    Vs_dev_pct=tr_["Oxygen"]["closure_vs_measured_pct"], amplification=tr_["Oxygen"]["amplification"]) if "O2-R78" in dvd and "Oxygen" in tr_ else {},
+            n2=dict(dV_dev_pct=dvd["N2-GM57"]["closure_dev_pct"]) if "N2-GM57" in dvd else {},
+            co2_excluded_dV_dev_pct=dvd["CO2-C60"]["closure_dev_pct"] if "CO2-C60" in dvd else float("nan"),
+            expansion_error_median_pct=100 * v4v["expansion_error_median"])
+        for k_ in ("direct", "off_anchor", "all_states", "nearest"):
+            v4v[k_]["min_abs_pct"], v4v[k_]["max_abs_pct"] = abs(v4v[k_]["min_pct"]), abs(v4v[k_]["max_pct"])
+        rows_ve = {x["id"]: x for x in json.load(open("results/volume_evidence.json"))["rows"]}
+        toa = [rows_ve[i]["T"] / rows_ve[i]["Tt"] for i in v4v["off_anchor"]["ids"]]
+        v4v["off_anchor_T_min_over_Tt"], v4v["off_anchor_T_max_over_Tt"] = min(toa), max(toa)
+        S["v4"]["volume"] = v4v
+
+
+# the slope as dT/dP, for the plain-language summary (the rise of the melting temperature per unit pressure)
+_dTdP = sorted(abs(r["slope_exp"] / r["slope_pred"] - 1) for r in solved)
+S["v4"]["plain"] = dict(n=len(_dTdP), median_abs_pct_dTdP=100 * median(_dTdP),
+                        c3c5_high_in_dTdP=sorted(low(r["name"]) for r in solved if r["name"] in ("n-Propane", "Propylene", "n-Butane", "Isopentane", "n-Pentane")
+                                                 and r["slope_pred"] < r["slope_exp"]))
+
+# comparisons with primary measurements (analysis/literature_checks.py): isobutane at 120 K, methanol against Sun et al.
+if os.path.exists("results/literature_checks.json"):
+    _lc = json.load(open("results/literature_checks.json"))
+    S["v4"]["isobutane120"] = {k: v for k, v in _lc["isobutane"].items() if k != "states"}
+    S["v4"]["isobutane120"]["betaV"] = {k: v for k, v in _lc["isobutane"]["betaV"].items() if k != "points"}
+    S["v4"]["methanol_sun"] = {k: v for k, v in _lc["methanol"].items() if k != "rows"}
+
+
+# lists of names quoted in the text, as text ("a, b and c")
+def andjoin(xs):
+    xs = list(xs)
+    return "" if not xs else xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
+def _add_text(o):
+    if isinstance(o, dict):
+        for k in list(o):
+            v = o[k]
+            if isinstance(v, list) and v and all(isinstance(x, str) for x in v):
+                o[k + "_text"] = andjoin(v)
+            else:
+                _add_text(v)
+
+
+_add_text(S["v4"])
+if os.path.exists("anc/claims.json"):
+    S["v4"]["claims_n"] = len(json.load(open("anc/claims.json", encoding="utf-8"))["claims"])
 
 # per-substance values for the text
 S["sub"] = {}

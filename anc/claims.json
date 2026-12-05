@@ -1,0 +1,120 @@
+{
+ "about": "Sentence-level claims of the manuscript that are not single injected numbers. anc/verify.py checks that each text occurs in paper/paper.md (with math and emphasis markers removed) and that its test holds for the recomputed statistics (S).",
+ "claims": [
+  {
+   "id": "c3c5-low-in-dPdT",
+   "text": "are all predicted low in dP/dT",
+   "test": "all(S['sub'][n]['ratio'] < 1 for n in ('n-Propane', 'Propylene', 'n-Butane', 'Isopentane', 'n-Pentane'))"
+  },
+  {
+   "id": "class-B-underestimated",
+   "text": "every one of them is underestimated",
+   "test": "all(S['sub'][n]['ratio'] < 1 for n in ('n-Propane', 'Propylene', 'n-Butane', 'Isopentane', 'n-Pentane'))"
+  },
+  {
+   "id": "plain-c3c5-in-dTdP",
+   "text": "the predicted temperature rise per unit of pressure is larger than the reference values",
+   "test": "len(S['v4']['plain']['c3c5_high_in_dTdP']) == 5"
+  },
+  {
+   "id": "class-A-all-within-15",
+   "text": "all predictions are within ±15 %",
+   "test": "S['slope']['class_A']['closure']['within15'] == S['slope']['class_A']['closure']['n']"
+  },
+  {
+   "id": "isobutane-density-falls",
+   "text": "so that with this correlation the liquid would become less dense along its melting line",
+   "test": "S['screen']['ratio']['IsoButane'] < 1 and S['sub']['IsoButane']['slope_exp'] < S['sub']['IsoButane']['betaV']"
+  },
+  {
+   "id": "anchors-stable",
+   "text": "anchor crystals are mechanically stable",
+   "test": "S['v4']['anchor']['n_stable_assigned'] == S['v4']['anchor']['n']"
+  },
+  {
+   "id": "other-states-unstable",
+   "text": "each has K_T^s<0 and a chemical potential at least",
+   "test": "S['v4']['anchor']['n_other_states_unstable'] == S['v4']['anchor']['n_other_states'] and S['v4']['anchor']['other_states_dmu_min'] > 0"
+  },
+  {
+   "id": "anchor-only-stable-state",
+   "text": "the anchor is therefore the only mechanically stable crystal state at (T_t,p_t)",
+   "test": "S['v4']['anchor']['n_other_states_unstable'] == S['v4']['anchor']['n_other_states'] and S['v4']['anchor']['n_stable_assigned'] == S['v4']['anchor']['n']"
+  },
+  {
+   "id": "searches-agree",
+   "text": "Both searches find the same",
+   "test": "S['v4']['search']['same_count'] == 1 and S['v4']['search']['hidden_pairs'] == 0"
+  },
+  {
+   "id": "no-sign-change-in-gaps",
+   "text": "no sign change occurs in the gaps",
+   "test": "S['v4']['search']['gap_sign_changes'] == 0"
+  },
+  {
+   "id": "no-root-below-liquid",
+   "text": "none was found",
+   "test": "S['v4']['search']['below']['n_with_root'] == 0"
+  },
+  {
+   "id": "fine-repeat-same-labels",
+   "text": "gives the same label in all",
+   "test": "S['v4']['branches']['fine_same_reason'] == 1"
+  },
+  {
+   "id": "no-solver-failure",
+   "text": "unresolved solver failure, which did not occur",
+   "test": "all('solver' not in v['reason'] for v in S['v4']['branches']['per_case'].values())"
+  },
+  {
+   "id": "folds-opposite-signs",
+   "text": "their bulk moduli have opposite signs",
+   "test": "S['v4']['branches']['folds_all_opposite'] == 1 and S['v4']['branches']['n_folds'] > 0"
+  },
+  {
+   "id": "folds-nothing-above",
+   "text": "no solution exists just above it",
+   "test": "S['v4']['branches']['folds_none_above'] == 1"
+  },
+  {
+   "id": "primary-curves-stable",
+   "text": "the crystal is mechanically stable along all",
+   "test": "S['v4']['branches']['primary_stable_to_cap'] == S['v4']['branches']['n_primary']"
+  },
+  {
+   "id": "halved-f-stable",
+   "text": "With halved f the crystal is stable to the top of all",
+   "test": "S['v4']['branches']['half_stable_to_cap'] == S['v4']['branches']['n_half']"
+  },
+  {
+   "id": "second-roots-unstable",
+   "text": "At every one of these second roots the crystal has a negative bulk modulus",
+   "test": "S['roots']['other_KT_negative'] == S['roots']['n_other']"
+  },
+  {
+   "id": "supported-beats-adiabat",
+   "text": "the closure is closer than the adiabat rule for at least",
+   "test": "S['v4']['supported']['coolprop']['summary']['closure_beats_adiabat_all'] == 1 and S['v4']['supported']['coolprop']['summary']['better_than_adiabat_min_pct'] > 50"
+  },
+  {
+   "id": "supported-not-beating-scaled",
+   "text": "but closer than the scaled adiabat for at most",
+   "test": "S['v4']['supported']['coolprop']['summary']['better_than_scaled_max_pct'] < 50"
+  },
+  {
+   "id": "scaled-nearly-as-well",
+   "text": "the adiabat's own shape scaled to the predicted initial slope does nearly as well",
+   "test": "S['curves']['all']['scaled_cap_median_abs_pct'] - S['curves']['all']['closure_median_abs_pct'] < 3 and S['curves']['all']['adiabat_median_abs_pct'] > 2 * S['curves']['all']['scaled_cap_median_abs_pct']"
+  },
+  {
+   "id": "argon-only-expansion",
+   "text": "the expansion of the closure's crystal is close to the measured one for argon only",
+   "test": "[n for n, r in S['volume_evidence']['crystal']['expansion_ratio'].items() if abs(r - 1) < 0.25] == ['Argon']"
+  },
+  {
+   "id": "hydrogen-water-gamma",
+   "text": "Hydrogen and water have \\gamma<0 at the triple point",
+   "test": "S['sub']['Hydrogen']['gamma'] < 0 and S['sub']['Water']['gamma'] < 0"
+  }
+ ]
+}

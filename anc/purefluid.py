@@ -267,6 +267,53 @@ def closure(fl: Fluid, Hfus: float, rho_max_ratio: float = 1.8, step: float = 0.
     return out
 
 
+
+def closure_roots(fl: Fluid, Hfus: float, rho_max_ratio: float = 1.8, step: float = 0.002) -> dict:
+    """Version 4: every sign change of the residual of Eq. (7) on a geometric grid from 1.001 rho_l to rho_max_ratio rho_l,
+    each refined by bisection, and why the scan ends.  Independent of the main analysis's root search (no table, no spline)."""
+    R, Tt, rl, pt = fl.R, fl.Tt, fl.rho0, fl.pt
+    l0 = fl.props(rl, Tt)
+    if l0["gam"] <= 0 or l0["cv"] <= 0:
+        return dict(roots=[], end="rejected", rho_end_ratio=1.0)
+    s0 = l0["s"]
+
+    def F(rho, T_guess):
+        q = fl.adiabat_state(rho, s0, T_guess)
+        if q["gam"] <= 0:
+            raise ArithmeticError("gamma not positive on the adiabat")
+        us = l0["u"] - (Hfus - pt * (1.0 / rl - 1.0 / rho))
+        return q["u"] + (pt / rho - R * Tt - q["W"]) / q["gam"] - us, q["T"]
+
+    roots, prev = [], None
+    rho, T, end = rl * 1.001, Tt, "end of the scan"
+    while rho <= rl * rho_max_ratio * (1 + 1e-12):
+        try:
+            val, Tn = F(rho, T * (rho / (prev[0] if prev else rl)) ** max(l0["gam"], 1.0))
+        except ArithmeticError:
+            end = "adiabat could not be followed"
+            break
+        if prev is not None and prev[1] * val < 0:
+            lo, hi, Flo, Tlo = prev[0], rho, prev[1], prev[2]
+            for _ in range(80):
+                mid = 0.5 * (lo + hi)
+                vm, Tm = F(mid, Tlo)
+                if Flo * vm <= 0:
+                    hi = mid
+                else:
+                    lo, Flo, Tlo = mid, vm, Tm
+                if hi - lo < 1e-13 * mid:
+                    break
+            roots.append(0.5 * (lo + hi) / rl)
+        prev = (rho, val, Tn)
+        T = Tn
+        rho *= 1.0 + step
+    return dict(roots=roots, end=end, rho_end_ratio=(prev[0] / rl) if prev else 1.0)
+
+
+def crystal_KT(cr: "Crystal", rho: float, T: float, h: float = 1e-5) -> float:
+    """Isothermal bulk modulus (dp/dln rho)_T of the crystal of Eq. (11), by central difference."""
+    return (cr.state(rho * math.exp(h), T)["p"] - cr.state(rho * math.exp(-h), T)["p"]) / (2 * h)
+
 # ================================================================================================
 # Melting curve: crystal of Eq. (11) built from the liquid's functions, coexistence by Newton iteration
 # ================================================================================================

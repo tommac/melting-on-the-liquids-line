@@ -373,18 +373,32 @@ if VE:
         dev = ", ".join("—" if x["closure"] is None else sg(x["closure_dev_pct"]) for x in rr)
         return rep, clo, dev
 
+    CLASS = {"direct, near the triple point": "direct", "off-anchor": "off-anchor", "volume change at the triple point": "$\\Delta v$ at $T_t$",
+             "no volume from the model": "no model volume"}
+
+    def uniq(vals):
+        u_ = []
+        for v_ in vals:
+            if v_ not in u_:
+                u_.append(v_)
+        return ", ".join(u_)
+
     def vrow(ids, sub, qty, meth, k=2, kr=None, eq1=None):
         rep, clo, dev = vcells(ids, k, kr)
         x0 = VR[ids[0]]
         if eq1 is None:
             eq1 = f"{x0['from_correlation']:.{k}f}" if (x0["quantity"] == "dV" or x0["state"] == "triple") else "—"
-        out.append(f"| {sub} | {qty} | {rep} | {meth} | {clo} | {dev} | {eq1} |")
+        rr = [VR[i] for i in ids]
+        ph = "; ".join(uniq(x.get(field, "") for x in rr) for field in ("phase", "isotopologue", "preparation"))
+        el = uniq(("yes" if x.get("eligible") else "no (" + ", ".join(x.get("failed_rules", [])) + ")") + "; " + CLASS.get(x.get("comparison"), "")
+                  for x in rr)
+        out.append(f"| {sub} | {qty} | {rep} | {meth} | {ph} | {el} | {clo} | {dev} | {eq1} |")
 
     co2 = VR["CO2-C60"]
     Hco2 = f(next(r for r in rows if r["name"] == "CarbonDioxide")["Hfus"])
     CX = VE.get("crystal", {})
     out.append("\n**Table 10.** Independent evidence on the volume change on melting, $\\Delta v$, and on the molar volume of the crystal, $v_s$, "
-               "in cm³/mol. *Reported*: the published value, or the molar volume converted from it. *From a melting slope?*: whether the value was "
+               "in cm³/mol. States at $T_t$ are at the triple-point pressure unless noted. *Reported*: the published value, or the molar volume converted from it. *From a melting slope?*: whether the value was "
                "itself obtained from the slope of a melting curve by Eq. (1). *Closure*: the same quantity for the closure, from Eq. (7) at the triple "
                "point or, for a crystal volume elsewhere, for the crystal of Eq. (11) at the state of the measurement (at zero pressure, or on the "
                "closure's own predicted melting line at the stated temperature); *none*: the crystal has no zero-pressure state at that temperature. "
@@ -392,8 +406,18 @@ if VE:
                "of fusion of Table 5. Values marked † were compiled for the second paper of this project [@Maciejewski2026b] from the publications "
                "cited and are used as given there; where a cell or a fit is quoted, it reproduces the value used within its stated uncertainty. "
                "Isobutane: no measurement was found; the last two columns give what the two explanations of its residual predict.\n")
-    out.append("| Substance | quantity, state | reported | method [source]; from a melting slope? | closure | closure vs reported (%) | Eq. (1), measured slope |")
-    out.append("|---|---|---|---|---|---|---|")
+    V4V = S.get("v4", {}).get("volume", {})
+    if V4V:
+        out.append("*Eligibility (Version 4).* A value enters the summaries of Section 4.2 only if it passes all of the following rules, which were "
+                   "fixed before the summaries were recalculated and are applied mechanically to the attributes recorded for each value in "
+                   "`data/volume_evidence.csv`: " + "; ".join(f"({r_['name']}) {r_['text']}" for r_ in V4V["rules"]) + ". The column *eligible* "
+                   "gives the rules a value fails. *Comparison*: *direct*, at the triple point or at zero pressure within "
+                   f"{100 * V4V['near_fraction']:.0f} % of $T_t$; *off-anchor*, at the state of the measurement elsewhere; $\\Delta v$ at $T_t$; or "
+                   "*no model volume*, where the crystal of Eq. (11) has no state at the measured temperature and pressure. A ± gives the "
+                   "uncertainty stated by the source or derived from its stated e.s.d.s (for the two neutron fits the e.s.d.s are taken as "
+                   "uncorrelated, an upper bound); values without one have none in our record.\n")
+    out.append("| Substance | quantity, state | reported | method [source]; from a melting slope? | phase; isotopologue; preparation | eligible; comparison | closure | closure vs reported (%) | Eq. (1), measured slope |")
+    out.append("|---|---|---|---|---|---|---|---|---|")
     if "Ar-S73" in VR:
         vrow(["Ar-S73"], "Argon", "$v_s$ at $p=0$, 83.0 K", "X-ray lattice parameter, $a$ = 5.46612 Å [@Schwalbe1973] †; no")
         vrow(["Ar-A72-77", "Ar-A72-60", "Ar-A72-40"], "Argon", "$v_s$ at $p=0$, 77, 60 and 40 K",
@@ -450,9 +474,9 @@ if VE:
             (["C3H8-F26"], "Propane", "$v_s$ at $T_t$", "784.62 kg/m³ from Eq. (1) with a re-digitised initial slope, "
              "$(dT/dP)_0=9.78\\times10^{-8}$ K/Pa, and 3500 J/mol [@Fortes2026]; **yes**")):
         vrow(ids, sub, qty, meth, 2, 2 if ids[0] == "C3H8-H21" else 1, eq1=f"{PP['V_correlation_tp']:.2f}" if VR[ids[0]]["state"] == "triple" else "—")
-    out.append(f"| Isobutane | $v_s$ at $T_t$ | none found | — | {IB['V_closure']:.2f} ({IB['rho_closure']:.3f} g/cm³) | — | "
+    out.append(f"| Isobutane | $v_s$ at $T_t$ | none found | — | — | — | {IB['V_closure']:.2f} ({IB['rho_closure']:.3f} g/cm³) | — | "
                f"{IB['V_correlation']:.2f} ({IB['rho_correlation']:.3f} g/cm³) |")
-    out.append(f"| Isobutane | melting pressure at $T_t+2$ K and $T_t+5$ K, MPa | none found below 114 MPa [@Goodwin1979] | — | "
+    out.append(f"| Isobutane | melting pressure at $T_t+2$ K and $T_t+5$ K, MPa | none found below 114 MPa [@Goodwin1979] | — | — | — | "
                f"{IB['p_closure_plus2K_MPa']:.1f}, {IB['p_closure_plus5K_MPa']:.1f} | — | "
                f"{IB['p_correlation_plus2K_MPa']:.1f}, {IB['p_correlation_plus5K_MPa']:.1f} (the correlation) |")
     out.append("")
@@ -542,6 +566,176 @@ if LO:
         out.append("")
         out.append(f"Leaving out one substance at a time gives geometric means of {sr['gm'][0]:.3f}–{sr['gm'][1]:.3f} and r.m.s. logarithmic deviations of "
                    f"{sr['rms_log'][0]:.3f} (without {d(sr['rms_log_min_without']).lower()}) to {sr['rms_log'][1]:.3f} (without {d(sr['rms_log_max_without']).lower()}).")
+
+# =====================================================================================================================
+# Version 4: the checks asked for by the review of the paper's v2 (Tables 15-20)
+# =====================================================================================================================
+V4 = S.get("v4", {})
+
+# ---- Table 15: the crystal of Eq. (11) at the anchor (Proposition 3) -----------------------------------------------------
+AN4 = V4.get("anchor", {})
+if AN4:
+    P4 = AN4["per_substance"]
+    out.append("\n**Table 15.** The crystal of Eq. (11) at the selected root of Eq. (7) (Proposition 3). $f$: the assigned number of quadratic "
+               "degrees of freedom. $K_T^s$: isothermal bulk modulus of the crystal at $(\\rho_s,T_t)$ from Eq. (11a), with the relative difference "
+               "from a central difference of the pressure in $\\ln\\rho$ in parentheses. $dK_T^s/df$: its derivative with $c_1$ and $c_0$ refitted to "
+               "the anchor for each $f$, from Eq. (11b), with the relative difference from a central difference in $f$ ($f\\pm0.25$, each crystal "
+               "refitted) in parentheses. $f^*$: the $f$ at which $K_T^s$ vanishes, Eq. (11c). $K_T^s$ for $f/2$ and $2f$. $K_T^l$: the liquid at the "
+               "triple point. *Other states*: further densities at which the crystal with the assigned $f$ has the pressure $p_t$ at $T_t$, searched "
+               "on the whole tabulated adiabat, given as $\\rho/\\rho_l$ (with $K_T^s$ in GPa; chemical potential relative to the anchor, "
+               "$\\Delta\\mu/RT_t$).\n")
+    out.append("| Substance | $f$ | $K_T^s$ (GPa) | $dK_T^s/df$ (MPa) | $f^*$ | $f^*/f$ | $K_T^s$ for $f/2$, $2f$ (GPa) | $K_T^l$ (GPa) | other states at $(T_t,p_t)$ |")
+    out.append("|---|---|---|---|---|---|---|---|---|")
+    for name in [n for n in ORDER if n in P4]:
+        a = P4[name]
+        oth = "; ".join(f"{o['rho_ratio']:.3f} ({o['KT_GPa']:.0f}; {o['dmu']:+.2f})" for o in a["other_states"]) or "none"
+        out.append(f"| {d(name)} | {a['f']} | {a['KT_GPa']:.3f} ({a['KT_rel_diff']:.0e}) | {1e3 * a['dKdf_GPa']:.1f} ({a['dKdf_rel_diff']:.0e}) | "
+                   f"{a['f_star']:.2f} | {a['f_star_over_f']:.2f} | {a['KT_half_GPa']:.3f}, {a['KT_double_GPa']:.3f} | {a['KT_liquid_GPa']:.3f} | {oth} |")
+
+# ---- Table 16: the search for roots of Eq. (7) and the ends of the predicted branches ------------------------------------
+SR4, BR4 = V4.get("search", {}), V4.get("branches", {})
+if SR4:
+    PS4, BC4 = SR4["per_substance"], BR4.get("per_case", {})
+
+    def bend(c):
+        if c is None:
+            return "not compared"
+        r_ = c["reason"]
+        pre = "unstable at $T_t$; " if c["KT_anchor_GPa"] <= 0 else ""
+        if r_ == "continues":
+            txt = "reaches the requested temperature"
+        elif r_ == "end of the tabulated adiabat":
+            txt = f"search limit: end of the adiabat table, {c['end_above_Tt_K']:.1f} K, {c['end_p_MPa']:.0f} MPa"
+        elif r_ == "branch merges with another root":
+            txt = f"fold, {c['end_above_Tt_K']:.2f} K, {c['end_p_MPa']:.1f} MPa"
+        elif r_ == "crystal mechanically unstable":
+            txt = f"$K_T^s\\le0$, {c['end_above_Tt_K']:.2f} K, {c['end_p_MPa']:.1f} MPa"
+        else:
+            txt = "unresolved solver failure"
+        if c["KT_anchor_GPa"] > 0 and c.get("stable_to_cap") == 0 and r_ in ("continues", "end of the tabulated adiabat"):
+            txt += "; $K_T^s\\le0$ within the compared range"
+        return pre + txt
+
+    out.append("\n**Table 16.** The search for roots of Eq. (7) at the triple point and the ends of the predicted coexistence branches. "
+               f"*Searched*: the interval of $\\rho/\\rho_l$ (from {SR4['lo']:.3f} to the end of the adiabat table, or {1.8:.1f}) and the grid spacing, "
+               f"with {SR4['n_grid']} grid points on a table of {SR4['n_table']} adiabat states and, in parentheses, {SR4['n_grid_fine']} points on "
+               f"{SR4['n_table_fine']} states. Every sign change was refined by bisection; every local extremum of the residual $F$ was refined by "
+               "a bounded minimisation, so that a pair of roots closer than the grid spacing would show as an extremum of the wrong sign; the "
+               "two gaps between the grid and the ends of the interval were scanned separately. *Roots*: number found with the base and the finer "
+               "search. *Extrema*: smallest $|F|/RT_t$ at a refined extremum (— where $F$ is monotonic). *Below $\\rho_l$*: the lowest density "
+               "reached on the liquid's adiabat continued below $\\rho_l$, and why it stops there (no root was found in any case). "
+               "*Branch ends*, for $f/2$, $f$ and $2f$: the label of the end and $T-T_t$ and $P$ there; *reaches the requested temperature*: the "
+               "branch was followed to 2.5 (for $f$, 3) times the compared temperature rise of Table 2 without ending. A repeat with ten times "
+               "smaller temperature steps and a four times finer density scan gives the same label in every case "
+               f"({BR4.get('n_fine', 0)} repeats; largest change of the end temperature {BR4.get('fine_dT_max_K', float('nan')):.3f} K).\n")
+    out.append("| Substance | searched: $\\rho/\\rho_l$; spacing | roots | extrema: min $|F|/RT_t$ | below $\\rho_l$: to $\\rho/\\rho_l$; end | branch end, $f/2$ | branch end, $f$ | branch end, $2f$ |")
+    out.append("|---|---|---|---|---|---|---|---|")
+    BL = SR4.get("below", {}).get("per_substance", {})
+    for name in [n for n in ORDER if n in PS4]:
+        q = PS4[name]
+        b_ = BL.get(name, {})
+        rts = f"{q['n_roots']} ({q['n_roots_fine']})"
+        ex = "—" if not math.isfinite(f(q["min_abs_F_extrema"])) else f"{q['min_abs_F_extrema']:.2f}"
+        blw = f"{b_['rho_min_ratio']:.3f}; {b_['reason']}" if b_ else "—"
+        srch_ = f"{q['interval'][0]:.3f}–{q['interval'][1]:.3f}; {q['spacing']:.1e} ({q['spacing_fine']:.1e})"
+        if not q["n_roots"]:
+            srch_ += f"; table ends at {q['rho_end_ratio']:.4f} with $F/RT_t={q['F_end']:.3f}$"
+        out.append(f"| {d(name)} | {srch_} | {rts} | {ex} | {blw} | {bend(BC4.get(name + '_half'))} | {bend(BC4.get(name + '_primary'))} | "
+                   f"{bend(BC4.get(name + '_double'))} |")
+
+# ---- Table 17: crystal volumes carried to the triple point, and their propagation into the volume change -----------------
+VV4 = V4.get("volume", {})
+if VV4:
+    TR4 = VV4["transport"]
+    out.append("\n**Table 17.** The eligible crystal volume nearest the triple point for each substance (Table 10), carried to $T_t$ along the "
+               "closure crystal's own expansion and compression, and what its uncertainty does to the volume change on melting. *u, transport*: the "
+               "transport correction times the relative error of the closure's expansion, measured where one source gives two temperatures "
+               f"(Table 10: argon, krypton, neon, carbon dioxide, propane) and otherwise taken as the median of those errors, {VV4['expansion_error_median_pct']:.0f} %. "
+               "*u, measurement*: as recorded in Table 10 (— none recorded, so that the total is a lower bound). $\\Delta v=v_l-v_s$ with $v_l$ "
+               "from the equation of state; the relative uncertainty of $v_s$ is amplified by $v_s/\\Delta v$ in $\\Delta v$ and hence in the slope "
+               "of Eq. (1). *Eq. (1)/measured*: the slope that Eq. (1) gives with the carried volume and the enthalpy of fusion of Table 5, divided by "
+               "the measured initial slope, ± its propagated uncertainty. *Closure/measured*: the closure's predicted slope over the measured one "
+               "(Table 1). *Closure vs carried*: the closure's crystal volume at the triple point relative to the carried one.\n")
+    out.append("| Substance | state used | reported $v_s$ | carried to $T_t$ | $u$: transport; measurement | $\\Delta v$ | $v_s/\\Delta v$ | $u(\\Delta v)/\\Delta v$ (%) | Eq. (1)/measured | closure/measured | closure vs carried (%) |")
+    out.append("|---|---|---|---|---|---|---|---|---|---|---|")
+    for name in [n for n in ORDER if n in TR4]:
+        t = TR4[name]
+        def g2(v_):
+            return "0" if v_ == 0 else f"{v_:.2g}"
+        um = "—" if not math.isfinite(f(t["u_measurement"])) else g2(t["u_measurement"])
+        out.append(f"| {d(name)} | {t['id']}, {t['T']:.1f} K | {t['value']:.2f} | {t['V_tp']:.2f} | {g2(t['u_transport'])}; {um} | {t['dV']:.2f} | "
+                   f"{t['amplification']:.1f} | {g2(100 * t['u_dV_rel'])}{'' if not t['u_total_is_lower_bound'] else ' (lower bound)'} | "
+                   f"{t['slope_ratio_eq1']:.2f} ± {g2(t['slope_ratio_eq1_u'])} | {t['slope_ratio_closure']:.2f} | {sg(t['closure_vs_measured_pct'], 2)} |")
+
+# ---- Table 18: liquid reference states along the compared curves, and the limits of the equations of state ---------------
+RC4, SU4 = V4.get("reach", {}), V4.get("supported", {})
+if RC4:
+    PR4 = RC4["per_substance"]
+    DSUP = SU4.get("data", {}).get("P_supported_MPa", {})
+    CSUP = SU4.get("coolprop", {}).get("P_supported_MPa", {})
+    out.append("\n**Table 18.** The liquid states that the crystal of Eq. (11) uses along each compared curve. The crystal at density $\\rho_s$ takes "
+               "its reference energy, virial and temperature from the liquid's adiabat at the same density, so that a melting curve evaluated to "
+               "the top of its compared range (Table 2) uses liquid states up to the largest reference pressure $p_{\\mathrm{ref}}$ and temperature "
+               "$T_{\\mathrm{ref}}$ given here. $p_{\\max}$, $T_{\\max}$: the limits that CoolProp sets for the equation of state (a software cap). "
+               "*Data*: documented marginal pressure and temperature bounds of the $p\\rho T$ observations in the original EOS publication "
+               "(Table 4), where established (provenance in `data/eos_coverage.csv`). *Supported to*: the melting pressure up to which the liquid on the melting line and every "
+               "reference state used so far lie within the respective limits (0: already the anchor's reference state lies outside).\n")
+    out.append("| Substance | $p_{\\mathrm{ref}}$, max (MPa) | $p_{\\mathrm{ref}}/p_{\\max}$ | $T_{\\mathrm{ref}}$, max (K) | CoolProp limits: $p_{\\max}$ (MPa), $T_{\\max}$ (K) | data: $p$ (MPa), $T$ (K) | supported to (MPa): CoolProp limits; data |")
+    out.append("|---|---|---|---|---|---|---|")
+    COV = {}
+    try:
+        COV = {r_["name"]: r_ for r_ in csv.DictReader(open("data/eos_coverage.csv", encoding="utf-8"))}
+    except FileNotFoundError:
+        pass
+    for name in [n for n in ORDER if n in PR4]:
+        r_ = PR4[name]
+        cv_ = COV.get(name)
+        dcell = "not established" if not cv_ or not math.isfinite(f(cv_.get("data_pmax_MPa"))) else \
+            f"{f(cv_['data_pmax_MPa']):.0f}, " + (f"{f(cv_['data_Tmax_K']):.0f}" if math.isfinite(f(cv_.get('data_Tmax_K'))) else "—")
+        sup_ = f"{CSUP.get(name, float('nan')):.0f}; " + (f"{DSUP[name]:.0f}" if name in DSUP else "—")
+        out.append(f"| {d(name)} | {r_['p_ref_max_MPa']:.0f} | {r_['p_ref_max_over_pmax']:.2f} | {r_['T_ref_max']:.1f} | "
+                   f"{r_['pmax_MPa']:.0f}, {r_['Tmax']:.0f} | {dcell} | {sup_} |")
+
+# ---- Table 19: the curve comparison of Table 11 restricted to supported paths -----------------------------------------------
+if SU4:
+    out.append("\n**Table 19.** The comparison of Table 11 restricted, pressure by pressure, to the substances whose compared curve is supported up "
+               "to that pressure (Table 18), with the closure and the two comparison curves evaluated on the same substances. *n*: substances "
+               "compared in Table 11, and those remaining. *Median*: median absolute error of the predicted temperature rise, per cent, for the "
+               "closure, the adiabat rule and the adiabat shape with the closure's initial slope (*scaled*). *Closure better*: number of the "
+               "remaining substances for which the closure's error is smaller than that of the adiabat rule, and than that of the scaled adiabat.\n")
+    out.append("| limits | $P$ (MPa) | $n$: compared; remaining | median: closure; adiabat rule; scaled (%) | closure better than adiabat rule; than scaled |")
+    out.append("|---|---|---|---|---|")
+    for lim_, lab_ in (("coolprop", "CoolProp limits"), ("data", "original EOS data bounds")):
+        if lim_ not in SU4:
+            continue
+        for Pk, v_ in sorted(SU4[lim_]["by_pressure"].items(), key=lambda kv: kv[1]["P_MPa"]):
+            if v_["n_all"] < 3:
+                continue
+            med = "—" if not v_["n"] else f"{v_['closure_median_abs_pct']:.1f}; {v_['adiabat_median_abs_pct']:.1f}; {v_['scaled_median_abs_pct']:.1f}"
+            bet = "—" if not v_["n"] else f"{v_['closure_better_than_adiabat']}; {v_['closure_better_than_scaled']}"
+            out.append(f"| {lab_} | {v_['P_MPa']:.0f} | {v_['n_all']}; {v_['n']} | {med} | {bet} |")
+
+# ---- Table 20: the slope statistics with the determinations grouped by experiment and by family ------------------------------
+CL4 = V4.get("clusters", {})
+if CL4:
+    allc = S["slope"]["all"]["closure"]
+    out.append("\n**Table 20.** The geometric mean of the ratio of predicted to measured initial slope, and the r.m.s. logarithmic deviation, for "
+               f"the primary cohort ($n={allc['n']}$), with 95 % bootstrap intervals that resample substances, the experiments behind the measured "
+               "slopes, or families of fluids. Each bootstrap sample draws clusters with replacement and pools all substances of the drawn clusters. "
+               "The experiment behind each slope is recorded in `data/melting_sources.csv` and listed below the table.\n")
+    out.append("| resampled unit | clusters | largest cluster | geometric mean [95 % interval] | r.m.s. log. deviation [95 % interval] |")
+    out.append("|---|---|---|---|---|")
+    out.append(f"| substance | {allc['n']} | 1 | {allc['gm']:.3f} [{allc['gm_ci'][0]:.3f}, {allc['gm_ci'][1]:.3f}] | "
+               f"{allc['rms_log']:.3f} [{allc['rms_log_ci'][0]:.3f}, {allc['rms_log_ci'][1]:.3f}] |")
+    for key_, lab_ in (("experiment", "experiment"), ("family", "family of fluids")):
+        c_ = CL4[key_]
+        out.append(f"| {lab_} | {c_['n_clusters']} | {c_['largest']} | {c_['gm']:.3f} [{c_['gm_ci'][0]:.3f}, {c_['gm_ci'][1]:.3f}] | "
+                   f"{c_['rms_log']:.3f} [{c_['rms_log_ci'][0]:.3f}, {c_['rms_log_ci'][1]:.3f}] |")
+    ce = CL4["experiment"]
+    out.append("")
+    out.append("*Experiments.* " + "; ".join(f"{k_}: {', '.join(v_)} ({ce['cluster_gm'][k_]:.3f})"
+                                              for k_, v_ in sorted(((k, v) for k, v in ce["clusters"].items() if not k.endswith("_text")),
+                                                                     key=lambda kv: (-len(kv[1]), kv[0]))) + ".")
 
 TEXT = "\n".join(out) + "\n"
 if __name__ == "__main__":
