@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite the paper."
 title: "Melting on the Liquid's Line: A link between the heat, the volume and the pressure dependence of melting with no fitted melting-curve parameters, tested on reference equations of state"
-version: "5.0.0"
+version: "5.0.1"
 date-released: "2026-12-09"
 repository-code: "https://github.com/tommac/melting-on-the-liquids-line"
 license: CC-BY-4.0

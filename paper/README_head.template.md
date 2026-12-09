@@ -11,7 +11,8 @@ Version 1 is kept in [archive/v1/](archive/v1/).
 (certXiv v1, not peer reviewed); the tag `v2.0.0` marks its files. **Version 3** (certXiv v2) and **Version 4**
 (certXiv v3), both published on 5 December 2026, revised it in response to certXiv's reviews; the tags `v3.0.0` and
 `v4.0.0` mark their files. **Version 5** revises Version 4 in response to certXiv's review of that version and is
-prepared as certXiv v4; the tag `v5.0.0` marks its files.
+prepared as certXiv v4; the tag `v5.0.1` marks its files (`v5.0.0` marks an earlier build that was not submitted; it
+differs in one sentence about certXiv's submission form).
 
 ## The claim in one paragraph
 
