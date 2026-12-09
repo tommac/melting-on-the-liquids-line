@@ -7438,5 +7438,281 @@
 "type": "journal-article",
 "publisher": "International Union of Crystallography (IUCr)",
 "editor": null
+},
+"10.1088/0026-1394/29/1/009": {
+"DOI": "10.1088/0026-1394/29/1/009",
+"title": [
+"Development of Cryogenic Sealed Cells as Temperature Standards: Their Filling System and the Purification of CO\n                    <sub>2</sub>"
+],
+"author": [
+{
+"given": "J",
+"family": "Ancsin",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"Metrologia"
+],
+"volume": "29",
+"page": "71-78",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1992,
+1,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "IOP Publishing",
+"editor": null
+},
+"10.6028/NBS.TN.183": {
+"DOI": "10.6028/nbs.tn.183",
+"title": [
+"A comparison of two melting-pressure equations constrained to the triple point using data for eleven gases and three metals"
+],
+"author": [
+{
+"given": "Robert D",
+"family": "Goodwin",
+"sequence": "first",
+"affiliation": [],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [],
+"volume": null,
+"page": null,
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1963
+]
+]
+},
+"type": "report",
+"publisher": "National Bureau of Standards",
+"editor": null
+},
+"10.1063/10.0030710": {
+"DOI": "10.1063/10.0030710",
+"title": [
+"X-ray analysis of the thermal expansion of solid CO2"
+],
+"author": [
+{
+"given": "I. N.",
+"family": "Krupskii\u0306",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Physicotechnical Institute of Low Temperatures, Academy of Sciences of the Ukrainian SSR, Khar\u2019kov"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "A. I.",
+"family": "Prokhvatilov",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Physicotechnical Institute of Low Temperatures, Academy of Sciences of the Ukrainian SSR, Khar\u2019kov"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "A. I.",
+"family": "\u00c9renburg",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Physicotechnical Institute of Low Temperatures, Academy of Sciences of the Ukrainian SSR, Khar\u2019kov"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+},
+{
+"given": "A. S.",
+"family": "Baryl\u2019nik",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Physicotechnical Institute of Low Temperatures, Academy of Sciences of the Ukrainian SSR, Khar\u2019kov"
+}
+],
+"role": [
+{
+"role": "author",
+"vocabulary": "crossref"
+}
+]
+}
+],
+"container-title": [
+"Soviet Journal of Low Temperature Physics"
+],
+"volume": "8",
+"page": "263-268",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+1982,
+5,
+1
+]
+]
+},
+"type": "journal-article",
+"publisher": "AIP Publishing",
+"editor": null
+},
+"10.1021/acs.jpcc.5c03155": {
+"DOI": "10.1021/acs.jpcc.5c03155",
+"title": [
+"Mechanism of Isostructural Phase Transition in Isobutane"
+],
+"author": [
+{
+"ORCID": "https://orcid.org/0000-0001-6931-1059",
+"authenticated-orcid": true,
+"given": "Natalia",
+"family": "Sacharczuk",
+"sequence": "first",
+"affiliation": [
+{
+"name": "Faculty of Chemistry, Adam Mickiewicz University, Uniwersytetu Pozna\u0144skiego 8, Pozna\u0144 61-614, Poland"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"given": "Bernadetta",
+"family": "Kuleczka",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Faculty of Chemistry, Adam Mickiewicz University, Uniwersytetu Pozna\u0144skiego 8, Pozna\u0144 61-614, Poland"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-4460-4362",
+"authenticated-orcid": true,
+"given": "Anna",
+"family": "Olejniczak",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Faculty of Chemistry, Adam Mickiewicz University, Uniwersytetu Pozna\u0144skiego 8, Pozna\u0144 61-614, Poland"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0002-1439-7278",
+"authenticated-orcid": true,
+"given": "Andrzej",
+"family": "Katrusiak",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Faculty of Chemistry, Adam Mickiewicz University, Uniwersytetu Pozna\u0144skiego 8, Pozna\u0144 61-614, Poland"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+},
+{
+"ORCID": "https://orcid.org/0000-0001-6702-1875",
+"authenticated-orcid": true,
+"given": "Marcin",
+"family": "Podsiad\u0142o",
+"sequence": "additional",
+"affiliation": [
+{
+"name": "Faculty of Chemistry, Adam Mickiewicz University, Uniwersytetu Pozna\u0144skiego 8, Pozna\u0144 61-614, Poland"
+}
+],
+"role": [
+{
+"vocabulary": "crossref",
+"role": "author"
+}
+]
+}
+],
+"container-title": [
+"The Journal of Physical Chemistry C"
+],
+"volume": "129",
+"page": "14196-14203",
+"article-number": null,
+"issued": {
+"date-parts": [
+[
+2025,
+7,
+25
+]
+]
+},
+"type": "journal-article",
+"publisher": "American Chemical Society (ACS)",
+"editor": null
 }
 }

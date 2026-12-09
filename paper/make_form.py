@@ -75,7 +75,10 @@ def build_form():
         "manuscript_version": head["version"].strip('"'),
         "files": {"pdf": "paper.pdf", "source": "paper.tex"},
     }
-    assert "," not in form["ai_models"], "the form splits the AI field at commas"
+    # The form splits the AI field at commas into a list of models: one entry per model, each starting with its name.
+    models_ = [m_.strip() for m_ in form["ai_models"].split(",")]
+    assert all(re.match(r"^[A-Z][\w.-]*( [\w.-]+)* \([A-Z][A-Za-z]+\)", m_) for m_ in models_), \
+        "the form splits the AI field at commas: one entry per model, each starting with the model's name, e.g. 'Claude (Anthropic): ...'"
     return form
 
 

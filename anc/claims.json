@@ -102,9 +102,9 @@
    "test": "S['v4']['supported']['coolprop']['summary']['better_than_scaled_max_pct'] < 50"
   },
   {
-   "id": "scaled-nearly-as-well",
-   "text": "the adiabat's own shape scaled to the predicted initial slope does nearly as well",
-   "test": "S['curves']['all']['scaled_cap_median_abs_pct'] - S['curves']['all']['closure_median_abs_pct'] < 3 and S['curves']['all']['adiabat_median_abs_pct'] > 2 * S['curves']['all']['scaled_cap_median_abs_pct']"
+   "id": "scaled-does-as-well",
+   "text": "the adiabat rescaled to the closure's initial slope does as well",
+   "test": "S['curves']['all']['scaled_cap_median_abs_pct'] - S['curves']['all']['closure_median_abs_pct'] < 3 and S['curves']['all']['adiabat_median_abs_pct'] > 2 * S['curves']['all']['scaled_cap_median_abs_pct'] and S['v5']['paired']['curve_vs_scaled']['median_ci_substance'][0] < 0 < S['v5']['paired']['curve_vs_scaled']['median_ci_substance'][1]"
   },
   {
    "id": "argon-only-expansion",
@@ -115,6 +115,51 @@
    "id": "hydrogen-water-gamma",
    "text": "Hydrogen and water have \\gamma<0 at the triple point",
    "test": "S['sub']['Hydrogen']['gamma'] < 0 and S['sub']['Water']['gamma'] < 0"
+  },
+  {
+   "id": "paired-every-family",
+   "text": "The median difference favours the closure in every family and in every group of reference slopes but the one of methanol",
+   "test": "all(g['median'] < 0 for g in S['v5']['paired']['slope_vs_adiabat']['by_family']['groups'].values()) and [k for k, g in S['v5']['paired']['slope_vs_adiabat']['by_experiment']['groups'].items() if g['median'] >= 0] == ['methanol: basis not established']"
+  },
+  {
+   "id": "endpoint-supported-nitrogen-only",
+   "text": "the endpoint itself is supported in either sense only for nitrogen",
+   "test": "[n for n, r in S['v5']['coverage']['per_substance'].items() if r['end_supported_coolprop'] or r['end_supported_data']] == ['Nitrogen']"
+  },
+  {
+   "id": "krypton-80K-failed",
+   "text": "for krypton at 80 K the model crystal has no zero-pressure state, a failed prediction",
+   "test": "S['volume_evidence']['rows']['Kr-A72-80']['closure'] is None and S['v5']['volume']['failed_ids'] == ['Kr-A72-80']"
+  },
+  {
+   "id": "f-change-printed-v4-unstable",
+   "text": "Version 4 printed values for carbon monoxide, isobutane and krypton",
+   "test": "S['v5']['f_change']['printed_in_v4_but_unstable'] == ['carbon monoxide', 'isobutane', 'krypton'] and all(S['v5']['f_change']['per_substance'][n]['double']['reportable'] == 0 for n in ['CarbonMonoxide', 'IsoButane', 'Krypton'])"
+  },
+  {
+   "id": "boese-records-eligible",
+   "text": "The two crystal volumes of Boese et al. pass the rules",
+   "test": "len(S['v5']['volume_ext']['added_eligible']) == 2 and all(i in S['v5']['volume_ext']['added_eligible'] for i in ['C3H8-BWB99-30', 'C4H10-BWB99-90'])"
+  },
+  {
+   "id": "boese-closure-smaller",
+   "text": "smaller than the single-crystal volume",
+   "test": "S['v5']['volume_ext']['rows']['C3H8-BWB99-30']['closure_dev_pct'] < 0 and S['v5']['volume_ext']['rows']['C4H10-BWB99-90']['closure_dev_pct'] < 0"
+  },
+  {
+   "id": "krupskii-within-range",
+   "text": "it lies within the range above",
+   "test": "S['volume_evidence']['crystal']['co2']['V_xray_tp'] < S['v5']['co2']['V_krupskii_cm3'] < S['volume_evidence']['crystal']['co2']['V_xray_fit_tp']"
+  },
+  {
+   "id": "co2-enthalpy-not-residual",
+   "text": "the enthalpy does not account for the residual",
+   "test": "S['v5']['co2']['ratio_closure_ancsin'] > 1.05 and abs(S['v5']['co2']['ratio_closure_ancsin'] - S['v5']['co2']['ratio_closure_crc']) < 0.25 * (S['v5']['co2']['ratio_closure_crc'] - 1)"
+  },
+  {
+   "id": "isobutane-295K-below-bound",
+   "text": "The closure's value is consistent with the bound but is not tested by it",
+   "test": "S['v5']['isobutane_295K']['p_end_MPa'] < 1410"
   }
  ]
 }

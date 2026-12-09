@@ -1197,6 +1197,232 @@ if os.path.exists("results/literature_checks.json"):
     S["v4"]["methanol_sun"] = {k: v for k, v in _lc["methanol"].items() if k != "rows"}
 
 
+# ==== Version 5: certXiv's review of the paper's v3 (manuscript Version 4) =====================================================
+# Nothing below changes a benchmark: the 19 initial slopes and the 18 curves are those of Version 4.  It adds (1) one rule,
+# shared with the tables and the replay, for reporting a change of the predicted curve when f is halved or doubled;
+# (2) the volume records counted from one inventory, failures included, and the uncertainty of Eq. (1) with each
+# component in its own column; (3) paired differences between the closure and the two adiabat controls, overall, by the
+# experiment behind each measured slope and by family; (4) for each compared curve, the reference pressure at its end
+# against the software cap, the published range and the documented data; (5) the calculations of analysis/revision5.py.
+import report_rules  # noqa: E402  (analysis/report_rules.py, standard library)
+
+S["v5"] = {}
+_BC5 = S["v4"].get("branches", {}).get("per_case", {})
+_PSC = S["curves"]["all"]["per_substance"]
+fch5 = {}
+for r in cur:
+    n_ = r["name"]
+    for side in ("half", "double"):
+        case = _BC5.get(n_ + "_" + side)
+        rep = report_rules.f_change_reportable(case)
+        val = _PSC.get(n_, {}).get("fsens_rise_" + side, float("nan"))
+        if rep and not ok(val):
+            raise SystemExit("%s, %s f: reportable but no value" % (n_, side))
+        fch5.setdefault(n_, {})[side] = dict(reportable=int(rep), label=report_rules.f_change_label(case), value_pct=val if rep else None)
+S["v5"]["f_change"] = dict(
+    per_substance=fch5,
+    **{side + "_n_reported": sum(v[side]["reportable"] for v in fch5.values()) for side in ("half", "double")},
+    double_not_reported=sorted(low(n_) for n_, v in fch5.items() if not v["double"]["reportable"]),
+    double_unstable_at_anchor=sorted(low(n_) for n_, v in fch5.items() if (_BC5.get(n_ + "_double") or {}).get("KT_anchor_GPa", 1) <= 0),
+    double_fold=sorted(low(n_) for n_, v in fch5.items() if not v["double"]["reportable"] and (_BC5.get(n_ + "_double") or {}).get("KT_anchor_GPa", -1) > 0),
+    printed_in_v4_but_unstable=sorted(low(n_) for n_, v in fch5.items() if not v["double"]["reportable"] and ok(_PSC.get(n_, {}).get("fsens_rise_double", float("nan")))))
+if S["v5"]["f_change"]["double_n_reported"] != S["v4"]["fsens"]["double"]["n"] or S["v5"]["f_change"]["half_n_reported"] != S["v4"]["fsens"]["half"]["n"]:
+    raise SystemExit("the reporting rule and the f-sensitivity statistics count different cases")
+
+# ---- (2) the volume records ------------------------------------------------------------------------------------------------
+U_VL = 0.002                # liquid volume at T_t from the equation of state: an assumed 0.2 % (Table 7 assumes no value for it)
+if os.path.exists("results/volume_evidence.json"):
+    _ve5 = json.load(open("results/volume_evidence.json"))
+    v5v = _ve5.get("v5")
+    if v5v:
+        comp5 = {}
+        for n_, t in v5v["transport"].items():
+            r = by[n_]
+            cls = r["melt_class"]
+            V_tp, v_l = t["V_tp_model"], t["V_liquid"]
+            dV = v_l - V_tp
+            u_m = t["u_measurement"]
+            u_t = t["u_transport"]
+            u_vl = U_VL * v_l
+            u_dV = math.sqrt((u_m or 0.0) ** 2 + u_t ** 2 + u_vl ** 2)
+            u_s = U_MEAS.get(cls, float("nan"))
+            u_R = math.sqrt(U_H ** 2 + (u_dV / dV) ** 2 + u_s ** 2)
+            R_ = t["slope_ratio_eq1_model"]
+            conditional = []
+            if u_m is None:
+                conditional.append("measurement uncertainty not recorded")
+            if t["transport_basis"].startswith("assumed"):
+                conditional.append("transport error assumed")
+            res_ = t["residual_at_state_pct"]
+            comp5[n_] = dict(
+                id=t["id"], T=t["T"], T_over_Tt=t["T"] / r["Tt"], value=t["value"], V_tp=V_tp, V_tp_own=t["V_tp_own"], q=t["q"],
+                pair_source=t["pair_source"], pair_T=t["pair_T"], same_source=t["same_source"],
+                transport_basis=t["transport_basis"], correction=t["correction"], dV=dV, amplification=V_tp / dV,
+                u_measurement=u_m, u_transport=u_t, u_transport_v4=t["u_transport_v4"], u_liquid=u_vl, u_dV=u_dV, u_dV_rel=u_dV / dV,
+                u_H_rel=U_H, u_slope_rel=u_s, melt_class=cls, u_R_rel=u_R, conditional=int(bool(conditional)), conditional_on=conditional,
+                ratio_eq1=R_, ratio_eq1_own=t["slope_ratio_eq1_own"], ratio_eq1_within_2u=int(abs(math.log(R_)) <= 2 * u_R),
+                ratio_closure=t["slope_ratio_closure"],
+                residual_at_state_pct=res_,
+                residual_u_rel_pct=100 * u_m / t["value"] if u_m is not None else None,
+                residual_within_2u=int(abs(res_) <= 200 * u_m / t["value"]) if u_m is not None else None)
+        n_w = [c for c in comp5.values() if c["residual_within_2u"] is not None]
+        inv5 = v5v["inventory"]
+        S["v5"]["volume"] = dict(
+            inventory={k: v for k, v in inv5.items() if k != "ids"},
+            direct=v5v["direct"], off_anchor=v5v["off_anchor"], all_states=v5v["all_states"], nearest=v5v["nearest"],
+            transport=comp5, transport_factor=v5v["transport_factor"], transport_factor_median=v5v["transport_factor_median"],
+            transport_factor_median_pct=100 * v5v["transport_factor_median"], expansion_ratio=v5v["expansion_ratio"],
+            expansion_error_v4=S.get("v4", {}).get("volume", {}).get("expansion_error", {}),
+            u_liquid_rel_pct=100 * U_VL, u_H_rel_pct=100 * U_H,
+            n_transport=len(comp5), n_conditional=sum(c["conditional"] for c in comp5.values()),
+            n_own_pair=sum(1 for c in comp5.values() if c["q"] is not None),
+            own_pair=sorted(low(n_) for n_, c in comp5.items() if c["q"] is not None),
+            n_ratio_eq1_within_2u=sum(c["ratio_eq1_within_2u"] for c in comp5.values()),
+            ratio_eq1_within_2u=sorted(low(n_) for n_, c in comp5.items() if c["ratio_eq1_within_2u"]),
+            n_residual_u_recorded=len(n_w), n_residual_within_2u=sum(c["residual_within_2u"] for c in n_w),
+            n_residual_outside_2u=len(n_w) - sum(c["residual_within_2u"] for c in n_w),
+            residual_within_2u=sorted(low(c_n) for c_n, c in comp5.items() if c["residual_within_2u"]),
+            direct_names=sorted(low(_ve5_row["name"]) for _ve5_row in _ve5["rows"] if _ve5_row["id"] in inv5["by_comparison"].get("direct, near the triple point", [])),
+            failed_ids=[x["id"] for x in inv5["failed_predictions"]])
+        for k_ in ("direct", "off_anchor", "all_states", "nearest"):
+            d_ = S["v5"]["volume"][k_]
+            d_["min_abs_pct"], d_["max_abs_pct"] = abs(d_["min_pct"]), abs(d_["max_pct"])
+
+# ---- (3) paired differences: the closure against the unscaled and the slope-matched adiabat ------------------------------------
+# Slopes: d = |ln(closure/measured)| - |ln(adiabat/measured)| for each of the 19 substances (negative: the closure is closer).
+# Curves: d = |error of the closure| - |error of the control| in the temperature rise at the top of the compared range, in
+# percentage points, against the unscaled adiabat and against the adiabat with the closure's initial slope (18 curves).
+# The slope-matched adiabat has the closure's initial slope by construction, so the slopes have only the first control.
+def paired(dvals):
+    v_ = list(dvals.values())
+    return dict(n=len(v_), n_closure_better=sum(1 for x in v_ if x < 0), n_tied=sum(1 for x in v_ if x == 0),
+                median=median(v_) if v_ else float("nan"), mean=sum(v_) / len(v_) if v_ else float("nan"))
+
+
+def paired_groups(dvals, groups):
+    out_ = {}
+    for n_, x in dvals.items():
+        out_.setdefault(groups.get(n_, n_), {})[n_] = x
+    res = {k: dict(paired(v), substances=sorted(low(n_) for n_ in v)) for k, v in out_.items()}
+    return dict(groups=res, n_groups=len(res), n_groups_closure_better=sum(1 for g in res.values() if g["median"] < 0),
+                n_groups_closure_worse=sum(1 for g in res.values() if g["median"] > 0))
+
+
+def cluster_ci_median(dvals, groups, nboot=NBOOT, seed=SEED):
+    cl = {}
+    for n_ in dvals:
+        cl.setdefault(groups.get(n_, n_), []).append(n_)
+    keys = sorted(cl)
+    rng = random.Random(seed + 11 * len(keys) + len(dvals))
+    meds = []
+    for _ in range(nboot):
+        s_ = [dvals[n_] for _k in range(len(keys)) for n_ in cl[keys[int(rng.random() * len(keys))]]]
+        meds.append(median(s_))
+    return ci(meds)
+
+
+_d_slope = {r["name"]: 100 * (abs(math.log(r["slope_pred"] / r["slope_exp"])) - abs(math.log(r["slope_L0"] / r["slope_exp"]))) for r in solved}
+_d_curve_ad = {n_: abs(v["closure_cap"]) - abs(v["adiabat_cap"]) for n_, v in _PSC.items() if ok(v["closure_cap"]) and ok(v["adiabat_cap"])}
+_d_curve_sc = {n_: abs(v["closure_cap"]) - abs(v["scaled_cap"]) for n_, v in _PSC.items() if ok(v["closure_cap"]) and ok(v["scaled_cap"])}
+S["v5"]["paired"] = {}
+for key_, dv_ in (("slope_vs_adiabat", _d_slope), ("curve_vs_adiabat", _d_curve_ad), ("curve_vs_scaled", _d_curve_sc)):
+    p_ = paired(dv_)
+    p_.update(per_substance=dv_, median_ci_substance=cluster_ci_median(dv_, {}), median_ci_experiment=cluster_ci_median(dv_, EXPER),
+              median_ci_family=cluster_ci_median(dv_, FAMILY), by_experiment=paired_groups(dv_, EXPER), by_family=paired_groups(dv_, FAMILY),
+              closure_worse=sorted(low(n_) for n_, x in dv_.items() if x > 0))
+    S["v5"]["paired"][key_] = p_
+for key_, p_ in S["v5"]["paired"].items():
+    # the reduction of the error by the closure, as a positive number: in |ln(s_p/s_m)| for the slopes, in percentage points
+    # of the endpoint rise error for the curves
+    sc_ = 100.0 if key_ == "slope_vs_adiabat" else 1.0
+    p_["median_reduction"] = -p_["median"] / sc_
+    for k_ in ("substance", "experiment", "family"):
+        lo_, hi_ = p_["median_ci_" + k_]
+        p_["median_reduction_ci_" + k_] = [-hi_ / sc_, -lo_ / sc_]
+if (S["v5"]["paired"]["slope_vs_adiabat"]["n"], S["v5"]["paired"]["curve_vs_adiabat"]["n"]) != (19, 18):
+    raise SystemExit("the frozen benchmarks are 19 slopes and 18 curves")
+
+# ---- (4) for each compared curve: the reference states at its end, the software cap, the published range, the data -------------
+_COV5 = {}
+if os.path.exists("data/eos_coverage.csv"):
+    _COV5 = {row_["name"]: row_ for row_ in csv.DictReader(open("data/eos_coverage.csv", encoding="utf-8"))}
+_RC5 = S["v4"].get("reach", {}).get("per_substance", {})
+_SU5 = S["v4"].get("supported", {})
+cov5 = {}
+for r in cur:
+    n_ = r["name"]
+    if n_ not in _RC5:
+        continue
+    rc = _RC5[n_]
+    cv_ = _COV5.get(n_, {})
+    Pcap = r["curve_Pcap_exp"] / 1e6
+    psup_c = _SU5.get("coolprop", {}).get("P_supported_MPa", {}).get(n_)
+    psup_d = _SU5.get("data", {}).get("P_supported_MPa", {}).get(n_)
+    compared_at = sorted(d_["P_MPa"] for d_ in S.get("common_pressures", {}).values() if n_ in d_["per_substance"])
+    cov5[n_] = dict(P_end_MPa=Pcap, T_end=r["curve_Tcap"], p_ref_max_MPa=rc["p_ref_max_MPa"], pmax_MPa=rc["pmax_MPa"],
+                    p_ref_over_pmax=rc["p_ref_max_over_pmax"],
+                    stated_pmax_MPa=fnum(cv_.get("stated_pmax_MPa")), data_pmax_MPa=fnum(cv_.get("data_pmax_MPa")),
+                    data_Tmax_K=fnum(cv_.get("data_Tmax_K")), coverage_established=int(ok(fnum(cv_.get("data_pmax_MPa")))),
+                    P_supported_coolprop_MPa=psup_c, P_supported_data_MPa=psup_d,
+                    end_supported_coolprop=int(psup_c is not None and Pcap <= psup_c * (1 + 1e-9)),
+                    end_supported_data=int(psup_d is not None and Pcap <= psup_d * (1 + 1e-9)),
+                    n_compared=len(compared_at),
+                    n_supported_coolprop=sum(1 for P_ in compared_at if psup_c is not None and P_ <= psup_c * (1 + 1e-9)),
+                    n_supported_data=sum(1 for P_ in compared_at if psup_d is not None and P_ <= psup_d * (1 + 1e-9)),
+                    beyond_cap=int(rc["p_ref_max_over_pmax"] > 1))
+S["v5"]["coverage"] = dict(
+    per_substance=cov5, n=len(cov5), n_beyond_cap=sum(c["beyond_cap"] for c in cov5.values()),
+    n_established=sum(c["coverage_established"] for c in cov5.values()),
+    established=sorted(low(n_) for n_, c in cov5.items() if c["coverage_established"]),
+    not_established=sorted(low(n_) for n_, c in cov5.items() if not c["coverage_established"]),
+    n_end_supported_coolprop=sum(c["end_supported_coolprop"] for c in cov5.values()),
+    n_end_supported_data=sum(c["end_supported_data"] for c in cov5.values()),
+    end_supported_data=sorted(low(n_) for n_, c in cov5.items() if c["end_supported_data"]),
+    end_supported_coolprop=sorted(low(n_) for n_, c in cov5.items() if c["end_supported_coolprop"]),
+    n_comparisons=sum(c["n_compared"] for c in cov5.values()),
+    n_comparisons_supported_coolprop=sum(c["n_supported_coolprop"] for c in cov5.values()),
+    n_comparisons_supported_data=sum(c["n_supported_data"] for c in cov5.values()),
+    n_butane=dict(stated_pmax_MPa=fnum(_COV5.get("n-Butane", {}).get("stated_pmax_MPa")), pmax_MPa=by["n-Butane"]["eos_pmax"] / 1e6))
+_SL5 = [r for r in solved if ok(r["p_ref"])]
+S["v5"]["coverage"]["slopes_beyond_cap"] = sum(1 for r in _SL5 if r["p_ref"] > r["eos_pmax"])
+S["v5"]["coverage"]["n_slopes"] = len(_SL5)
+
+# ---- (5) analysis/revision5.py, and the methanol slope uncertainty ------------------------------------------------------------
+if os.path.exists("results/revision5.json"):
+    _r5 = json.load(open("results/revision5.json"))
+    S["v5"]["isobutane"] = {("dT%g" % row_["dT"]).replace(".", "p"): row_ for row_ in _r5["isobutane_near_tp"]["rows"]}
+    S["v5"]["isobutane_Tt"] = _r5["isobutane_near_tp"]["Tt"]
+    S["v5"]["isobutane_295K"] = _r5["isobutane_295K"]
+    S["v5"]["n_butane"] = _r5["n_butane"]
+    for k_ in ("rise_err_closure", "rise_err_adiabat", "rise_err_scaled", "rise_err_tangent"):
+        if k_ in _r5["n_butane"]["published_range"]:
+            S["v5"]["n_butane"]["published_range"][k_ + "_pct"] = 100 * _r5["n_butane"]["published_range"][k_]
+    S["v5"]["xenon"] = _r5["xenon"]
+    S["v5"]["xenon"]["secant_dev_pct"] = 100 * (_r5["xenon"]["secant_ratio"] - 1)
+    for k_ in ("co2", "propane_30K", "co2_ancsin"):
+        if k_ in _r5:
+            S["v5"][k_] = _r5[k_]
+# ---- (6) the volume records added in Version 5, evaluated under the same rules and kept apart from the 41 of Version 4 -----------
+if os.path.exists("results/volume_evidence.json"):
+    _vej = json.load(open("results/volume_evidence.json"))
+    if "extended" in _vej.get("v5", {}):
+        _ext = dict(_vej["v5"]["extended"])
+        _ext["rows"] = {x_["id"]: x_ for x_ in _vej.get("rows_v5", [])}
+        for k_ in ("direct", "off_anchor", "all_states", "nearest"):
+            _ext[k_]["min_abs_pct"], _ext[k_]["max_abs_pct"] = abs(_ext[k_]["min_pct"]), abs(_ext[k_]["max_pct"])
+        _ext["added_eligible_names"] = sorted({low(_ext["rows"][i_]["name"]) for i_ in _ext["added_eligible"]})
+        _ext["n_added_eligible"] = len(_ext["added_eligible"])
+        for x_ in _ext["rows"].values():
+            if x_.get("closure_dev_pct") is not None:
+                x_["closure_dev_abs_pct"] = abs(x_["closure_dev_pct"])
+            x_["T_over_Tt"] = x_["T"] / x_["Tt"]
+        _ext["nearest_change_pp"] = _ext["nearest"]["median_abs_pct"] - S["v5"]["volume"]["nearest"]["median_abs_pct"]
+        S["v5"]["volume_ext"] = _ext
+_meth_dev = [abs(x) for x in MEAS_DEV["U"]]
+S["v5"]["methanol_u"] = dict(curvature_pct=6.0, independent_rms_pct=100 * rms_(MEAS_DEV["U"]) if MEAS_DEV["U"] else float("nan"),
+                             used_pct=100 * U_MEAS["U"], rule="the larger of the two")
+
+
 # lists of names quoted in the text, as text ("a, b and c")
 def andjoin(xs):
     xs = list(xs)
@@ -1214,6 +1440,7 @@ def _add_text(o):
 
 
 _add_text(S["v4"])
+_add_text(S["v5"])
 if os.path.exists("anc/claims.json"):
     S["v4"]["claims_n"] = len(json.load(open("anc/claims.json", encoding="utf-8"))["claims"])
 

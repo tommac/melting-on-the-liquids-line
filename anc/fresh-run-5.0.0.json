@@ -1,0 +1,156 @@
+{
+ "about": "analysis/fresh_run.py: the full analysis run from an empty results directory with the committed inputs, and each output compared byte for byte with the committed file.",
+ "revision": "5.0.0",
+ "utc": "2026-12-09 22:36:39 UTC",
+ "python": "3.13.12",
+ "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+ "coolprop": "8.1.0",
+ "numpy": "2.5.5",
+ "scipy": "1.18.1",
+ "steps": [
+  {
+   "step": "run_all",
+   "seconds": 7.8,
+   "exit": 0
+  },
+  {
+   "step": "volume_evidence",
+   "seconds": 1.5,
+   "exit": 0
+  },
+  {
+   "step": "blind_aromatics",
+   "seconds": 1.2,
+   "exit": 0
+  },
+  {
+   "step": "consistency",
+   "seconds": 1.6,
+   "exit": 0
+  },
+  {
+   "step": "export_eos",
+   "seconds": 0.5,
+   "exit": 0
+  },
+  {
+   "step": "revision4",
+   "seconds": 9.0,
+   "exit": 0
+  },
+  {
+   "step": "literature_checks",
+   "seconds": 1.5,
+   "exit": 0
+  },
+  {
+   "step": "revision5",
+   "seconds": 1.4,
+   "exit": 0
+  },
+  {
+   "step": "summary_stats",
+   "seconds": 3.7,
+   "exit": 0
+  },
+  {
+   "step": "make_tables",
+   "seconds": 0.0,
+   "exit": 0
+  }
+ ],
+ "files": {
+  "results/blind_aromatics.json": {
+   "fresh": "6d1a7b7a350073db625ef63c5d17fafd19e9a4c0e654912f465c119c40ca346d",
+   "committed": "6d1a7b7a350073db625ef63c5d17fafd19e9a4c0e654912f465c119c40ca346d",
+   "identical": 1
+  },
+  "results/closure_roots.json": {
+   "fresh": "6ca3261b7d01dfbf382a67b449b2f75d010a020745ee9c1168aa30b8d6e8b3ee",
+   "committed": "6ca3261b7d01dfbf382a67b449b2f75d010a020745ee9c1168aa30b8d6e8b3ee",
+   "identical": 1
+  },
+  "results/common_pressures.json": {
+   "fresh": "26810736bb7ff6c378590894c2ab82fbd120c758000da8e50ff50cc0313c43d5",
+   "committed": "26810736bb7ff6c378590894c2ab82fbd120c758000da8e50ff50cc0313c43d5",
+   "identical": 1
+  },
+  "results/consistency.json": {
+   "fresh": "6bd832a00f33cb921fd73eef243fd72a3be61b75c54b6d8110842b98d10c0e83",
+   "committed": "6bd832a00f33cb921fd73eef243fd72a3be61b75c54b6d8110842b98d10c0e83",
+   "identical": 1
+  },
+  "results/curve_diagnostics.json": {
+   "fresh": "616de8525f8a47973ee914d90e11db1af34bbdea9788ddabe5ab049d9a0dcb63",
+   "committed": "616de8525f8a47973ee914d90e11db1af34bbdea9788ddabe5ab049d9a0dcb63",
+   "identical": 1
+  },
+  "results/eos_alternatives.json": {
+   "fresh": "4aa5b6bb6a4d6bf42003a0f70de94582eda59f7aadd63988666519739d59f98b",
+   "committed": "4aa5b6bb6a4d6bf42003a0f70de94582eda59f7aadd63988666519739d59f98b",
+   "identical": 1
+  },
+  "results/isobutane_points.json": {
+   "fresh": "e4be12b99692f435e9d8d1cc40a7ea9e4f66d37caad1612cc11592ba573e8ec5",
+   "committed": "e4be12b99692f435e9d8d1cc40a7ea9e4f66d37caad1612cc11592ba573e8ec5",
+   "identical": 1
+  },
+  "results/lambda.json": {
+   "fresh": "04ec47ac4b554236295803970ccb49b3e380a2770125454ba3ca29448cb4c6e8",
+   "committed": "04ec47ac4b554236295803970ccb49b3e380a2770125454ba3ca29448cb4c6e8",
+   "identical": 1
+  },
+  "results/literature_checks.json": {
+   "fresh": "d84d559752d0d73cbb99bd6c4e8195309cec64422516adf10f498c7bc3b2025e",
+   "committed": "d84d559752d0d73cbb99bd6c4e8195309cec64422516adf10f498c7bc3b2025e",
+   "identical": 1
+  },
+  "results/melting_curves.json": {
+   "fresh": "a2495a390c42168907dac11f7463cd2982123857d8a589f550b4a539fcef34a4",
+   "committed": "a2495a390c42168907dac11f7463cd2982123857d8a589f550b4a539fcef34a4",
+   "identical": 1
+  },
+  "results/revision4.json": {
+   "fresh": "64c851e439f1005b39179f3eb3a59a94e8f7a16c1f02a37b6863b31f8e081436",
+   "committed": "64c851e439f1005b39179f3eb3a59a94e8f7a16c1f02a37b6863b31f8e081436",
+   "identical": 1
+  },
+  "results/revision5.json": {
+   "fresh": "635acde46a4bf30037b9284e1a40881407a353c92ce190f890c775cf66f7a1dd",
+   "committed": "635acde46a4bf30037b9284e1a40881407a353c92ce190f890c775cf66f7a1dd",
+   "identical": 1
+  },
+  "results/run_info.json": {
+   "fresh": "7f8c2a69ea80c3ec738d49a09d42fc3463706f51343d8a807ec11a6420566c28",
+   "committed": "7f8c2a69ea80c3ec738d49a09d42fc3463706f51343d8a807ec11a6420566c28",
+   "identical": 1
+  },
+  "results/statistics.json": {
+   "fresh": "4465856cf48736fb47e56d9abb525a824bf8c56cd990dacfe5fa79e3baa508c4",
+   "committed": "4465856cf48736fb47e56d9abb525a824bf8c56cd990dacfe5fa79e3baa508c4",
+   "identical": 1
+  },
+  "results/tables.md": {
+   "fresh": "da7bec0ca011c02f2507b2e468cf8dc41da350309e14d334c3e7e5a69bcb2e5e",
+   "committed": "da7bec0ca011c02f2507b2e468cf8dc41da350309e14d334c3e7e5a69bcb2e5e",
+   "identical": 1
+  },
+  "results/triple_point.csv": {
+   "fresh": "4e28855bed817b8a2c7fceb4f933ef9464c656d1d4a3abfd33d8a2f8afc3c122",
+   "committed": "4e28855bed817b8a2c7fceb4f933ef9464c656d1d4a3abfd33d8a2f8afc3c122",
+   "identical": 1
+  },
+  "results/volume_evidence.json": {
+   "fresh": "2e0414d1e24f650e032696485aa1e933c06158d8ce550d233c6c5be7dcbb6955",
+   "committed": "2e0414d1e24f650e032696485aa1e933c06158d8ce550d233c6c5be7dcbb6955",
+   "identical": 1
+  },
+  "data/eos_coefficients.json": {
+   "fresh": "60f2d89eb40529a5bc542b0620f673f794b66a45eda873c67ebdb799feb87327",
+   "committed": "60f2d89eb40529a5bc542b0620f673f794b66a45eda873c67ebdb799feb87327",
+   "identical": 1
+  }
+ },
+ "committed_not_written": [],
+ "outcome": "OK"
+}

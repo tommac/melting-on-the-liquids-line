@@ -1,0 +1,145 @@
+{
+ "isobutane_near_tp": {
+  "Tt": 113.73,
+  "rows": [
+   {
+    "dT": 1.0,
+    "T": 114.73,
+    "p_closure_MPa": 4.7806498032945,
+    "p_correlation_MPa": 2.354767105451257,
+    "dp_MPa": 2.4258826978432424,
+    "slope_closure_MPa_K": 4.779625869270954,
+    "slope_correlation_MPa_K": 2.407857024270962,
+    "dT_at_p_correlation_K": 0.5074986697437254,
+    "u_p_needed_MPa": 0.6064706744608106,
+    "u_T_needed_K": 0.12688664155910528
+   },
+   {
+    "dT": 2.0,
+    "T": 115.73,
+    "p_closure_MPa": 9.559781601743659,
+    "p_correlation_MPa": 4.8169971281319475,
+    "dp_MPa": 4.742784473611712,
+    "slope_closure_MPa_K": 4.778890695205927,
+    "slope_correlation_MPa_K": 2.5172581944887433,
+    "dT_at_p_correlation_K": 0.9923953020606859,
+    "u_p_needed_MPa": 1.185696118402928,
+    "u_T_needed_K": 0.24811116094209706
+   },
+   {
+    "dT": 3.0,
+    "T": 116.73,
+    "p_closure_MPa": 14.33890559317606,
+    "p_correlation_MPa": 7.390601766798115,
+    "dp_MPa": 6.948303826377944,
+    "slope_closure_MPa_K": 4.779583220423721,
+    "slope_correlation_MPa_K": 2.630624159471132,
+    "dT_at_p_correlation_K": 1.453904107778257,
+    "u_p_needed_MPa": 1.737075956594486,
+    "u_T_needed_K": 0.36343670075075923
+   },
+   {
+    "dT": 5.0,
+    "T": 118.73,
+    "p_closure_MPa": 23.902404075844604,
+    "p_correlation_MPa": 12.88811800112084,
+    "dp_MPa": 11.014286074723763,
+    "slope_closure_MPa_K": 4.78468925048396,
+    "slope_correlation_MPa_K": 2.8696839202360995,
+    "dT_at_p_correlation_K": 2.3035503688256824,
+    "u_p_needed_MPa": 2.753571518680941,
+    "u_T_needed_K": 0.5754964167009223
+   },
+   {
+    "dT": 10.0,
+    "T": 123.73,
+    "p_closure_MPa": 47.89119563494467,
+    "p_correlation_MPa": 28.875850354343818,
+    "dp_MPa": 19.015345280600854,
+    "slope_closure_MPa_K": 2.407044930382371,
+    "slope_correlation_MPa_K": 3.5445125127619503,
+    "dT_at_p_correlation_K": 3.9610042162836407,
+    "u_p_needed_MPa": 4.753836320150214,
+    "u_T_needed_K": 1.3411819828634024
+   }
+  ]
+ },
+ "isobutane_295K": {
+  "reached": 1,
+  "T_end": 295.0,
+  "p_end_MPa": 1025.162152751647,
+  "rho_s_end_ratio": 1.254087841620529,
+  "table_end_ratio": 1.8000000000000003,
+  "p_ref_end_MPa": 3156.1283686073684,
+  "eos_pmax_MPa": 35.0,
+  "p_correlation_MPa": null
+ },
+ "n_butane": {
+  "eos_pmax_MPa": 12.0,
+  "published_pmax_MPa": 69.0,
+  "coolprop_cap": {
+   "P_limit_MPa": 12.0,
+   "Tcap": 136.84647696160266,
+   "Tcap_over_Tt": 1.0144666367293276,
+   "compared": 0
+  },
+  "published_range": {
+   "P_limit_MPa": 69.0,
+   "Tcap": 145.88008343071786,
+   "Tcap_over_Tt": 1.0814343261849426,
+   "compared": 1,
+   "P_cap_MPa": 68.75834982122453,
+   "rise_err_closure": 0.2253647421446079,
+   "rise_err_adiabat": 0.36399058839470455,
+   "slope_pred": 4948429.438183794,
+   "slope_L0": 4426597.841937654,
+   "p_ref_max_MPa": 626.2612711355614,
+   "rise_err_scaled": 0.2201523474137519,
+   "rise_err_tangent": 0.26489565124302583
+  }
+ },
+ "xenon": {
+  "points": [
+   {
+    "T": 161.554,
+    "p_MPa": 0.56032725
+   },
+   {
+    "T": 162.439,
+    "p_MPa": 2.78542425
+   }
+  ],
+  "Tt_eos": 161.4,
+  "pt_eos_MPa": 0.0817477990731927,
+  "secant_measured_K_MPa": 0.3977354695098645,
+  "secant_closure_K_MPa": 0.3989779171283788,
+  "initial_closure_K_MPa": 0.40006496158712174,
+  "T_closure_at_points": [
+   161.5913834441638,
+   162.4791480106324
+  ],
+  "initial_adiabat_K_MPa": 0.47671110125509825,
+  "secant_ratio": 1.003123803919337
+ },
+ "co2": {
+  "H_crc": 9020.0,
+  "H_ancsin": 8802.0,
+  "V_liquid_cm3": 37.345095540345525,
+  "V_krupskii_cm3": 28.560000000000002,
+  "slope_ref_MPa_K": 4.676402752871758,
+  "slope_closure_crc_MPa_K": 5.203914410402658,
+  "slope_closure_ancsin_MPa_K": 5.137826454841583,
+  "V_closure_crc_cm3": 29.34244263413413,
+  "V_closure_ancsin_cm3": 29.43540446076294,
+  "slope_eq1_krupskii_crc_MPa_K": 4.740428899017559,
+  "slope_eq1_krupskii_ancsin_MPa_K": 4.625859774850615,
+  "slope_nist_eq20_MPa_K": 4.66,
+  "ratio_closure_crc": 1.1128028712255285,
+  "ratio_closure_ancsin": 1.098670650573556,
+  "ratio_eq1_krupskii_crc": 1.013691324192828,
+  "ratio_eq1_krupskii_ancsin": 0.9891919108143316,
+  "closure_vs_krupskii_pct": 2.739645077500441,
+  "closure_ancsin_vs_krupskii_pct": 3.065141669338023,
+  "H_ancsin_vs_crc_pct": -2.4168514412416853
+ }
+}

@@ -26,6 +26,7 @@ import numpy as np
 from scipy.optimize import brentq
 
 from hsi import Liquid, build_adiabat, close_triple_point, Crystal, melting_curve, crystal_KT
+import eligibility
 
 warnings.filterwarnings("ignore")
 os.makedirs("results", exist_ok=True)
@@ -78,7 +79,10 @@ def melt_state(liq, cr, tc, T, n=40):
 
 out = dict(rows=[], propane={}, isobutane={})
 cache = {}
-for e in EV:
+
+
+def compute_row(e):
+    """The closure's value for one record of data/volume_evidence*.csv, at the state of the measurement."""
     name = e["name"]
     if name not in cache:
         cache[name] = setup(name)
@@ -128,7 +132,11 @@ for e in EV:
         rec["correlation_dev_pct"] = 100 * (rec["from_correlation"] / rec["value"] - 1)
         # enthalpy of fusion that the direct volume change implies with the measured slope, Eq. (1)
         rec["Hfus_implied_kJ"] = Tt * rec["value"] * 1e-6 * fnum(r["slope_exp"]) / 1e3
-    out["rows"].append(rec)
+    return rec
+
+
+for e in EV:
+    out["rows"].append(compute_row(e))
 
 # ---- propane: the closure's crystal around the triple point and the extrapolations of the measured volumes --------------
 liq, ad, tc, cr = cache["n-Propane"]
@@ -273,31 +281,16 @@ out["crystal"] = cry
 # The five rules are fixed here, before any summary of Version 4 is computed, and applied mechanically to the attributes
 # recorded for each value in data/volume_evidence.csv.  A value enters the summaries only if it passes all five; every
 # value is listed in Table 10 with the rules it fails.
-RULES = [
-    ("phase", "the crystal that coexists with the liquid at the triple point", lambda e: e["coexisting_phase"] == "yes"),
-    ("isotopologue", "natural isotopic composition", lambda e: e["isotopologue"] == "natural"),
-    ("preparation", "a bulk sample (single crystal, powder or condensed bulk sample) of traceable origin, not a film",
-     lambda e: not any(w in e["preparation"] for w in ("film", "handbook", "estimate", "not stated", "derived from"))),
-    ("independence", "not derived from a melting slope or a melting curve, by the stated method", lambda e: e["from_melting_slope"] == "no"),
-    ("state", "temperature and pressure of the measured state known (zero or saturation pressure, or the triple point)",
-     lambda e: e["p_state"] in ("0", "triple")),
-]
-NEAR = 0.02                     # a state within 2 % of T_t (at zero or saturation pressure) counts as "near the triple point"
+# The rules live in analysis/eligibility.py (Version 5), unchanged; anc/verify.py tests them separately.
+RULES, NEAR = eligibility.RULES, eligibility.NEAR
 EVD = {e["id"]: e for e in EV}
 elig = {}
 for x in out["rows"]:
     e = EVD[x["id"]]
-    failed = [nm for nm, _, f in RULES if not f(e)]
+    failed = eligibility.failed_rules(e)
     x.update(phase=e["phase"], isotopologue=e["isotopologue"], preparation=e["preparation"], p_state=e["p_state"],
              u_basis=e["u_basis"], failed_rules=failed, eligible=int(not failed))
-    if x["closure"] is None:
-        x["comparison"] = "no volume from the model"
-    elif x["quantity"] == "dV":
-        x["comparison"] = "volume change at the triple point"
-    elif x["state"] == "triple" or abs(x["T"] / x["Tt"] - 1) <= NEAR:
-        x["comparison"] = "direct, near the triple point"
-    else:
-        x["comparison"] = "off-anchor"
+    x["comparison"] = eligibility.comparison_class(x["quantity"], x["state"], x["T"], x["Tt"], x["closure"] is not None)
     if x["eligible"]:
         elig[x["id"]] = x
 ev_v = [x for x in elig.values() if x["quantity"] == "Vs" and x["closure"] is not None]
@@ -354,8 +347,118 @@ out["v4"] = dict(
                     correlation_dev_pct=x["correlation_dev_pct"], eligible=x["eligible"]) for x in out["rows"] if x["quantity"] == "dV"],
     transport=transport, expansion_error_median=exp_err_med, expansion_error=exp_err)
 
+# ---- Version 5: one inventory of per-state records, failures kept, transport with a consistent denominator -----------------
+# (a) Every record of data/volume_evidence.csv appears exactly once in out["rows"], in the order of the file; every count
+#     and summary below is computed from those records.  An eligible crystal-volume record for which the crystal of
+#     Eq. (11) has no state (krypton at 80 K) is a failed prediction: it is counted as such, never dropped from a summary.
+ids_csv = [e["id"] for e in EV]
+if len(ids_csv) != len(set(ids_csv)) or ids_csv != [x["id"] for x in out["rows"]]:
+    raise SystemExit("data/volume_evidence.csv: every record id must appear exactly once")
+ev_all = [x for x in out["rows"] if x["eligible"]]
+ev_vs = [x for x in ev_all if x["quantity"] == "Vs"]
+fail5 = [x for x in ev_vs if x["closure"] is None]
+inventory = dict(
+    n_records=len(out["rows"]), ids=ids_csv, n_eligible=len(ev_all),
+    n_eligible_vs_compared=sum(1 for x in ev_vs if x["closure"] is not None), n_eligible_dV=sum(1 for x in ev_all if x["quantity"] == "dV"),
+    n_eligible_vs_failed=len(fail5), failed_predictions=[dict(id=x["id"], name=x["name"], T=x["T"], p_max_MPa=x["p_max"] / 1e6) for x in fail5],
+    by_comparison={c: sorted(x["id"] for x in ev_all if x["comparison"] == c) for c in sorted({x["comparison"] for x in ev_all})},
+    n_ineligible=len(out["rows"]) - len(ev_all),
+    substances_eligible_vs=sorted({x["name"] for x in ev_vs if x["closure"] is not None}))
+
+
+def with_failures(lst, failures):
+    s_ = summ(lst)
+    s_.update(n_failed=len(failures), failed_ids=[x["id"] for x in failures], n_attempted=len(lst) + len(failures))
+    return s_
+
+
+# (b) Transport to the triple point.  Carrying a measured volume along the closure crystal's own expansion keeps its residual
+#     unchanged (closure at T_t minus carried value = closure minus measured value at the measured state), so it tests
+#     nothing about that expansion; it is needed only to put the measured volume into Eq. (1) at T_t.  Where one source gives
+#     two temperatures, the closure crystal's change of volume between them is q times the measured change.  With the
+#     measured expansion taken as the reference, the transport correction of the model, c, becomes c/q, and the
+#     discrepancy of the model's transport is |c| |1 - 1/q| (Version 4 used |c| |q - 1|, which measures it against the
+#     model's expansion instead).  For substances without such a pair no expansion was measured: the median factor of the
+#     pairs is applied as an assumption and the result is flagged.
+qpair = dict(cry["expansion_ratio"])
+fac = {k: abs(1 - 1 / v) for k, v in qpair.items()}
+fac_med = float(np.median(list(fac.values())))
+transport5 = {}
+for n, x in sorted(near4.items()):
+    corr = x["at_triple_point_via_closure"] - x["value"]
+    rec5 = dict(id=x["id"], T=x["T"], value=x["value"], u_measurement=x["u"] if np.isfinite(x["u"]) else None,
+                correction=corr, V_tp_model=x["at_triple_point_via_closure"], V_closure_tp=x["closure_tp"], V_liquid=x["V_liquid"],
+                V_correlation_tp=x["from_correlation_tp"], residual_at_state_pct=x["closure_dev_pct"],
+                residual_preserved=abs((x["closure_tp"] - x["at_triple_point_via_closure"]) - (x["closure"] - x["value"])) < 1e-9)
+    if n in qpair:
+        a_, b_ = PAIRS[n]
+        rec5.update(q=qpair[n], transport_basis="measured pair", u_transport=abs(corr) * fac[n], V_tp_own=x["value"] + corr / qpair[n],
+                    u_transport_v4=abs(corr) * abs(qpair[n] - 1), pair_ids=[a_, b_], pair_source=EVD[a_]["source"],
+                    pair_T=[R[a_]["T"], R[b_]["T"]], same_source=int(EVD[a_]["source"] == EVD[x["id"]]["source"]))
+    elif abs(corr) <= 1e-4 * x["value"]:            # measured at (or within 0.001 K of) the triple point: transport below 0.01 %
+        rec5.update(q=None, transport_basis="negligible (state at the triple point)", u_transport=abs(corr), V_tp_own=None,
+                    u_transport_v4=abs(corr) * exp_err_med, pair_ids=None, pair_source=None, pair_T=None, same_source=None)
+    else:
+        rec5.update(q=None, transport_basis="assumed (median of the pairs)", u_transport=abs(corr) * fac_med, V_tp_own=None,
+                    u_transport_v4=abs(corr) * exp_err_med, pair_ids=None, pair_source=None, pair_T=None, same_source=None)
+    rec5["slope_ratio_eq1_model"] = eq1_slope_ratio(x, rec5["V_tp_model"])
+    rec5["slope_ratio_eq1_own"] = eq1_slope_ratio(x, rec5["V_tp_own"]) if rec5["V_tp_own"] is not None else None
+    rec5["slope_ratio_closure"] = fnum(TP[n]["slope_pred"]) / fnum(TP[n]["slope_exp"])
+    transport5[n] = rec5
+out["v5"] = dict(
+    inventory=inventory,
+    direct=with_failures(direct, [x for x in fail5 if abs(x["T"] / x["Tt"] - 1) <= NEAR]),
+    off_anchor=with_failures(offa, [x for x in fail5 if abs(x["T"] / x["Tt"] - 1) > NEAR]),
+    all_states=with_failures(ev_v, fail5),
+    nearest=summ(list(near4.values())),
+    nearest_ids={n: x["id"] for n, x in near4.items()},
+    transport=transport5, transport_factor=fac, transport_factor_median=fac_med, expansion_ratio=qpair)
+if not all(t["residual_preserved"] for t in transport5.values()):
+    raise SystemExit("transport along the closure crystal changed a residual")
+
+# (c) Records added in Version 5 (data/volume_evidence_v5.csv: carbon dioxide from Krupskii et al., propane at 30 K and
+#     n-butane at 90 K from Boese et al.), evaluated under the same five rules and by the same code.  They are kept apart
+#     from the 41 records of Version 4, whose summaries above are the ones the rules were written for; the summaries of
+#     the extended inventory are given beside them.
+EV5_PATH = "data/volume_evidence_v5.csv"
+EV5 = list(csv.DictReader(open(EV5_PATH, encoding="utf-8"))) if os.path.exists(EV5_PATH) else []
+ids5 = [e["id"] for e in EV5]
+if len(set(ids5)) != len(ids5) or set(ids5) & set(ids_csv):
+    raise SystemExit("%s: every record id must appear exactly once in the two files" % EV5_PATH)
+out["rows_v5"] = []
+for e in EV5:
+    x = compute_row(e)
+    failed = eligibility.failed_rules(e)
+    x.update(phase=e["phase"], isotopologue=e["isotopologue"], preparation=e["preparation"], p_state=e["p_state"],
+             u_basis=e["u_basis"], failed_rules=failed, eligible=int(not failed))
+    x["comparison"] = eligibility.comparison_class(x["quantity"], x["state"], x["T"], x["Tt"], x["closure"] is not None)
+    if x["quantity"] == "Vs" and x["closure"] is None:
+        x["T_over_Tt"] = x["T"] / x["Tt"]
+    out["rows_v5"].append(x)
+rows_ext = out["rows"] + out["rows_v5"]
+ev_ext = [x for x in rows_ext if x["eligible"]]
+ev_ext_v = [x for x in ev_ext if x["quantity"] == "Vs" and x["closure"] is not None]
+fail_ext = [x for x in ev_ext if x["quantity"] == "Vs" and x["closure"] is None]
+near_ext = {}
+for x in ev_ext_v:
+    if x["name"] not in near_ext or abs(x["T"] - x["Tt"]) < abs(near_ext[x["name"]]["T"] - near_ext[x["name"]]["Tt"]):
+        near_ext[x["name"]] = x
+out["v5"]["extended"] = dict(
+    n_records=len(rows_ext), n_added=len(EV5), added_ids=ids5, n_eligible=len(ev_ext),
+    added_eligible=[x["id"] for x in out["rows_v5"] if x["eligible"]],
+    added_failed_rules={x["id"]: x["failed_rules"] for x in out["rows_v5"] if not x["eligible"]},
+    added_no_state=[x["id"] for x in out["rows_v5"] if x["quantity"] == "Vs" and x["closure"] is None],
+    direct=with_failures([x for x in ev_ext_v if x["comparison"] == "direct, near the triple point"],
+                         [x for x in fail_ext if abs(x["T"] / x["Tt"] - 1) <= NEAR]),
+    off_anchor=with_failures([x for x in ev_ext_v if x["comparison"] == "off-anchor"],
+                             [x for x in fail_ext if abs(x["T"] / x["Tt"] - 1) > NEAR]),
+    all_states=with_failures(ev_ext_v, fail_ext),
+    nearest=summ(list(near_ext.values())),
+    nearest_ids={n: x["id"] for n, x in near_ext.items()},
+    failed_predictions=[dict(id=x["id"], name=x["name"], T=x["T"], p_max_MPa=x["p_max"] / 1e6) for x in fail_ext])
+
 json.dump(out, open("results/volume_evidence.json", "w"), indent=1)
-for x in out["rows"]:
+for x in out["rows"] + out["rows_v5"]:
     if x["closure"] is None:
         print("%-13s %-3s %-6s T=%7.2f  value %8.3f  closure: no zero-pressure state (largest pressure %.1f MPa)" % (
             x["id"], x["quantity"], x["state"], x["T"], x["value"], x["p_max"] / 1e6))

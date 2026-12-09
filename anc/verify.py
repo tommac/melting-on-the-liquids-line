@@ -71,6 +71,11 @@ def fnum(v):
         return float("nan")
 
 
+def sha256_file(path_):
+    import hashlib
+    return hashlib.sha256(open(path_, "rb").read()).hexdigest()
+
+
 def check(label, ok, detail=""):
     if not ok:
         failures.append(label + (": " + detail if detail else ""))
@@ -292,8 +297,9 @@ for row in methanol["rows"]:
           close(fit_T, row["T_sun"], abs_=1e-7) and close(closure_T, row["T_closure"], abs_=0.002))
 
 
+no_state_ids = set()                # rows of Table 10 where this replay finds no zero-pressure crystal
 if vol_committed:
-    for x in vol_committed["rows"]:
+    for x in vol_committed["rows"] + vol_committed.get("rows_v5", []):
         name = x["name"]
         fl, clo = fluids[name], closures[name]
         cr = purefluid.Crystal(fl, clo, fnum(res[name]["f"]))
@@ -308,6 +314,8 @@ if vol_committed:
                 pm = [cr.state(rm * s, T)["p"] for s in (0.99, 1.0, 1.01)]
                 check(x["id"] + ": no zero-pressure state (largest pressure %.1f MPa)" % (pm[1] / 1e6),
                       pm[1] < 0.0 and pm[1] >= max(pm[0], pm[2]) and close(pm[1], x["p_max"], rel=1e-3))
+                if pm[1] < 0.0:
+                    no_state_ids.add(x["id"])
                 n_none += 1
                 continue
             elif x["state"] == "p0":
@@ -618,6 +626,213 @@ else:
     check("paper/numbers.json", False, "not present: the numbers of the manuscript cannot be checked")
 
 # ======================================================================================================
+# F. Version 5: the volume inventory under the five eligibility rules, failed predictions, and the rule for reporting a
+#    change of f, replayed independently of the production code
+# ======================================================================================================
+print("\nF. Version 5 checks: eligibility, failed predictions, reporting of changes of f, the fresh run")
+import eligibility  # noqa: E402  (analysis/eligibility.py, the production rules: tested here on deliberately ineligible records)
+import report_rules  # noqa: E402  (analysis/report_rules.py)
+
+# The published Version 4 results (release v4.0.0, results/volume_evidence.json, block "v4"), which the five-rule replay of the
+# Version 4 inventory below must reproduce exactly.
+V4_PUBLISHED = dict(
+    n_values=41, n_eligible=28, failed={"phase": 1, "isotopologue": 2, "preparation": 8, "independence": 6, "state": 3}, no_volume=["Kr-A72-80"],
+    direct=dict(n=3, n_substances=3, median_abs_pct=1.52473, min_pct=-0.750433, max_pct=1.737047, n_within1=1, n_within2=3),
+    off_anchor=dict(n=22, n_substances=12, median_abs_pct=2.130542, min_pct=-5.137504, max_pct=5.367228, n_within1=6, n_within2=10),
+    all_states=dict(n=25, n_substances=14, median_abs_pct=1.737047, min_pct=-5.137504, max_pct=5.367228, n_within1=7, n_within2=13),
+    nearest=dict(n=14, n_substances=14, median_abs_pct=1.112943, min_pct=-3.923428, max_pct=3.451753, n_within1=7, n_within2=10),
+    nearest_ids=["Ar-S73", "C2H4-VNV79", "C2H5OH-J76", "C3H6-SL58", "C3H8-SL58", "C5H12-NM64", "C6H12-BC23", "CH3OH-KDB08", "CH4-MHB20",
+                 "CO2-M17-195", "Kr-A72-110", "N2-MHB20", "Ne-A72-19p9", "O2-R78-Vs"])
+BULK = ("single crystal", "powder", "bulk sample", "bulk densities", "polycrystalline sample")
+
+
+def my_failed_rules(e):
+    """This replay's own reading of the five rules as Table 10 states them.  Unlike the production code, which excludes
+    preparations by keyword, it requires the preparation to name a bulk sample (single crystal, powder, bulk or
+    polycrystalline sample) and not a film; the other four rules test the recorded attributes directly."""
+    out_ = []
+    if e["coexisting_phase"].strip() != "yes":
+        out_.append("phase")
+    if e["isotopologue"].strip() != "natural":
+        out_.append("isotopologue")
+    prep = e["preparation"].strip().lower()
+    if not prep.startswith(BULK) or "film" in prep:
+        out_.append("preparation")
+    if e["from_melting_slope"].strip() != "no":
+        out_.append("independence")
+    if e["p_state"].strip() not in ("0", "triple") or not math.isfinite(fnum(e["T_K"])):
+        out_.append("state")
+    return out_
+
+
+def my_summary(devs_by_id, ids):
+    d_ = [devs_by_id[i] for i in ids]
+    a_ = sorted(abs(v) for v in d_)
+    med_ = 0.5 * (a_[(len(a_) - 1) // 2] + a_[len(a_) // 2]) if a_ else float("nan")
+    return dict(n=len(d_), median_abs_pct=med_, min_pct=min(d_) if d_ else float("nan"), max_pct=max(d_) if d_ else float("nan"),
+                n_within1=sum(v <= 1.0 for v in a_), n_within2=sum(v <= 2.0 for v in a_))
+
+
+n_elig = 0
+inv_files = [("data/volume_evidence.csv", "4")] + ([("data/volume_evidence_v5.csv", "5")] if os.path.exists("data/volume_evidence_v5.csv") else [])
+records = []
+for path_, inv_ in inv_files:
+    with open(path_, encoding="utf-8") as stream:
+        for e in csv.DictReader(stream):
+            e["_inventory"] = inv_
+            records.append(e)
+ids_all = [e["id"] for e in records]
+check("volume inventory: every record id exactly once", len(ids_all) == len(set(ids_all)), "duplicated ids")
+committed_rows = {x["id"]: x for x in vol_committed.get("rows", []) + vol_committed.get("rows_v5", [])}
+check("volume inventory: every record evaluated by the analysis", sorted(committed_rows) == sorted(ids_all))
+mine_class, mine_fail, devs_mine = {}, {}, {}
+for e in records:
+    i_ = e["id"]
+    f_mine, f_prod = my_failed_rules(e), eligibility.failed_rules(e)
+    mine_fail[i_] = f_mine
+    n_elig += 1
+    check("eligibility " + i_, f_mine == f_prod == committed_rows.get(i_, {}).get("failed_rules"),
+          "replay %s, production %s, committed %s" % (f_mine, f_prod, committed_rows.get(i_, {}).get("failed_rules")))
+    Tt_ = fluids[e["name"]].Tt
+    if e["quantity"] == "dV":
+        cls_ = "volume change at the triple point"
+    elif i_ in no_state_ids:
+        cls_ = "no volume from the model"
+    elif e["state"] == "triple" or abs(fnum(e["T_K"]) / Tt_ - 1) <= 0.02:
+        cls_ = "direct, near the triple point"
+    else:
+        cls_ = "off-anchor"
+    mine_class[i_] = cls_
+    check("comparison class " + i_, cls_ == committed_rows.get(i_, {}).get("comparison"), "%s, committed %s" % (cls_, committed_rows.get(i_, {}).get("comparison")))
+    if e["quantity"] == "Vs" and i_ in mine_vol:
+        devs_mine[i_] = 100 * (mine_vol[i_] / fnum(e["value_cm3_mol"]) - 1)
+
+
+def replay_inventory(inv_set):
+    """Selected ids, failure counts, denominators and residual summaries of the records of the given inventories."""
+    recs = [e for e in records if e["_inventory"] in inv_set]
+    el_ = [e for e in recs if not mine_fail[e["id"]]]
+    vs_ = [e for e in el_ if e["quantity"] == "Vs" and mine_class[e["id"]] != "no volume from the model"]
+    sel = {c_: sorted(e["id"] for e in el_ if mine_class[e["id"]] == c_) for c_ in sorted({mine_class[e["id"]] for e in el_})}
+    near_ = {}
+    for e in vs_:
+        n_ = e["name"]
+        dT_ = abs(fnum(e["T_K"]) - fluids[n_].Tt)
+        if n_ not in near_ or dT_ < near_[n_][0]:
+            near_[n_] = (dT_, e["id"])
+    groups = dict(direct=sel.get("direct, near the triple point", []), off_anchor=sel.get("off-anchor", []),
+                  all_states=[e["id"] for e in vs_], nearest=sorted(v_[1] for v_ in near_.values()))
+    summ_ = {k_: my_summary(devs_mine, ids_) for k_, ids_ in groups.items()}
+    for k_, ids_ in groups.items():
+        summ_[k_]["n_substances"] = len({committed_rows[i]["name"] for i in ids_})
+    return dict(n_values=len(recs), n_eligible=len(el_), failed={r_: sum(1 for e in recs if r_ in mine_fail[e["id"]]) for r_ in
+                                                                  ("phase", "isotopologue", "preparation", "independence", "state")},
+                no_volume=sorted(e["id"] for e in el_ if mine_class[e["id"]] == "no volume from the model"),
+                n_dV=sum(1 for e in el_ if e["quantity"] == "dV"), n_vs_compared=len(vs_), selected=sel, groups=groups, summaries=summ_)
+
+
+r4_ = replay_inventory({"4"})
+okp = True
+for k_ in ("n_values", "n_eligible", "failed", "no_volume"):
+    okp &= check("Version 4 inventory against the published Version 4 results: " + k_, r4_[k_] == V4_PUBLISHED[k_], "%r != %r" % (r4_[k_], V4_PUBLISHED[k_]))
+for k_ in ("direct", "off_anchor", "all_states", "nearest"):
+    for q_, v_ in V4_PUBLISHED[k_].items():
+        mv_ = r4_["summaries"][k_][q_]
+        okp &= check("Version 4 %s, %s, against the published Version 4 results" % (k_, q_),
+                     close(mv_, v_, abs_=5e-6) if isinstance(v_, float) else mv_ == v_, "%r != %r" % (mv_, v_))
+okp &= check("Version 4 nearest states against the published Version 4 results", r4_["groups"]["nearest"] == V4_PUBLISHED["nearest_ids"])
+inv_c = vol_committed.get("v5", {}).get("inventory", {})
+check("Version 5 inventory: denominators", (r4_["n_values"], r4_["n_eligible"], r4_["n_vs_compared"], r4_["n_dV"], len(r4_["no_volume"])) ==
+      (inv_c.get("n_records"), inv_c.get("n_eligible"), inv_c.get("n_eligible_vs_compared"), inv_c.get("n_eligible_dV"), inv_c.get("n_eligible_vs_failed")))
+check("Version 5 inventory: selected ids by comparison", {k_: v_ for k_, v_ in r4_["selected"].items()} ==
+      {k_: v_ for k_, v_ in inv_c.get("by_comparison", {}).items() if not k_.endswith("_text")})
+for k_ in ("direct", "off_anchor", "all_states"):
+    c_ = vol_committed["v5"][k_]
+    check("Version 5 %s: attempted and failed" % k_, (c_["n_attempted"], c_["n_failed"]) ==
+          (len(r4_["groups"][k_]) + sum(1 for i in r4_["no_volume"] if (k_ == "all_states") or
+                                        ((abs(fnum(committed_rows[i]["T"]) / fluids[committed_rows[i]["name"]].Tt - 1) <= 0.02) == (k_ == "direct"))),
+           len([i for i in r4_["no_volume"] if (k_ == "all_states") or
+                ((abs(fnum(committed_rows[i]["T"]) / fluids[committed_rows[i]["name"]].Tt - 1) <= 0.02) == (k_ == "direct"))])))
+print("   five eligibility rules applied by this replay's own reading and by the production code to %d records: identical; the Version 4 "
+      "inventory reproduces the published Version 4 selection, failure counts, denominators and residual summaries%s" % (
+          n_elig, "" if okp else " (DIFFERENCES)"))
+
+# deliberately ineligible records: one attribute of an eligible record changed at a time, each must fail exactly that rule
+base_ = next(e for e in records if e["id"] == "Ar-S73")
+SYN = [({}, []), ({"preparation": "vapour-deposited film"}, ["preparation"]), ({"preparation": "handbook value, original measurement not traced"}, ["preparation"]),
+       ({"isotopologue": "C3D8"}, ["isotopologue"]), ({"from_melting_slope": "yes"}, ["independence"]),
+       ({"p_state": "melting line, pressure not stated"}, ["state"]), ({"coexisting_phase": "no (low-temperature polymorph)"}, ["phase"]),
+       ({"preparation": "estimate (method not stated)", "from_melting_slope": "not stated"}, ["preparation", "independence"])]
+n_syn = 0
+for change_, expect_ in SYN:
+    e_ = dict(base_, **change_)
+    n_syn += 1
+    check("synthetic record %s" % (change_ or "unchanged"), my_failed_rules(e_) == eligibility.failed_rules(e_) == expect_,
+          "replay %s, production %s, expected %s" % (my_failed_rules(e_), eligibility.failed_rules(e_), expect_))
+print("   %d synthetic records (an eligible record with one attribute changed): each fails exactly the expected rule in both implementations" % n_syn)
+
+# the rule for reporting a change of the predicted curve when f is halved or doubled (Table 2), tested on this replay's own
+# crystal: K_T of the crystal of Eq. (11) at the anchor with f doubled, its sign against the committed branch records, and the
+# Table 2 cell; then a crystal made deliberately unstable (f beyond f*), and synthetic branch records
+PC_ = recomputed_S["v4"]["branches"]["per_case"]
+n_rep = 0
+for name in sorted(recomputed_S["v5"]["f_change"]["per_substance"]):
+    fl, clo = fluids[name], closures[name]
+    f0 = fnum(res[name]["f"])
+    for side, ff in (("half", f0 / 2), ("double", 2 * f0)):
+        case = PC_.get(name + "_" + side)
+        K_ = purefluid.crystal_KT(purefluid.Crystal(fl, clo, ff), clo["rho_s"], fl.Tt) / 1e9
+        n_rep += 1
+        check("%s, f %s: K_T at the anchor" % (name, side), case is not None and (K_ > 0) == (case["KT_anchor_GPa"] > 0) and
+              close(K_, case["KT_anchor_GPa"], rel=1e-3, abs_=1e-3), "%.4f GPa here, %s committed" % (K_, case and case["KT_anchor_GPa"]))
+        cell_ = make_tables.fs_cell(name).split(" / ")[0 if side == "half" else 1]
+        if K_ <= 0:
+            check("%s, f %s: unstable at the anchor, so no number in Table 2" % (name, side),
+                  not report_rules.f_change_reportable(case) and cell_ == "unstable at $T_t$", cell_)
+        else:
+            rep_ = report_rules.f_change_reportable(case)
+            check("%s, f %s: Table 2 cell follows the reporting rule" % (name, side),
+                  (cell_[:1] in "+-") == rep_ and (rep_ or cell_ == report_rules.f_change_label(case)), cell_)
+fl, clo = fluids["Nitrogen"], closures["Nitrogen"]
+f0 = fnum(res["Nitrogen"]["f"])
+kd = (purefluid.crystal_KT(purefluid.Crystal(fl, clo, f0 + 0.25), clo["rho_s"], fl.Tt) -
+      purefluid.crystal_KT(purefluid.Crystal(fl, clo, f0 - 0.25), clo["rho_s"], fl.Tt)) / 0.5
+fbad = f0 - purefluid.crystal_KT(purefluid.Crystal(fl, clo, f0), clo["rho_s"], fl.Tt) / kd + 1.0       # one past f*
+Kbad = purefluid.crystal_KT(purefluid.Crystal(fl, clo, fbad), clo["rho_s"], fl.Tt) / 1e9
+bad_case = dict(KT_anchor_GPa=Kbad, stable_to_cap=1, reached_cap=1, reason="continues", end_above_Tt_K=50.0, first_unstable_T=None)
+n_rep += 1
+check("a crystal made unstable at the anchor (nitrogen, f = %.2f): K_T < 0 and no number reported" % fbad,
+      Kbad < 0 and not report_rules.f_change_reportable(bad_case) and report_rules.f_change_label(bad_case) == "unstable at $T_t$", "%.3f GPa" % Kbad)
+SYN_CASES = [(None, False, "not computed"),
+             (dict(KT_anchor_GPa=0.3, stable_to_cap=1, reached_cap=1, reason="continues"), True, None),
+             (dict(KT_anchor_GPa=0.3, stable_to_cap=0, reached_cap=0, reason="branch merges with another root", end_above_Tt_K=3.86), False,
+              "fold 3.9 K above $T_t$"),
+             (dict(KT_anchor_GPa=0.3, stable_to_cap=0, reached_cap=0, reason="crystal mechanically unstable", end_above_Tt_K=0.7), False,
+              "$K_T^s=0$ 0.7 K above $T_t$"),
+             (dict(KT_anchor_GPa=0.3, stable_to_cap=0, reached_cap=1, reason="continues", first_unstable_T=120.0), False, "$K_T^s\\le0$ within the range")]
+for case, rep_, lab_ in SYN_CASES:
+    n_rep += 1
+    check("synthetic branch record %s" % (case and case.get("reason")), report_rules.f_change_reportable(case) == rep_ and
+          report_rules.f_change_label(case) == lab_, "%r, %r" % (report_rules.f_change_reportable(case), report_rules.f_change_label(case)))
+print("   reporting of changes of f: %d cases checked (this replay's K_T at the anchor for f/2 and 2f, the Table 2 cells, a deliberately "
+      "unstable crystal, synthetic branch records)" % n_rep)
+
+# the full analysis run from an empty results directory (analysis/fresh_run.py), recorded for this revision
+fr_path = os.path.join(HERE, "fresh-run-%s.json" % json.load(open("paper/submission.json", encoding="utf-8"))["version"])
+n_fresh = 0
+if os.path.exists(fr_path):
+    fr_ = json.load(open(fr_path, encoding="utf-8"))
+    for p_, v_ in sorted(fr_["files"].items()):
+        n_fresh += 1
+        check("fresh run " + p_, v_["identical"] == 1 and v_["committed"] == (sha256_file(p_) if os.path.exists(p_) else None),
+              "not identical, or the committed file has changed since the fresh run")
+    check("fresh run outcome", fr_["outcome"] == "OK" and not fr_["committed_not_written"])
+    print("   fresh run (%s, Python %s, CoolProp %s): %d files written from an empty results directory, each identical to the committed "
+          "file" % (fr_["utc"], fr_["python"], fr_["coolprop"], n_fresh))
+else:
+    check("fresh run", False, "anc/%s is missing: run .venv/bin/python analysis/fresh_run.py" % os.path.basename(fr_path))
+
+# ======================================================================================================
 # E. Version 4: manifest of this revision, claim register, submission text and the recorded replay
 # ======================================================================================================
 import hashlib  # noqa: E402
@@ -631,19 +846,20 @@ if not WRITE_MANIFEST:
     check("anc/manifest.json", manifest is not None, "the manifest of this revision is missing")
 MANIFEST_FILES = [
     "anc/claims.json", "anc/purefluid.py", "anc/verify.py",
-    "analysis/make_tables.py", "analysis/summary_stats.py",
+    "analysis/make_tables.py", "analysis/summary_stats.py", "analysis/eligibility.py", "analysis/report_rules.py",
+    "analysis/fresh_run.py", "analysis/revision5.py", "analysis/volume_evidence.py",
     "data/eos_coefficients.json", "data/eos_coverage.csv", "data/fusion_independent.csv",
     "data/fusion_inputs.csv", "data/isobutane_liquid_haynes.csv", "data/melting_fits.csv",
     "data/melting_independent.csv", "data/melting_sources.csv", "data/volume_direct.csv",
     "data/volume_evidence.csv",
     "paper/certxiv_form.json", "paper/make_form.py", "paper/numbers.json", "paper/paper.bib",
     "paper/paper.md", "paper/paper.pdf", "paper/paper_src.md", "paper/paper.tex",
-    "paper/submission.json", "paper/submitted/certxiv-v2.json",
+    "paper/submission.json", "paper/submitted/certxiv-v2.json", "paper/submitted/certxiv-v3.json",
     "results/blind_aromatics.json", "results/closure_roots.json", "results/common_pressures.json",
     "results/consistency.json", "results/curve_diagnostics.json", "results/eos_alternatives.json",
     "results/isobutane_points.json", "results/literature_checks.json", "results/revision4.json",
     "results/statistics.json", "results/tables.md", "results/triple_point.csv",
-    "results/volume_evidence.json",
+    "results/volume_evidence.json", "results/revision5.json", "data/xenon_melting.csv", "data/volume_evidence_v5.csv",
 ]
 if manifest:
     check("manifest file list", set(manifest["files"]) == set(MANIFEST_FILES))
@@ -741,8 +957,62 @@ if manifest:
     check("manifest cohorts", manifest["substances"] == cohorts)
 if WRITE_RECORD:
     check("recorded replay commit", bool(commit and rec_path), "record from the committed release checkout")
+
+
+def gitignored():
+    """The patterns of the repository's top-level .gitignore: files that a checkout of a commit does not contain."""
+    p_ = os.path.join(ROOT, ".gitignore")
+    if not os.path.exists(p_):
+        return []
+    return [ln_.strip() for ln_ in open(p_, encoding="utf-8") if ln_.strip() and not ln_.strip().startswith(("#", "!"))]
+
+
+def is_ignored(rel_, patterns):
+    import fnmatch
+    parts_ = rel_.split("/")
+    for pat_ in patterns:
+        if pat_.endswith("/"):                                   # a directory anywhere in the path
+            if any(fnmatch.fnmatch(x_, pat_.rstrip("/")) for x_ in parts_[:-1]):
+                return True
+        elif "/" in pat_.strip("/"):                             # a path relative to the top level
+            if fnmatch.fnmatch(rel_, pat_.lstrip("/")):
+                return True
+        elif any(fnmatch.fnmatch(x_, pat_.lstrip("/")) for x_ in parts_):
+            return True
+    return False
+
+
+def release_tree(exclude):
+    """sha256 of every file of the checkout (the .git directory, files the repository ignores, and the record and output of
+    the replay itself excluded): the file-level mapping between the commit the replay was recorded on and any later
+    checkout (Version 5)."""
+    tree_ = {}
+    ign_ = gitignored()
+    for dir_, subdirs, names_ in os.walk(ROOT):
+        subdirs[:] = sorted(d_ for d_ in subdirs if d_ not in (".git", "__pycache__", ".venv"))
+        for n_ in sorted(names_):
+            rel_ = os.path.relpath(os.path.join(dir_, n_), ROOT).replace(os.sep, "/")
+            if n_ in (".DS_Store",) or n_.endswith(".pyc") or rel_ in exclude or is_ignored(rel_, ign_):
+                continue
+            tree_[rel_] = sha256(os.path.join(dir_, n_))
+    return tree_
+
+
+n_tree = 0
+rec_rel = os.path.relpath(rec_path, ROOT).replace(os.sep, "/") if rec_path else None
+REPLAY_OWN = {rec_rel, "anc/verification-output.txt"}          # written by and after the recorded replay
 if rec_path and os.path.exists(rec_path) and not WRITE_RECORD:
     rec_ = json.load(open(rec_path, encoding="utf-8"))
+    if "tree" in rec_:
+        here_ = release_tree(REPLAY_OWN)
+        diff_t = sorted(p_ for p_, h_ in rec_["tree"].items() if here_.get(p_) != h_)
+        extra_t = sorted(p_ for p_ in here_ if p_ not in rec_["tree"])
+        n_tree = len(rec_["tree"]) - len(diff_t)
+        check("recorded replay: file-level mapping", not diff_t, "files of the replayed commit that differ or are missing here: %s" % diff_t[:10])
+        print("   file-level mapping: %d files of the replayed commit %s, every one identical here; files here that the replayed commit did "
+              "not have: %s" % (len(rec_["tree"]), (rec_.get("commit") or "")[:12], ", ".join(extra_t) or "none"))
+    else:
+        check("recorded replay: file-level mapping", False, "the record has no file-level mapping")
     same_ = rec_.get("files") == file_hashes
     check("recorded replay", rec_.get("outcome") == "OK" and same_ and bool(rec_.get("commit")) and rec_.get("revision") == manifest["revision"], "the record is not for these files" if not same_ else "the recorded replay failed")
     print("   recorded replay of revision %s: commit %s, %s, Python %s; outcome %s; run on %s files as these" % (
@@ -753,7 +1023,8 @@ elif rec_path and not WRITE_RECORD:
 counts = dict(predicted_slopes=n_slope, measured_slopes=n_meas, melting_curves=n_rise, bulk_moduli=n_kt, common_pressures=n_cp,
               volume_closure_values=n_vol, volume_melting_pressures=n_volp, volume_no_state=n_none, volume_derived=n_der,
               out_of_sample=n_blind, statistics_values=n_leaves[0], tables=1, manuscript_numbers=n_numbers, anchor_dKdf=n_anchor,
-              root_scans=n_scan, literature_comparisons=n_lit, headline_statistics=n_head, claims=n_claims, submission_fields=n_text, manifest_files=len(file_hashes))
+              root_scans=n_scan, literature_comparisons=n_lit, headline_statistics=n_head, claims=n_claims, submission_fields=n_text, manifest_files=len(file_hashes),
+              eligibility_records=n_elig, synthetic_records=n_syn, f_reporting=n_rep, fresh_run_files=n_fresh)
 if manifest:
     for k_, exp_ in manifest["checks"].items():
         check("required check " + k_, counts.get(k_, 0) == exp_, "%d run, %d required" % (counts.get(k_, 0), exp_))
@@ -793,7 +1064,7 @@ if not failures and WRITE_MANIFEST:
 if not failures and WRITE_RECORD and rec_path:
     json.dump(dict(revision=manifest["revision"], commit=commit, utc=time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
                    python=platform.python_version(), platform=platform.platform(), outcome="OK", counts=counts, files=file_hashes,
-                   run_time_s=round(time.time() - t_start, 1)), open(rec_path, "w", encoding="utf-8"), indent=1)
+                   tree=release_tree(REPLAY_OWN), run_time_s=round(time.time() - t_start, 1)), open(rec_path, "w", encoding="utf-8"), indent=1)
     print("\nwrote %s" % os.path.relpath(rec_path, ROOT))
 if failures:
     print("\n[FAIL] %d check(s) failed:" % len(failures))

@@ -1,4 +1,4 @@
-"""Assemble the manuscript (Version 4).
+"""Assemble the manuscript (Version 5).
 
   paper_src.md  +  results/statistics.json  +  results/tables.md  +  references.bib
         ->  paper.md                              complete Markdown manuscript, numbers and references resolved
@@ -35,7 +35,10 @@ FILES_TEXT = (
     "phase rules and writes the calorimetric inputs; `analysis/hsi.py` is the model; `analysis/run_all.py` treats all substances; "
     "`analysis/blind_aromatics.py` and `analysis/consistency.py` produce the out-of-sample and consistency tests; "
     "`analysis/volume_evidence.py` computes the closure's values for the independent volumes of Table 10, which are transcribed "
-    "with their attributes in `data/volume_evidence.csv`; `analysis/revision4.py` computes the checks added in Version 4 (Tables 15, 16 and 18); "
+    "with their attributes in `data/volume_evidence.csv` (and, for the three records added in Version 5, `data/volume_evidence_v5.csv`), and "
+    "`analysis/eligibility.py` applies the five eligibility rules to them; `analysis/revision4.py` computes the checks added in Version 4 (Tables 15, 16 and 18); "
+    "`analysis/report_rules.py` decides when a change of $f$ is reported (Table 2); `analysis/revision5.py` computes the comparisons of Table 22 "
+    "(the xenon points are in `data/xenon_melting.csv`); "
     "`analysis/summary_stats.py` computes every statistic quoted in the text; `analysis/make_tables.py`, `analysis/make_figures.py` "
     "and `paper/build.py` assemble the manuscript, in which no number is typed by hand. Inputs are in `data/`, outputs in `results/`, "
     "and the software environment is recorded in `requirements.txt`. `anc/verify.py` is an independent implementation that needs "
@@ -44,7 +47,12 @@ FILES_TEXT = (
     "the roots of Eq. (7), the melting temperatures at 100 and 500 MPa, the out-of-sample points and the closure's crystal volumes and melting "
     "pressures of Table 10 with the results derived from them, recomputes the headline statistics with its own arithmetic, re-runs the statistics "
     "code on the per-substance results, checks every number quoted in this text and the sentence-level claims listed in `anc/claims.json`, and "
-    "compares the submission text with the manuscript. `anc/manifest.json` lists the files of this revision with their hashes and the checks the "
+    "compares the submission text with the manuscript. Since Version 5 it also applies the five eligibility rules with its own reading of the "
+    "volume records, compares the selected records, failure counts, denominators and residuals with the committed results and with those "
+    "published in Version 4, tests a deliberately ineligible record for each rule and a deliberately unstable branch, and checks that the "
+    "checkout matches, file by file, the record of the replay made at release (`anc/replay-record-<version>.json`). "
+    "`analysis/fresh_run.py` runs the whole analysis from an empty results directory and records that every output matches the committed "
+    "file (`anc/fresh-run-<version>.json`). `anc/manifest.json` lists the files of this revision with their hashes and the checks the "
     "replay must run; a skipped check fails it. Table 14 lists what it recomputes independently and what it does not. The first version of the paper, its code and its results are kept "
     "in `archive/v1/`.")
 DEFAULT_AVAILABILITY = FILES_TEXT + " *The code is not yet public; the address of the repository will be given here at submission.*"
@@ -287,7 +295,7 @@ PREAMBLE = r"""
 open(os.path.join(HERE, "_preamble.tex"), "w").write(PREAMBLE)
 tex_md = (f"---\ntitle: \"{meta['title']}\"\nsubtitle: \"{meta['subtitle']}\"\nauthor: \"{meta['author']}\"\ndate: \"{meta.get('version', '')}\"\n"
           "documentclass: article\nfontsize: 10.5pt\n---\n" + body_md)
-tex = pandoc(tex_md, *CITE, "-t", "latex", "-s", "--columns=100000", "-H", os.path.join(HERE, "_preamble.tex"), "-V", "colorlinks=true", "-V", "linkcolor=black",
+tex = pandoc(tex_md, *CITE, "--lua-filter", os.path.join(HERE, "cite_keys.lua"), "-t", "latex", "-s", "--columns=100000", "-H", os.path.join(HERE, "_preamble.tex"), "-V", "colorlinks=true", "-V", "linkcolor=black",
              "-V", "urlcolor=blue!45!black", "-V", "citecolor=black")
 os.remove(os.path.join(HERE, "_preamble.tex"))
 if LABEL:
@@ -351,6 +359,24 @@ tex = re.sub(r"(\\textbf\{Table (\d+)\.\}[^\n]*\n\n)?(\{\\def\\LTcaptype\{none\}
 # 4 December 2026). Nothing in the text points to these labels, so the PDF's text and layout are unchanged.
 tex, n_items = re.subn(r"(\\bibitem\[\\citeproctext\]\{)ref-", r"\1", tex)
 assert n_items and "{ref-" not in tex, "unexpected reference labels in the LaTeX output"
+# Citation keys in the source (Version 5). citeproc typesets each citation as plain numbers, so the source names no
+# reference in the text. certXiv's reference check then matches references by author and year in the text and reports
+# the rest as uncited, 125 of the 132; and if the source contains any \cite, as the definition of pandoc's (here unused)
+# \citeproc does, it reports every reference not named in a \cite command (checked with certxiv.org/api/v1/audit on
+# 9 December 2026). cite_keys.lua therefore appends \cite{keys} to every citation, with all its keys, also those inside
+# a collapsed range such as [2-4]; here \cite typesets nothing, so the PDF is unchanged, and \citeproc is defined
+# without \cite.
+citeproc_def = "\\NewDocumentCommand\\citeproc{mm}{%\n  \\begingroup\\def\\citeproctext{#2}\\cite{#1}\\endgroup}"
+body_tex = tex.split("\\begin{document}", 1)[1]
+assert tex.count(citeproc_def) == 1 and "\\citeproc{" not in body_tex, \
+    "pandoc's citeproc definitions changed, or citations are linked: check certXiv's reference check before changing this"
+tex = tex.replace(citeproc_def, "\\NewDocumentCommand\\citeproc{mm}{#2}% unused: citation numbers are plain text\n"
+                  "% \\cite{keys} after a citation names the references its numbers stand for; citeproc typesets the numbers\n"
+                  "\\RenewDocumentCommand\\cite{m}{}")
+cited_keys = {k for grp in re.findall(r"\\cite\{([^}]*)\}", body_tex) for k in grp.split(",")}
+listed_keys = set(re.findall(r"\\bibitem\[\\citeproctext\]\{([^}]*)\}", tex))
+assert listed_keys and cited_keys == listed_keys, ("citation keys and reference list differ",
+                                                   sorted(cited_keys ^ listed_keys))
 # The legacy SICI DOI contains angle brackets that LaTeX escapes. Use the index link in the
 # rendered reference and keep the full DOI in the accompanying BibTeX record.
 legacy_doi = r"https://doi.org/10.1002/(SICI)1521-3773(19990401)38:7\textless988::AID-ANIE988\textgreater3.0.CO;2-0"
