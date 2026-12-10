@@ -53,7 +53,7 @@ A. Independent recomputation (pure Python) against the committed results of the 
    common pressures (100 and 500 MPa): 25 predicted melting temperatures recomputed, largest relative deviation 3.9e-05
 
    literature comparisons at independent liquid and melting states
-   independent volumes (Table 10): 43 closure values recomputed, largest relative deviation 2.2e-07; 5 pressures on the predicted melting line, largest relative deviation 2.1e-08; 1 state(s) without a zero-pressure crystal confirmed; 39 crystal-volume results of Section 4.2 recomputed from them
+   independent volumes (Table 10): 40 closure values recomputed, largest relative deviation 2.2e-07; 5 pressures on the predicted melting line, largest relative deviation 2.1e-08; 1 state(s) without a zero-pressure crystal confirmed; 39 crystal-volume results of Section 4.2 recomputed from them
 
    out-of-sample points (benzene, toluene): predicted melting temperature at the measured pressure
    Benzene  measured    69.3 MPa at 298.15 K: predicted T  300.70 K (committed  300.70 K)
@@ -66,26 +66,19 @@ D. Version 4 checks (independent recomputation)
    headline recomputed without the statistics code: n = 19, geometric mean 1.0160, r.m.s. log 0.2128, 14 within 15 %, median 9.83 %; 18 curves, median rise error 8.94 %
 
 B. Summary statistics and tables recomputed from results/triple_point.csv
-   12553 values of results/statistics.json recomputed and compared (bootstrap: 10000 resamples, seed 20261202)
+   10491 values of results/statistics.json recomputed and compared (bootstrap: 10000 resamples, seed 20261202)
    results/tables.md regenerated: identical
 
 C. Numbers injected into the manuscript
-   774 numbers re-derived from the recomputed statistics; 0 differ; 0 not found in paper/paper.md
-
-F. Version 5 checks: eligibility, failed predictions, reporting of changes of f, the fresh run
-   five eligibility rules applied by this replay's own reading and by the production code to 44 records: identical; the Version 4 inventory reproduces the published Version 4 selection, failure counts, denominators and residual summaries
-   8 synthetic records (an eligible record with one attribute changed): each fails exactly the expected rule in both implementations
-   reporting of changes of f: 42 cases checked (this replay's K_T at the anchor for f/2 and 2f, the Table 2 cells, a deliberately unstable crystal, synthetic branch records)
-   fresh run (2026-12-09 23:32:28 UTC, Python 3.13.12, CoolProp 8.1.0): 18 files written from an empty results directory, each identical to the committed file
+   676 numbers re-derived from the recomputed statistics; 0 differ; 0 not found in paper/paper.md
 
 E. Manifest, claims and submission text
-   revision: manuscript Version 5, files 5.0.1, certxiv:2612.00020 v4; 47 files match their recorded sha256
-   claims: 32 sentence-level claims found in the manuscript and tested on the recomputed statistics
-   submission: 19 fields of paper/certxiv_form.json equal to the text rendered from paper/paper.md (abstract 3468, summary 1153 characters); AI disclosure present
-   certxiv-v2.json: fields that differ from this revision's form: title, abstract, ai_models
-   certxiv-v3.json: fields that differ from this revision's form: title, abstract, plain_summary, ai_models
-   commit replayed: 263e0a8dc890fd0fd198fcd9de1747ad73dcbb59
-   required checks: 24 kinds, every one run the required number of times
+   revision: manuscript Version 4, files 4.0.0, certxiv:2612.00020 v3; 38 files match their recorded sha256
+   claims: 23 sentence-level claims found in the manuscript and tested on the recomputed statistics
+   submission: 19 fields of paper/certxiv_form.json equal to the text rendered from paper/paper.md (abstract 3534, summary 931 characters); AI disclosure present
+   certxiv-v2.json: fields that differ from this revision's form: abstract, ai_models
+   commit replayed: 1d12a4f3384b98ec385be7867a647fec02fdfe66
+   required checks: 20 kinds, every one run the required number of times
 
 Summary
    predicted slopes recomputed: 21, largest relative deviation 2.2e-07 (tolerance 1e-05)
@@ -94,10 +87,10 @@ Summary
    out-of-sample points recomputed: 3, largest relative deviation of the melting temperature 2.8e-07
    bulk moduli of the crystal at the selected root: 19, largest relative deviation 1.5e-05
    melting temperatures at 100 and 500 MPa: 25, largest relative deviation 3.9e-05
-   closure values of the independent volume evidence: 43 volumes (largest relative deviation 2.2e-07), 5 melting pressures (2.1e-08), 1 state(s) without a zero-pressure crystal, 39 results derived from them
+   closure values of the independent volume evidence: 40 volumes (largest relative deviation 2.2e-07), 5 melting pressures (2.1e-08), 1 state(s) without a zero-pressure crystal, 39 results derived from them
    headline: n = 19, geometric-mean ratio 1.016, r.m.s. log deviation 0.213, 14 within 15 %; median rise error 8.9 % (n = 18)
-   run time 6.2 s
+   run time 10.6 s
 
-wrote anc/replay-record-5.0.1.json
+wrote anc/replay-record-4.0.0.json
 
-[OK] melting-on-the-liquids-line: independent pure-Python replay reproduces Table 1 (21 predicted and 22 measured slopes, ice Ih and methanol regression checks), Table 2 (18 curves), 19 crystal bulk moduli, 25 melting temperatures at common pressures, 43 closure values of Table 10 (and 1 state without a zero-pressure crystal) with 39 results derived from them, the out-of-sample points (3), all 12553 summary statistics and every number in the manuscript.
+[OK] melting-on-the-liquids-line: independent pure-Python replay reproduces Table 1 (21 predicted and 22 measured slopes, ice Ih and methanol regression checks), Table 2 (18 curves), 19 crystal bulk moduli, 25 melting temperatures at common pressures, 40 closure values of Table 10 (and 1 state without a zero-pressure crystal) with 39 results derived from them, the out-of-sample points (3), all 10491 summary statistics and every number in the manuscript.
